@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Telefono (M11)</title>
+
+  <!-- PATCH-START M11_telefono:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'success':'#059669','warning':'#D97706',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE','light-surface-container-high':'#FEF9C3',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M11_telefono:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M11_telefono:styles -->
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+    @keyframes call-pulse{0%,100%{transform:scale(1);box-shadow:0 4px 0 #090D16;}50%{transform:scale(1.08);box-shadow:0 6px 0 #090D16,0 0 20px 4px rgba(5,150,105,0.5);}}
+    .call-pulse{animation:call-pulse 1.2s ease-in-out infinite;}
+    @keyframes modal-in{from{opacity:0;transform:scale(0.9) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+    .modal-in{animation:modal-in 220ms cubic-bezier(0.34,1.56,0.64,1);}
+    @media (prefers-reduced-motion:reduce){.call-pulse{animation:none;}.modal-in{animation:none;}}
+  </style>
+  <!-- PATCH-END M11_telefono:styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl">
+
+    <!-- PATCH-START M11_telefono:header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../M04_dock_burger_giochi/index.html" aria-label="Torna alla home" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Telefono</h1>
+          <p id="header-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Cerchia sicura · 0 contatti</p>
+        </div>
+      </div>
+      <a href="../M02_pannello_genitore/index.html" aria-label="Area Genitori" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+      </a>
+    </header>
+    <!-- PATCH-END M11_telefono:header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M11_telefono:safe_banner -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <span class="inline-flex self-start px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm">Numeri sconosciuti bloccati</span>
+          <h2 id="safe-title" class="font-headline text-headline-sm">Cerchia Sicura di Leo</h2>
+          <p class="font-body text-body-sm text-on-sky-pop">Solo i contatti approvati dal genitore possono chiamare o chattare.</p>
+        </div>
+        <span class="w-12 h-12 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-sunny text-headline-md" aria-hidden="true">verified_user</span>
+        </span>
+      </section>
+      <!-- PATCH-END M11_telefono:safe_banner -->
+
+      <!-- PATCH-START M11_telefono:search_and_filter -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-gutter-md top-1/2 -translate-y-1/2 text-light-on-surface-variant" aria-hidden="true">search</span>
+          <input id="search-input" type="text" placeholder="Cerca un contatto..." class="cartoon-shadow w-full pl-11 pr-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0 focus:border-light-primary">
+        </div>
+        <div class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+          <button type="button" data-relation="all" class="rel-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Tutti</button>
+          <button type="button" data-relation="Mamma" class="rel-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Famiglia</button>
+          <button type="button" data-relation="Amico" class="rel-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Amici</button>
+          <button type="button" data-relation="call" class="rel-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Chiamate</button>
+          <button type="button" data-relation="chat" class="rel-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Chat</button>
+        </div>
+      </section>
+      <!-- PATCH-END M11_telefono:search_and_filter -->
+
+      <!-- PATCH-START M11_telefono:contacts_list -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-background">Contatti Approvati</h2>
+          <span id="active-count" class="px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-mono text-label-sm tabular-nums shrink-0">0 attivi</span>
+        </div>
+        <div id="contacts-list" class="flex flex-col gap-gutter-md"></div>
+        <div id="empty-contacts" class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink border-dashed p-gutter-xl flex flex-col items-center gap-gutter-md text-center" style="display:none">
+          <span class="w-16 h-16 rounded-full bg-light-surface-container border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-on-surface-variant text-headline-lg" aria-hidden="true">contact_phone</span>
+          </span>
+          <div>
+            <h3 class="font-headline text-headline-sm text-light-on-background">Nessun contatto</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Chiedi a un adulto di aggiungere contatti nell'Area Genitori.</p>
+          </div>
+        </div>
+      </section>
+      <!-- PATCH-END M11_telefono:contacts_list -->
+
+    </main>
+
+    <!-- Call modal -->
+    <!-- PATCH-START M11_telefono:call_modal -->
+    <div id="call-overlay" class="fixed inset-0 bg-ink/60 z-40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="call-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-xs bg-light-surface border-4 border-ink rounded-xl p-gutter-xl flex flex-col items-center gap-gutter-md modal-in" style="display:none">
+      <span id="call-avatar" class="w-20 h-20 rounded-full bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center font-headline text-headline-lg"></span>
+      <div class="text-center">
+        <h2 id="call-name" class="font-headline text-headline-md text-light-on-background"></h2>
+        <p id="call-phone" class="font-mono text-body-sm text-light-on-surface-variant tabular-nums mt-1"></p>
+        <p id="call-relation" class="font-label text-label-sm text-light-primary mt-2"></p>
+      </div>
+      <button id="btn-confirm-call" type="button" class="call-pulse w-16 h-16 rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">call</span>
+      </button>
+      <button id="btn-cancel-call" type="button" class="cartoon-btn w-12 h-12 rounded-full bg-light-error text-light-on-error border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">call_end</span>
+      </button>
+    </div>
+    <!-- PATCH-END M11_telefono:call_modal -->
+
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- PATCH-START M11_telefono:storage_layer -->
+    <script>
+      const MK_S4 = 'mk_s4_contacts';
+      const MK_S2 = 'mk_s2_children';
+      const Silos = {
+        read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+        getContacts() { return this.read(MK_S4, []); },
+        getActiveChild() { const arr = this.read(MK_S2, []); return arr[0] || { child_id: 'seed_leo', name: 'Leo', age_band: 'plus8' }; }
+      };
+      // DEMO-SEED (Regola 2) if M02 not configured
+      const DEMO_CONTACTS = [
+        { contact_id:'seed_c1', child_id:'seed_leo', name:'Mamma (Elena)', phone_e164:'+39 340 555 0199', avatar_color:'bg-amber-pop text-on-amber-pop', relation:'Mamma', visibility:'visible', permissions:{can_call:true,can_video:false,can_chat:true,can_share_gif:true}, time_window:'always' },
+        { contact_id:'seed_c2', child_id:'seed_leo', name:'Papà (Marco)', phone_e164:'+39 347 882 1140', avatar_color:'bg-cobalt-pop text-on-cobalt-pop', relation:'Papà', visibility:'visible', permissions:{can_call:true,can_video:false,can_chat:true,can_share_gif:true}, time_window:'always' },
+        { contact_id:'seed_c3', child_id:'seed_leo', name:'Nonna Lucia', phone_e164:'+39 333 901 4421', avatar_color:'bg-sunny text-on-sunny', relation:'Nonna', visibility:'visible', permissions:{can_call:true,can_video:false,can_chat:false,can_share_gif:false}, time_window:'always' },
+        { contact_id:'seed_c4', child_id:'seed_leo', name:'Samuele (Scuola)', phone_e164:'@samu_kid8', avatar_color:'bg-violet-pop text-on-violet-pop', relation:'Amico', visibility:'visible', permissions:{can_call:false,can_video:false,can_chat:true,can_share_gif:false}, time_window:'always' }
+      ];
+      function getContacts() {
+        const stored = Silos.getContacts();
+        return stored.length ? stored : DEMO_CONTACTS;
+      }
+      const RELATION_META = {
+        'Mamma': { label: 'Famiglia', color: 'text-amber-pop' },
+        'Papà': { label: 'Famiglia', color: 'text-cobalt-pop' },
+        'Nonna': { label: 'Famiglia', color: 'text-sunny' },
+        'Nonno': { label: 'Famiglia', color: 'text-sunny' },
+        'Zio': { label: 'Famiglia', color: 'text-emerald-pop' },
+        'Amico': { label: 'Amico', color: 'text-violet-pop' }
+      };
+      function showToast(msg) {
+        const t = document.getElementById('toast'); if (!t) return;
+        t.textContent = msg; t.style.opacity = '1';
+        clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+      }
+    </script>
+    <!-- PATCH-END M11_telefono:storage_layer -->
+
+    <!-- PATCH-START M11_telefono:render_script -->
+    <script>
+      let currentFilter = 'all';
+      let searchQuery = '';
+      let callTarget = null;
+
+      function renderContacts() {
+        const child = Silos.getActiveChild();
+        document.getElementById('safe-title').textContent = 'Cerchia Sicura di ' + (child.name || 'Leo');
+
+        let contacts = getContacts().filter(c => c.visibility === 'visible');
+
+        // Filter by relation/permission
+        if (currentFilter === 'Mamma') contacts = contacts.filter(c => ['Mamma','Papà','Nonna','Nonno','Zio'].includes(c.relation));
+        else if (currentFilter === 'Amico') contacts = contacts.filter(c => c.relation === 'Amico');
+        else if (currentFilter === 'call') contacts = contacts.filter(c => c.permissions.can_call);
+        else if (currentFilter === 'chat') contacts = contacts.filter(c => c.permissions.can_chat);
+
+        // Search
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          contacts = contacts.filter(c => c.name.toLowerCase().includes(q) || (c.phone_e164 || '').includes(q));
+        }
+
+        // Count active (any with can_call or can_chat)
+        const allActive = getContacts().filter(c => c.visibility === 'visible' && (c.permissions.can_call || c.permissions.can_chat)).length;
+        document.getElementById('active-count').textContent = allActive + ' attivi';
+        document.getElementById('header-subtitle').textContent = 'Cerchia sicura · ' + allActive + ' contatti';
+
+        const list = document.getElementById('contacts-list');
+        const empty = document.getElementById('empty-contacts');
+        if (contacts.length === 0) {
+          list.innerHTML = '';
+          empty.style.display = 'flex';
+          return;
+        }
+        empty.style.display = 'none';
+        list.innerHTML = '';
+
+        contacts.forEach(c => {
+          const canCall = c.permissions.can_call;
+          const canChat = c.permissions.can_chat;
+          const relMeta = RELATION_META[c.relation] || { label: c.relation, color: 'text-light-primary' };
+          const initial = (c.name || '?').charAt(0).toUpperCase();
+          const perms = [];
+          if (canCall) perms.push('<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-mono text-label-sm tabular-nums"><span class="material-symbols-outlined text-emerald-pop text-body-sm" aria-hidden="true">call</span>' + c.phone_e164 + '</span>');
+          else perms.push('<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">call_end</span>Tel disattivato</span>');
+          if (canChat) perms.push('<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label text-label-sm"><span class="material-symbols-outlined text-cobalt-pop text-body-sm" aria-hidden="true">forum</span>Chat</span>');
+          else perms.push('<span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label text-label-sm text-light-on-surface-variant"><span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>Chat disattivata</span>');
+
+          const article = document.createElement('article');
+          article.className = 'cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm';
+          article.innerHTML =
+            '<div class="flex items-center justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md min-w-0">' +
+                '<span class="w-12 h-12 shrink-0 rounded-lg ' + (c.avatar_color || 'bg-sunny text-on-sunny') + ' border-2 border-ink inline-flex items-center justify-center font-headline text-headline-md">' + initial + '</span>' +
+                '<div class="min-w-0">' +
+                  '<h3 class="font-headline text-headline-sm truncate">' + c.name + '</h3>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant">' + relMeta.label + ' · ' + (canCall ? 'Chiamate' : '') + (canCall && canChat ? ' + ' : '') + (canChat ? 'Chat' : '') + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-gutter-xs shrink-0">' +
+                (canCall ? '<button type="button" data-call="' + c.contact_id + '" aria-label="Chiama ' + c.name + '" class="call-btn cartoon-press w-9 h-9 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span></button>' : '') +
+                (canChat ? '<button type="button" data-chat="' + c.contact_id + '" aria-label="Chat con ' + c.name + '" class="chat-btn cartoon-press w-9 h-9 rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span></button>' : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="pt-gutter-sm border-t-2 border-ink/15 flex flex-wrap items-center gap-gutter-sm">' + perms.join('') + '</div>';
+          list.appendChild(article);
+        });
+
+        // Bind call buttons
+        document.querySelectorAll('.call-btn').forEach(btn => {
+          btn.addEventListener('click', () => openCallModal(btn.getAttribute('data-call')));
+        });
+        document.querySelectorAll('.chat-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = getContacts().find(x => x.contact_id === btn.getAttribute('data-chat'));
+            showToast('Chat con ' + (c?.name || 'contatto') + ' — modulo M09 Social (bloccato)');
+          });
+        });
+      }
+
+      function openCallModal(contactId) {
+        const c = getContacts().find(x => x.contact_id === contactId);
+        if (!c) return;
+        callTarget = c;
+        const initial = (c.name || '?').charAt(0).toUpperCase();
+        document.getElementById('call-avatar').textContent = initial;
+        document.getElementById('call-avatar').className = 'w-20 h-20 rounded-full ' + (c.avatar_color || 'bg-sunny text-on-sunny') + ' border-2 border-ink inline-flex items-center justify-center font-headline text-headline-lg';
+        document.getElementById('call-name').textContent = c.name;
+        document.getElementById('call-phone').textContent = c.phone_e164;
+        document.getElementById('call-relation').textContent = c.relation || '';
+        document.getElementById('call-overlay').classList.remove('opacity-0', 'pointer-events-none');
+        document.getElementById('call-modal').style.display = 'flex';
+      }
+
+      function closeCallModal() {
+        document.getElementById('call-overlay').classList.add('opacity-0', 'pointer-events-none');
+        document.getElementById('call-modal').style.display = 'none';
+        callTarget = null;
+      }
+    </script>
+    <!-- PATCH-END M11_telefono:render_script -->
+
+    <!-- PATCH-START M11_telefono:interactions_script -->
+    <script>
+      (function () {
+        // Search
+        document.getElementById('search-input')?.addEventListener('input', (e) => {
+          searchQuery = e.target.value.trim();
+          renderContacts();
+        });
+
+        // Filter chips
+        document.querySelectorAll('.rel-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            currentFilter = chip.getAttribute('data-relation');
+            document.querySelectorAll('.rel-chip').forEach(c => {
+              c.classList.remove('bg-sunny', 'text-on-sunny');
+              c.classList.add('bg-light-surface', 'text-light-on-surface');
+            });
+            chip.classList.remove('bg-light-surface', 'text-light-on-surface');
+            chip.classList.add('bg-sunny', 'text-on-sunny');
+            renderContacts();
+          });
+        });
+
+        // Call modal
+        document.getElementById('btn-cancel-call')?.addEventListener('click', closeCallModal);
+        document.getElementById('call-overlay')?.addEventListener('click', closeCallModal);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCallModal(); });
+
+        document.getElementById('btn-confirm-call')?.addEventListener('click', () => {
+          if (!callTarget) return;
+          const phone = callTarget.phone_e164;
+          if (phone && phone.startsWith('+')) {
+            // tel: URL opens Android dialer (Capacitor intent)
+            window.location.href = 'tel:' + phone.replace(/\s/g, '');
+            showToast('Chiamata verso ' + callTarget.name + '...');
+          } else {
+            showToast(phone + ' non è un numero di telefono valido');
+          }
+          setTimeout(closeCallModal, 800);
+        });
+
+        renderContacts();
+      })();
+    </script>
+    <!-- PATCH-END M11_telefono:interactions_script -->
+  </div>
+</body>
+</html>
