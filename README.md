@@ -46,7 +46,7 @@ Regole fisse rispettate:
 |---|---|---|
 | A02 | FreeLLMAPI endpoint + provider keys | **PARZIALE** — endpoint `http://127.0.0.1:31416/v1/chat/completions` (modelli `auto`, `auto:fast`) + provider keys Google/Groq salvati in `key_folders/M13_hub_ai/keys.json`. **MANCA unified API key** da usare come Bearer token (diversa dalle provider keys). |
 | A04 | URL repo GitHub + PAT | **SBLOCCATO** — `https://github.com/webnerdgb74-prog/MOBILE-KID.git`, PAT salvato in `key_folders/M14_pubblicazione/.env` (chmod 600, gitignored). Push iniziale completato: commit `4a00c9f` su `main`, 22 file caricati (struttura + 16 UI ref + design system + README). key_folders correttamente escluso dal repo. |
-| A05 | Vercel account/team | **BLOCCATO** — plugin Vercel MCP connesso ma nessun team disponibile. Serve: (a) collegare team al plugin, oppure (b) `VERCEL_TOKEN` per CLI, oppure (c) Giovanni fa deploy manuale. |
+| A05 | Account Vercel + team ID + progetto | **SBLOCCATO** — team `gb-faef` (ID `team_c5PMDyTAYc4NL7xagn2Vy9ao`), progetto `mobile-kid` (ID `prj_R68tmNJdBBgMj03DjSU7f0969LtI`) già linkato alla repo GitHub `MOBILE-KID`. Auto-deploy attivo: ogni push su `main` triggera deploy production. CLI token salvato in `key_folders/M14_pubblicazione/.env`. URL deploy: https://mobile-hoddqmybr-gb-faef.vercel.app |
 
 #### Asset ancora totalmente mancanti
 
@@ -56,7 +56,7 @@ Regole fisse rispettate:
 | A02 | Endpoint + chiavi FreeLLMAPI (server locale Giovanni) | M13 Hub AI | **PARZIALMENTE SBLOCCATO**: endpoint + provider keys ricevuti; MANCA unified API key. Vedi `mobile-kid/src/modules/M13_hub_ai/README_modulo.md` |
 | A03 | Scheda master connessioni di Giovanni | Tutti | Anagrafica unica deployment (Regola 8) |
 | A04 | Nome repository GitHub + account + token PAT + webhook | M14 Pubblicazione | **SBLOCCATO**: URL + PAT forniti, push iniziale completato (commit `4a00c9f` su `main`) |
-| A05 | Account Vercel + team ID + progetto | M14 Pubblicazione | Plugin Vercel connesso, nessun team disponibile. Da collegare o usare token CLI |
+| A05 | Account Vercel + team ID + progetto | M14 Pubblicazione | **SBLOCCATO**: team `gb-faef`, progetto `mobile-kid` linkato a GitHub. Auto-deploy attivo su push main |
 | A06 | Link canali gratuiti verificati (YouTube Kids, RaiPlay Yoyo, Khan Academy Kids, Disney+, Netflix Kids profilo bimbi) | M03 Canali | Verificare embeddability in cornice TV |
 | A07 | Link siti lista bianca (Wikipedia ragazzi, National Geographic Kids, Rai Yoyo, Khan Academy, Scratch) | M03 Browser | Verificare anti-framing X-Frame-Options |
 | A08 | Fonti libri/manga gratuiti con licenza verificata | M12 Biblioteca | Sotto 8: illustrati; 8+: manga |
