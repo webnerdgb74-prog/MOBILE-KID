@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Permessi Contatto (M17)</title>
+
+  <!-- PATCH-START M17_permessi_contatto:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M17_permessi_contatto:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M17_permessi_contatto:styles -->
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+    .opt-selected{outline:3px solid #FACC15;outline-offset:2px;}
+    @keyframes bounce-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .bounce-in{animation:bounce-in 300ms cubic-bezier(0.2,0,0,1);}
+    @media (prefers-reduced-motion:reduce){.bounce-in{animation:none;}}
+  </style>
+  <!-- PATCH-END M17_permessi_contatto:styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl">
+
+    <!-- PATCH-START M17_permessi_contatto:header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../M02_pannello_genitore/index.html" aria-label="Torna al pannello genitori" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Permessi Contatto</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Gestione granulare · GDPR</p>
+        </div>
+      </div>
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm">Audit attivo</span>
+    </header>
+    <!-- PATCH-END M17_permessi_contatto:header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M17_permessi_contatto:contact_selector -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Seleziona Contatto</h2>
+        <div id="contact-selector" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs"></div>
+      </section>
+      <!-- PATCH-END M17_permessi_contatto:contact_selector -->
+
+      <!-- PATCH-START M17_permessi_contatto:permission_panel -->
+      <section id="permission-panel" class="flex flex-col gap-gutter-xl bounce-in" style="display:none">
+
+        <!-- Contact header -->
+        <div class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center gap-gutter-md">
+          <span id="sel-avatar" class="w-14 h-14 shrink-0 rounded-lg bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center font-headline text-headline-lg">M</span>
+          <div class="min-w-0">
+            <h2 id="sel-name" class="font-headline text-headline-md text-on-sky-pop"></h2>
+            <p id="sel-phone" class="font-mono text-body-sm text-on-sky-pop tabular-nums"></p>
+          </div>
+        </div>
+
+        <!-- Permission toggles -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-light-on-background">Cosa può fare?</h3>
+          <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink divide-y-2 divide-ink overflow-hidden">
+            <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="material-symbols-outlined text-emerald-pop" aria-hidden="true">call</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface">Chiamate Telefoniche</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Apre il dialer con il numero pronto</p>
+                </div>
+              </div>
+              <input id="perm-can_call" type="checkbox" class="perm-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="material-symbols-outlined text-cobalt-pop" aria-hidden="true">video_call</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface">Videochiamate</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Richiede consenso esplicito (S12)</p>
+                </div>
+              </div>
+              <input id="perm-can_video" type="checkbox" class="perm-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="material-symbols-outlined text-cobalt-pop" aria-hidden="true">forum</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface">Chat Social (8+)</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Messaggi nella bacheca chiusa</p>
+                </div>
+              </div>
+              <input id="perm-can_chat" type="checkbox" class="perm-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+            </label>
+            <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="material-symbols-outlined text-amber-pop" aria-hidden="true">gif_box</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface">Invio GIF</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Allega GIF dal Quaderno</p>
+                </div>
+              </div>
+              <input id="perm-can_share_gif" type="checkbox" class="perm-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+            </label>
+          </div>
+        </div>
+
+        <!-- Time window -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-light-on-background">Fascia Oraria</h3>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <button type="button" data-window="always" class="window-opt cartoon-btn rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm px-gutter-xs font-label text-label-sm cursor-pointer text-center">Sempre</button>
+            <button type="button" data-window="07:00-21:00" class="window-opt cartoon-btn rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm px-gutter-xs font-label text-label-sm cursor-pointer text-center">Giorno<br><span class="font-mono text-label-sm">07-21</span></button>
+            <button type="button" data-window="15:00-20:00" class="window-opt cartoon-btn rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm px-gutter-xs font-label text-label-sm cursor-pointer text-center">Pome<br><span class="font-mono text-label-sm">15-20</span></button>
+          </div>
+        </div>
+
+        <!-- Save -->
+        <button id="btn-save-perms" type="button" class="cartoon-btn cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          <span id="save-perms-text">Salva Permessi</span>
+        </button>
+
+        <!-- Consent audit log -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-light-on-background">Storico Consensi (S12)</h3>
+          <div id="consent-log" class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs max-h-48 overflow-y-auto no-scrollbar"></div>
+        </div>
+
+      </section>
+      <!-- PATCH-END M17_permessi_contatto:permission_panel -->
+
+      <!-- Empty state -->
+      <div id="empty-state" class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink border-dashed p-gutter-xl flex flex-col items-center gap-gutter-md text-center">
+        <span class="w-16 h-16 rounded-full bg-light-surface-container border-2 border-ink inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-light-on-surface-variant text-headline-lg" aria-hidden="true">contacts</span>
+        </span>
+        <div>
+          <h3 class="font-headline text-headline-sm text-light-on-background">Nessun contatto</h3>
+          <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Aggiungi contatti nell'Area Genitori (M02).</p>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- PATCH-START M17_permessi_contatto:storage_layer -->
+  <script>
+    const MK_S4 = 'mk_s4_contacts';
+    const MK_S12 = 'mk_s12_consent';  // array: [{ consent_id, child_id, contact_id, consent_type, granted, granted_by, policy_version, granted_at, withdrawable, withdrawn_at }]
+    const Silos = {
+      read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+      write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } },
+      getContacts() { return this.read(MK_S4, []); },
+      saveContacts(arr) { return this.write(MK_S4, arr); },
+      upsertContact(contact) {
+        const arr = this.getContacts();
+        const idx = arr.findIndex(c => c.contact_id === contact.contact_id);
+        if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], contact);
+        else arr.push(contact);
+        this.saveContacts(arr);
+        return contact;
+      },
+      getConsents() { return this.read(MK_S12, []); },
+      addConsent(c) { const arr = this.getConsents(); c.consent_id = 'cs_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); arr.unshift(c); this.write(MK_S12, arr); return c; },
+      getConsentsForContact(cid) { return this.getConsents().filter(c => c.contact_id === cid); }
+    };
+    const DEMO_CONTACTS = [
+      { contact_id:'seed_c1', child_id:'seed_leo', name:'Mamma (Elena)', phone_e164:'+39 340 555 0199', avatar_color:'bg-amber-pop text-on-amber-pop', relation:'Mamma', visibility:'visible', permissions:{can_call:true,can_video:false,can_chat:true,can_share_gif:true}, time_window:'always' },
+      { contact_id:'seed_c2', child_id:'seed_leo', name:'Papà (Marco)', phone_e164:'+39 347 882 1140', avatar_color:'bg-cobalt-pop text-on-cobalt-pop', relation:'Papà', visibility:'visible', permissions:{can_call:true,can_video:false,can_chat:true,can_share_gif:true}, time_window:'always' },
+      { contact_id:'seed_c3', child_id:'seed_leo', name:'Nonna Lucia', phone_e164:'+39 333 901 4421', avatar_color:'bg-sunny text-on-sunny', relation:'Nonna', visibility:'visible', permissions:{can_call:true,can_video:false,can_chat:false,can_share_gif:false}, time_window:'07:00-21:00' },
+      { contact_id:'seed_c4', child_id:'seed_leo', name:'Samuele (Scuola)', phone_e164:'@samu_kid8', avatar_color:'bg-violet-pop text-on-violet-pop', relation:'Amico', visibility:'visible', permissions:{can_call:false,can_video:false,can_chat:true,can_share_gif:false}, time_window:'15:00-20:00' }
+    ];
+    function getContacts() { const s = Silos.getContacts(); return s.length ? s : DEMO_CONTACTS; }
+    function showToast(msg) {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+    let selectedContactId = null;
+    let currentTimeWindow = 'always';
+  </script>
+  <!-- PATCH-END M17_permessi_contatto:storage_layer -->
+
+  <!-- PATCH-START M17_permessi_contatto:render_script -->
+  <script>
+    function renderContactSelector() {
+      const contacts = getContacts().filter(c => c.visibility === 'visible');
+      const host = document.getElementById('contact-selector');
+      const empty = document.getElementById('empty-state');
+      const panel = document.getElementById('permission-panel');
+
+      if (contacts.length === 0) {
+        host.innerHTML = '';
+        panel.style.display = 'none';
+        empty.style.display = 'flex';
+        return;
+      }
+      empty.style.display = 'none';
+
+      host.innerHTML = '';
+      contacts.forEach(c => {
+        const initial = (c.name || '?').charAt(0).toUpperCase();
+        const active = c.contact_id === selectedContactId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cartoon-btn rounded-lg ' + (active ? 'bg-sunny text-on-sunny opt-selected' : 'bg-light-surface text-light-on-surface') + ' border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs cursor-pointer shrink-0 w-20';
+        btn.innerHTML =
+          '<span class="w-10 h-10 rounded-full ' + (c.avatar_color || 'bg-sunny text-on-sunny') + ' border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">' + initial + '</span>' +
+          '<span class="font-label text-label-sm truncate w-full text-center">' + (c.name || '').split(' ')[0] + '</span>';
+        btn.addEventListener('click', () => selectContact(c.contact_id));
+        host.appendChild(btn);
+      });
+
+      // Auto-select first if none selected
+      if (!selectedContactId && contacts.length > 0) {
+        selectContact(contacts[0].contact_id);
+      } else if (selectedContactId) {
+        renderPermissionPanel();
+      }
+    }
+
+    function selectContact(contactId) {
+      selectedContactId = contactId;
+      renderContactSelector();
+      renderPermissionPanel();
+    }
+
+    function renderPermissionPanel() {
+      const contact = getContacts().find(c => c.contact_id === selectedContactId);
+      if (!contact) return;
+      const panel = document.getElementById('permission-panel');
+      panel.style.display = 'flex';
+      panel.classList.remove('bounce-in'); void panel.offsetWidth; panel.classList.add('bounce-in');
+
+      const initial = (contact.name || '?').charAt(0).toUpperCase();
+      document.getElementById('sel-avatar').textContent = initial;
+      document.getElementById('sel-avatar').className = 'w-14 h-14 shrink-0 rounded-lg ' + (contact.avatar_color || 'bg-sunny text-on-sunny') + ' border-2 border-ink inline-flex items-center justify-center font-headline text-headline-lg';
+      document.getElementById('sel-name').textContent = contact.name;
+      document.getElementById('sel-phone').textContent = contact.phone_e164;
+
+      const perms = contact.permissions || {};
+      document.getElementById('perm-can_call').checked = !!perms.can_call;
+      document.getElementById('perm-can_video').checked = !!perms.can_video;
+      document.getElementById('perm-can_chat').checked = !!perms.can_chat;
+      document.getElementById('perm-can_share_gif').checked = !!perms.can_share_gif;
+
+      currentTimeWindow = contact.time_window || 'always';
+      document.querySelectorAll('.window-opt').forEach(b => {
+        b.classList.toggle('opt-selected', b.getAttribute('data-window') === currentTimeWindow);
+        b.classList.toggle('bg-sunny', b.getAttribute('data-window') === currentTimeWindow);
+        b.classList.toggle('text-on-sunny', b.getAttribute('data-window') === currentTimeWindow);
+        b.classList.toggle('bg-light-surface', b.getAttribute('data-window') !== currentTimeWindow);
+        b.classList.toggle('text-light-on-surface', b.getAttribute('data-window') !== currentTimeWindow);
+      });
+
+      renderConsentLog();
+    }
+
+    function renderConsentLog() {
+      const log = Silos.getConsentsForContact(selectedContactId);
+      const host = document.getElementById('consent-log');
+      if (log.length === 0) {
+        host.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant text-center py-gutter-sm">Nessun cambio consenso registrato.</p>';
+        return;
+      }
+      host.innerHTML = '';
+      log.slice(0, 10).forEach(c => {
+        const date = new Date(c.granted_at).toLocaleString('it-IT', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+        const status = c.granted ? 'Concesso' : 'Revocato';
+        const statusColor = c.granted ? 'text-emerald-pop' : 'text-light-error';
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-ink/10 last:border-0';
+        row.innerHTML =
+          '<div class="min-w-0 flex flex-col">' +
+            '<span class="font-label text-label-sm text-light-on-surface truncate">' + (c.consent_type || 'permesso') + '</span>' +
+            '<span class="font-mono text-label-sm text-light-on-surface-variant">' + date + '</span>' +
+          '</div>' +
+          '<span class="font-label text-label-sm ' + statusColor + ' shrink-0">' + status + '</span>';
+        host.appendChild(row);
+      });
+    }
+  </script>
+  <!-- PATCH-END M17_permessi_contatto:render_script -->
+
+  <!-- PATCH-START M17_permessi_contatto:interactions_script -->
+  <script>
+    (function () {
+      // Window options
+      document.querySelectorAll('.window-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentTimeWindow = btn.getAttribute('data-window');
+          document.querySelectorAll('.window-opt').forEach(b => {
+            b.classList.remove('opt-selected', 'bg-sunny', 'text-on-sunny');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.add('opt-selected', 'bg-sunny', 'text-on-sunny');
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+        });
+      });
+
+      // Save permissions
+      document.getElementById('btn-save-perms').addEventListener('click', () => {
+        const contacts = Silos.getContacts();
+        const contact = contacts.find(c => c.contact_id === selectedContactId) || getContacts().find(c => c.contact_id === selectedContactId);
+        if (!contact) return;
+
+        const oldPerms = contact.permissions || {};
+        const newPerms = {
+          can_call: document.getElementById('perm-can_call').checked,
+          can_video: document.getElementById('perm-can_video').checked,
+          can_chat: document.getElementById('perm-can_chat').checked,
+          can_share_gif: document.getElementById('perm-can_share_gif').checked
+        };
+
+        // Log consent changes to S12 (GDPR audit)
+        const permTypes = { can_call:'telephone_call', can_video:'video_call', can_chat:'social_chat', can_share_gif:'gif_sharing' };
+        Object.keys(newPerms).forEach(key => {
+          if (oldPerms[key] !== newPerms[key]) {
+            Silos.addConsent({
+              child_id: contact.child_id,
+              contact_id: contact.contact_id,
+              consent_type: permTypes[key],
+              granted: newPerms[key],
+              granted_by: 'parent',
+              policy_version: '1.0',
+              granted_at: new Date().toISOString(),
+              withdrawable: true
+            });
+          }
+        });
+
+        // Save to S4
+        contact.permissions = newPerms;
+        contact.time_window = currentTimeWindow;
+        Silos.upsertContact(contact);
+
+        const txt = document.getElementById('save-perms-text');
+        txt.textContent = 'Permessi Salvati!';
+        showToast('Permessi salvati in S4 + audit S12');
+        setTimeout(() => { txt.textContent = 'Salva Permessi'; }, 1600);
+        renderConsentLog();
+      });
+
+      renderContactSelector();
+    })();
+  </script>
+  <!-- PATCH-END M17_permessi_contatto:interactions_script -->
+</body>
+</html>
