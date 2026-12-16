@@ -10,9 +10,14 @@ Data ultimo aggiornamento: 2026-12-16
 ## Moduli sviluppati
 - M00 Branding v1.0 (DONE) - boot splash + animated mascot
   - URL pubblico: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M00_branding/index.html
+- M02 Pannello Genitore v1.0 (DONE) - PIN gate (SHA-256) + 3-tab config + localStorage silos (S1/S2/S4)
+  - URL pubblico: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M02_pannello_genitore/index.html
+  - Silos: S1 (config genitore), S2 (profilo bambino), S4 (rubrica contatti)
+  - Funzioni: PIN create/enter/change/reset, profilo bambino, mascotte, limiti tempo, sezioni toggle, contatti Tel/Social, backup JSON export/import
+  - NO PINK verificato, 18 guardian markers, DEMO-SEED dichiarato
 
 ## Moduli in coda
-M01_involucro (BLOCKED A13), M02_pannello_genitore (TODO), M03_canali_siti (BLOCKED A06/A07),
+M01_involucro (BLOCKED A13), M03_canali_siti (BLOCKED A06/A07),
 M04_dock_burger_giochi (TODO), M05_quaderno (TODO), M06_lavagna (BLOCKED A11),
 M07_fotocamera_gif (BLOCKED A13), M08_lens (BLOCKED A10), M09_social (BLOCKED A01/A15),
 M10_musica (BLOCKED A12), M11_telefono (TODO), M12_biblioteca (BLOCKED A08),
@@ -27,3 +32,4 @@ M19_boutique (TODO), M20_storytelling (TODO)
 - Production URL (latest): https://mobile-kwfdj644z-gb-faef.vercel.app/
 - Dashboard root: https://mobile-kwfdj644z-gb-faef.vercel.app/
 - M00 Branding splash: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M00_branding/index.html
+- M02 Pannello Genitore: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M02_pannello_genitore/index.html
