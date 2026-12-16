@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Project Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: #F0F7FF;
+      color: #090D16;
+      min-height: 100vh;
+      padding: 24px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #0037B0 0%, #1D4ED8 50%, #38BDF8 100%);
+      color: #FFFFFF;
+      padding: 32px 24px;
+      border-radius: 24px;
+      border: 4px solid #090D16;
+      box-shadow: 0 6px 0 #090D16;
+      margin-bottom: 24px;
+    }
+    header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .pipe-card {
+      background: #FFFFFF;
+      border: 3px solid #090D16;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 0 #090D16;
+    }
+    .pipe-card h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      margin-bottom: 8px;
+    }
+    .pipe-status {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 800;
+      border: 2px solid #090D16;
+      margin-bottom: 8px;
+    }
+    .status-ok { background: #059669; color: #FFFFFF; }
+    .status-partial { background: #FACC15; color: #090D16; }
+    .status-blocked { background: #BA1A1A; color: #FFFFFF; }
+    .pipe-meta {
+      font-family: 'Source Code Pro', monospace;
+      font-size: 12px;
+      color: #334155;
+      word-break: break-all;
+    }
+    .pipe-meta a {
+      color: #0037B0;
+      text-decoration: none;
+    }
+    .pipe-meta a:hover { text-decoration: underline; }
+
+    h2.section {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      margin: 24px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #090D16;
+    }
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .module-card {
+      background: #FFFFFF;
+      border: 2px solid #090D16;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 3px 0 #090D16;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+      display: block;
+    }
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 0 #090D16;
+    }
+    .module-card:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 0 #090D16;
+    }
+    .module-card .mid {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13px;
+      color: #0037B0;
+      font-weight: 700;
+    }
+    .module-card .mname {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .module-card .mstatus {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 6px;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1.5px solid #090D16;
+    }
+    .mstatus-done { background: #059669; color: #FFFFFF; }
+    .mstatus-wip { background: #FACC15; color: #090D16; }
+    .mstatus-todo { background: #E0F2FE; color: #090D16; }
+    .mstatus-blocked { background: #BA1A1A; color: #FFFFFF; }
+
+    .cta {
+      display: inline-block;
+      background: #FACC15;
+      color: #090D16;
+      border: 3px solid #090D16;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      box-shadow: 0 4px 0 #090D16;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+      margin: 16px 0;
+    }
+    .cta:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #090D16; }
+    .cta:active { transform: translateY(2px); box-shadow: 0 1px 0 #090D16; }
+
+    footer {
+      margin-top: 32px;
+      padding: 16px;
+      background: #090D16;
+      color: #FACC15;
+      border-radius: 12px;
+      font-family: 'Source Code Pro', monospace;
+      font-size: 12px;
+      text-align: center;
+    }
+    .legend {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      font-size: 12px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend i {
+      width: 12px;
+      height: 12px;
+      border-radius: 9999px;
+      border: 1.5px solid #090D16;
+      display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Mobile Kid</h1>
+      <p>Web app Android (Capacitor) di supervisione genitore per bambini · sotto 8 / 8+</p>
+    </header>
+
+    <h2 class="section">Pipeline pubblica</h2>
+    <div class="pipeline">
+      <div class="pipe-card">
+        <h3>GitHub</h3>
+        <span class="pipe-status status-ok">SBLOCCATO</span>
+        <div class="pipe-meta">
+          repo: <a href="https://github.com/webnerdgb74-prog/MOBILE-KID" target="_blank" rel="noopener">webnerdgb74-prog/MOBILE-KID</a><br>
+          branch: main<br>
+          push: attivo
+        </div>
+      </div>
+      <div class="pipe-card">
+        <h3>Vercel</h3>
+        <span class="pipe-status status-ok">SBLOCCATO</span>
+        <div class="pipe-meta">
+          team: gb-faef<br>
+          project: mobile-kid<br>
+          auto-deploy: main → production
+        </div>
+      </div>
+      <div class="pipe-card">
+        <h3>FreeLLMAPI</h3>
+        <span class="pipe-status status-partial">PARZIALE</span>
+        <div class="pipe-meta">
+          endpoint: 127.0.0.1:31416<br>
+          modelli: auto, auto:fast<br>
+          manca: unified API key
+        </div>
+      </div>
+      <div class="pipe-card">
+        <h3>Supabase</h3>
+        <span class="pipe-status status-blocked">BLOCCATO</span>
+        <div class="pipe-meta">
+          per modulo M09 Social<br>
+          richiede: URL, anon key,<br>service role, JWT secret
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section">Modulo attivo</h2>
+    <p style="margin-bottom: 12px; font-size: 14px;">
+      M00 Branding è il primo modulo sviluppato. Avvia il boot splash standalone con logo animato.
+    </p>
+    <a class="cta" href="src/modules/M00_branding/index.html">Avvia M00 Branding →</a>
+
+    <h2 class="section">Stato moduli (20 totali)</h2>
+    <div class="legend">
+      <span><i style="background:#059669"></i> completato</span>
+      <span><i style="background:#FACC15"></i> in sviluppo</span>
+      <span><i style="background:#E0F2FE"></i> da sviluppare</span>
+      <span><i style="background:#BA1A1A"></i> bloccato da asset</span>
+    </div>
+    <div class="modules">
+      <a class="module-card" href="src/modules/M00_branding/index.html">
+        <div class="mid">M00</div>
+        <div class="mname">Branding</div>
+        <span class="mstatus mstatus-done">DONE v1</span>
+      </a>
+      <div class="module-card">
+        <div class="mid">M01</div>
+        <div class="mname">Involucro</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A13</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M02</div>
+        <div class="mname">Pannello genitore</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M03</div>
+        <div class="mname">Canali e siti</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A06/A07</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M04</div>
+        <div class="mname">Dock burger giochi</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M05</div>
+        <div class="mname">Quaderno</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M06</div>
+        <div class="mname">Lavagna</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A11</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M07</div>
+        <div class="mname">Fotocamera GIF</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A13</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M08</div>
+        <div class="mname">Lens</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A10</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M09</div>
+        <div class="mname">Social</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A01/A15</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M10</div>
+        <div class="mname">Musica</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A12</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M11</div>
+        <div class="mname">Telefono</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M12</div>
+        <div class="mname">Biblioteca</div>
+        <span class="mstatus mstatus-blocked">BLOCKED A08</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M13</div>
+        <div class="mname">Hub AI</div>
+        <span class="mstatus mstatus-wip">CONFIG OK</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M14</div>
+        <div class="mname">Pubblicazione</div>
+        <span class="mstatus mstatus-done">DONE</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M15</div>
+        <div class="mname">Mascotte</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M16</div>
+        <div class="mname">Diario</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M17</div>
+        <div class="mname">Permessi contatto</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M18</div>
+        <div class="mname">Consenso GDPR</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M19</div>
+        <div class="mname">Boutique</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+      <div class="module-card">
+        <div class="mid">M20</div>
+        <div class="mname">Storytelling</div>
+        <span class="mstatus mstatus-todo">TODO</span>
+      </div>
+    </div>
+
+    <h2 class="section">Link utili</h2>
+    <div class="pipe-meta" style="background: #FFFFFF; border: 2px solid #090D16; border-radius: 12px; padding: 16px;">
+      <strong>Repo GitHub:</strong> <a href="https://github.com/webnerdgb74-prog/MOBILE-KID" target="_blank" rel="noopener">github.com/webnerdgb74-prog/MOBILE-KID</a><br>
+      <strong>Dashboard Vercel:</strong> <a href="https://vercel.com/gb-faef/mobile-kid" target="_blank" rel="noopener">vercel.com/gb-faef/mobile-kid</a><br>
+      <strong>Deploy production (latest):</strong> <a href="https://mobile-hoddqmybr-gb-faef.vercel.app" target="_blank" rel="noopener">mobile-hoddqmybr-gb-faef.vercel.app</a><br>
+      <strong>README analisi:</strong> <a href="README.md">README.md</a><br>
+      <strong>Stato progetto:</strong> <a href="docs/PROJECT_STATUS.md">docs/PROJECT_STATUS.md</a>
+    </div>
+
+    <footer>
+      Mobile Kid · scaffold v1.0 · aggiornamento 2026-12-16
+    </footer>
+  </div>
+</body>
+</html>

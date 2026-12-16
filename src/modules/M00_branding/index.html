@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Boot Splash (M00 Branding)</title>
+
+  <!-- PATCH-START M00_branding:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ink': '#090D16',
+            'sunny': '#FACC15',
+            'on-sunny': '#090D16',
+            'sky-pop': '#38BDF8',
+            'on-sky-pop': '#090D16',
+            'cobalt-pop': '#2563EB',
+            'on-cobalt-pop': '#FFFFFF',
+            'emerald-pop': '#059669',
+            'on-emerald-pop': '#1C1C1C',
+            'violet-pop': '#7E22CE',
+            'on-violet-pop': '#FFFFFF',
+            'amber-pop': '#EA580C',
+            'on-amber-pop': '#212121',
+            'success': '#059669',
+            'on-success': '#1C1C1C',
+            'warning': '#D97706',
+            'on-warning': '#2A2A2A',
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#FFFFFF',
+            'light-background': '#F0F7FF',
+            'light-on-background': '#090D16',
+            'light-surface': '#FFFFFF',
+            'light-on-surface': '#090D16',
+            'light-surface-container': '#E0F2FE',
+            'light-surface-container-high': '#FEF9C3',
+          },
+          borderRadius: {
+            'sm': '10px',
+            'DEFAULT': '16px',
+            'md': '20px',
+            'lg': '24px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Fredoka"', 'sans-serif'],
+            'headline': ['"Fredoka"', 'sans-serif'],
+            'title': ['"Nunito"', 'sans-serif'],
+            'body': ['"Nunito"', 'sans-serif'],
+            'label': ['"Fredoka"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- PATCH-END M00_branding:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    /* PATCH-START M00_branding:cartoon_styles */
+    .cartoon-stroke { stroke: #090D16; stroke-linecap: round; stroke-linejoin: round; }
+    .cartoon-shadow { box-shadow: 0 5px 0 #090D16; }
+    .cartoon-shadow-lg { box-shadow: 0 6px 0 #090D16; }
+    .cartoon-btn {
+      box-shadow: 0 3px 0 #090D16;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .cartoon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #090D16;
+    }
+    /* PATCH-END M00_branding:cartoon_styles */
+
+    /* PATCH-START M00_branding:logo_animato_animations */
+    @keyframes mascot-party {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+      25% { transform: translateY(-10px) rotate(-3deg) scale(0.97, 1.03); }
+      50% { transform: translateY(0px) rotate(0deg) scale(1.04, 0.96); }
+      75% { transform: translateY(-8px) rotate(3deg) scale(0.98, 1.02); }
+    }
+    @keyframes mascot-dance {
+      0%, 100% { transform: translateX(-6px) rotate(-6deg) translateY(0px); }
+      50% { transform: translateX(6px) rotate(6deg) translateY(-8px); }
+    }
+    @keyframes mascot-bounce {
+      0%, 100% { transform: translateY(0px) scale(1.06, 0.94); }
+      45% { transform: translateY(-22px) scale(0.95, 1.05); }
+    }
+    @keyframes arm-wave-left {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes arm-wave-right {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes bandana-flutter {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(-8deg) skewX(4deg); }
+    }
+    @keyframes bubble-float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.03); }
+    }
+    @keyframes glint-slide {
+      0%, 70% { transform: translateX(-45px); opacity: 0; }
+      82% { opacity: 0.85; }
+      100% { transform: translateX(65px); opacity: 0; }
+    }
+    @keyframes star-twinkle {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+    }
+    .mode-party #mascot-body { animation: mascot-party 1.1s ease-in-out infinite; transform-origin: center bottom; }
+    .mode-dance #mascot-body { animation: mascot-dance 0.85s ease-in-out infinite; transform-origin: center bottom; }
+    .mode-bounce #mascot-body { animation: mascot-bounce 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: center bottom; }
+    #arm-left { animation: arm-wave-left 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: right center; }
+    #arm-right { animation: arm-wave-right 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    #bandana-tails { animation: bandana-flutter 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    #speech-bubble { animation: bubble-float 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    #glasses-glint { animation: glint-slide 3.2s ease-in-out infinite; }
+    .twinkle-star { animation: star-twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .jump-now #mascot-body {
+      animation: none !important;
+      transform: translateY(-28px) scale(0.95, 1.07) !important;
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mode-party #mascot-body, .mode-dance #mascot-body, .mode-bounce #mascot-body,
+      #arm-left, #arm-right, #bandana-tails, #speech-bubble, #glasses-glint, .twinkle-star {
+        animation: none !important;
+      }
+    }
+    /* PATCH-END M00_branding:logo_animato_animations */
+
+    /* PATCH-START M00_branding:boot_overlay */
+    #boot-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0037B0 0%, #1D4ED8 50%, #38BDF8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: opacity 600ms ease-out;
+    }
+    #boot-overlay.fade-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .boot-spinner {
+      width: 64px;
+      height: 64px;
+      border: 6px solid rgba(250, 204, 21, 0.3);
+      border-top-color: #FACC15;
+      border-radius: 50%;
+      animation: boot-spin 800ms linear infinite;
+    }
+    @keyframes boot-spin {
+      to { transform: rotate(360deg); }
+    }
+    .boot-progress-bar {
+      width: 220px;
+      height: 14px;
+      background: #090D16;
+      border-radius: 9999px;
+      overflow: hidden;
+      box-shadow: 0 3px 0 #090D16;
+      margin-top: 24px;
+    }
+    .boot-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #FACC15, #EA580C, #059669);
+      transition: width 80ms linear;
+    }
+    /* PATCH-END M00_branding:boot_overlay */
+  </style>
+</head>
+
+<body class="bg-light-background text-light-on-background font-body select-none min-h-screen flex flex-col items-center justify-center p-4">
+
+  <!-- PATCH-START M00_branding:boot_overlay_markup -->
+  <div id="boot-overlay" role="status" aria-live="polite" aria-label="Caricamento Mobile Kid in corso">
+    <div class="font-headline text-light-on-primary text-3xl mb-2 drop-shadow-[0_3px_0_#090D16]">Mobile Kid</div>
+    <div class="font-title text-light-on-primary/90 text-sm mb-6">Caricamento in corso…</div>
+    <div class="boot-spinner" aria-hidden="true"></div>
+    <div class="boot-progress-bar" aria-hidden="true">
+      <div id="boot-progress-fill" class="boot-progress-fill"></div>
+    </div>
+    <div id="boot-status-text" class="font-label text-light-on-primary/80 text-xs mt-4">Inizializzazione…</div>
+  </div>
+  <!-- PATCH-END M00_branding:boot_overlay_markup -->
+
+  <main class="w-full max-w-md mx-auto">
+    <!-- Header -->
+    <header class="flex items-center justify-between px-4 py-3 bg-sky-pop border-4 border-ink cartoon-shadow rounded-xl mb-4">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-sunny border-2 border-ink font-headline text-title-md text-on-sunny">MK</span>
+        <span class="font-headline text-headline-sm text-on-sky-pop">M00 · Branding</span>
+      </div>
+      <span id="status-badge" class="px-3 py-1 rounded-full bg-light-surface border-2 border-ink font-label text-label-sm text-light-on-surface">
+        Tocca per saltare!
+      </span>
+    </header>
+
+    <!-- Logo stage (interactive) -->
+    <div id="logo-stage" class="mode-party w-full rounded-xl bg-light-surface border-4 border-ink cartoon-shadow overflow-hidden">
+
+      <!-- Mascotte canvas -->
+      <div id="mascot-tap-area" class="relative flex flex-col items-center justify-center pt-5 pb-3 px-4 bg-light-surface-container cursor-pointer">
+        <!-- Cel-shaded SVG Mascot (image-7be790 style + Bandana + Sunglasses + NO PINK) -->
+        <svg viewBox="0 0 360 320" class="w-72 h-64 overflow-visible" role="img" aria-label="Mascotte Mobile Kid con bandana arancione e occhiali da sole">
+          <defs>
+            <linearGradient id="phoneBodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"></stop>
+              <stop offset="55%" stop-color="#1D4ED8"></stop>
+              <stop offset="100%" stop-color="#0037B0"></stop>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FEF9C3"></stop>
+              <stop offset="100%" stop-color="#FDE047"></stop>
+            </linearGradient>
+            <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E293B"></stop>
+              <stop offset="100%" stop-color="#090D16"></stop>
+            </linearGradient>
+            <clipPath id="lensClip">
+              <rect x="112" y="128" width="56" height="34" rx="10"></rect>
+              <rect x="180" y="128" width="56" height="34" rx="10"></rect>
+            </clipPath>
+          </defs>
+
+          <!-- Ground shadow -->
+          <ellipse cx="174" cy="296" rx="76" ry="12" fill="#090D16" opacity="0.18"></ellipse>
+
+          <!-- Floating decorative stars (no pink!) -->
+          <g class="twinkle-star" style="animation-delay: 0s;">
+            <path d="M54 92 L58 102 L68 104 L60 111 L62 121 L54 116 L46 121 L48 111 L40 104 L50 102 Z" fill="#FACC15" class="cartoon-stroke" stroke-width="3.5"></path>
+          </g>
+          <g class="twinkle-star" style="animation-delay: 0.7s;">
+            <path d="M308 214 L311 221 L319 223 L313 228 L314 236 L308 232 L302 236 L303 228 L297 223 L305 221 Z" fill="#38BDF8" class="cartoon-stroke" stroke-width="3.5"></path>
+          </g>
+
+          <!-- Animated Mascot Group -->
+          <g id="mascot-body">
+            <path d="M126 32 Q174 14 224 32" fill="none" class="cartoon-stroke" stroke-width="4.5"></path>
+            <path d="M98 54 Q88 68 88 82" fill="none" class="cartoon-stroke" stroke-width="3.5"></path>
+
+            <g id="arm-left">
+              <path d="M104 176 C72 174 58 150 66 130 C72 118 88 122 88 136 C88 148 96 154 106 156 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></path>
+              <path d="M72 134 C72 128 78 128 79 135" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path>
+            </g>
+
+            <g id="arm-right">
+              <path d="M244 176 C276 174 290 150 282 130 C276 118 260 122 260 136 C260 148 252 154 242 156 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></path>
+              <path d="M276 134 C276 128 270 128 269 135" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path>
+            </g>
+
+            <rect x="100" y="48" width="148" height="236" rx="30" fill="url(#phoneBodyGrad)" class="cartoon-stroke" stroke-width="6.5"></rect>
+            <path d="M114 78 L114 252" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"></path>
+            <rect x="114" y="84" width="120" height="162" rx="16" fill="url(#screenGrad)" class="cartoon-stroke" stroke-width="5"></rect>
+            <path d="M120 90 L214 90 L120 202 Z" fill="#FFFFFF" opacity="0.32"></path>
+            <circle cx="148" cy="66" r="3.5" fill="#090D16"></circle>
+            <rect x="158" y="62.5" width="32" height="7" rx="3.5" fill="#090D16"></rect>
+            <circle cx="174" cy="264" r="10" fill="#FACC15" class="cartoon-stroke" stroke-width="4"></circle>
+
+            <!-- COOL BANDANA (Bright Orange-Red #EA580C with white dots & fluttering tails - NO PINK) -->
+            <g id="bandana">
+              <g id="bandana-tails">
+                <path d="M100 94 C78 82 64 92 66 106 C76 108 88 106 100 104 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="4.5"></path>
+                <path d="M98 102 C76 112 68 124 76 134 C86 128 94 118 102 110 Z" fill="#C2410C" class="cartoon-stroke" stroke-width="4.5"></path>
+              </g>
+              <path d="M97 86 Q174 72 251 86 L251 112 Q174 98 97 112 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="5"></path>
+              <path d="M108 90 Q174 78 240 90" fill="none" stroke="#FDBA74" stroke-width="3.5" stroke-linecap="round"></path>
+              <circle cx="136" cy="96" r="3.2" fill="#FFFFFF"></circle>
+              <circle cx="174" cy="92" r="3.5" fill="#FFFFFF"></circle>
+              <circle cx="212" cy="96" r="3.2" fill="#FFFFFF"></circle>
+              <circle cx="101" cy="99" r="9.5" fill="#EA580C" class="cartoon-stroke" stroke-width="4.5"></circle>
+            </g>
+
+            <!-- COOL SUNGLASSES (Wayfarer style with animated glint) -->
+            <g id="sunglasses">
+              <path d="M104 136 L114 138 M234 138 L244 136" fill="none" class="cartoon-stroke" stroke-width="5.5"></path>
+              <path d="M166 138 Q174 133 182 138" fill="none" class="cartoon-stroke" stroke-width="5.5"></path>
+              <rect x="112" y="128" width="56" height="34" rx="10" fill="url(#lensGrad)" class="cartoon-stroke" stroke-width="5.5"></rect>
+              <rect x="180" y="128" width="56" height="34" rx="10" fill="url(#lensGrad)" class="cartoon-stroke" stroke-width="5.5"></rect>
+              <path d="M120 135 L134 135 L122 154 L116 154 Z" fill="#38BDF8" opacity="0.7"></path>
+              <path d="M188 135 L202 135 L190 154 L184 154 Z" fill="#38BDF8" opacity="0.7"></path>
+              <g clip-path="url(#lensClip)">
+                <rect id="glasses-glint" x="120" y="122" width="16" height="48" transform="skewX(-20)" fill="#FFFFFF" opacity="0.75"></rect>
+              </g>
+            </g>
+
+            <!-- Warm Orange Cheeks (NO PINK) -->
+            <ellipse cx="134" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+            <ellipse cx="214" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+
+            <!-- Happy Big Cartoon Smile -->
+            <path d="M150 180 Q174 206 198 180 Z" fill="#991B1B" class="cartoon-stroke" stroke-width="4.5"></path>
+            <path d="M161 190 Q174 185 187 190 Q174 197 161 190 Z" fill="#FB923C"></path>
+
+            <!-- Speech Bubble -->
+            <g id="speech-bubble">
+              <path d="M236 62 C236 36 276 26 306 36 C332 45 336 74 316 90 C298 104 268 102 254 92 L238 102 L245 84 C239 78 236 70 236 62 Z" fill="#FACC15" class="cartoon-stroke" stroke-width="5"></path>
+              <path d="M252 46 Q276 36 298 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"></path>
+              <text id="bubble-text" x="284" y="72" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#090D16">COOL!</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Chunky Cartoon Title Badge -->
+        <div class="flex items-center justify-center gap-1.5 -mt-2 mb-1">
+          <span class="px-2.5 py-1 rounded-sm bg-light-primary text-light-on-primary border-2 border-ink font-headline text-headline-sm cartoon-btn">M</span>
+          <span class="px-2.5 py-1 rounded-sm bg-sunny text-on-sunny border-2 border-ink font-headline text-headline-sm cartoon-btn">O</span>
+          <span class="px-2.5 py-1 rounded-sm bg-emerald-pop text-light-surface border-2 border-ink font-headline text-headline-sm cartoon-btn">B</span>
+          <span class="px-2.5 py-1 rounded-sm bg-sky-pop text-on-sky-pop border-2 border-ink font-headline text-headline-sm cartoon-btn">I</span>
+          <span class="px-2.5 py-1 rounded-sm bg-amber-pop text-light-surface border-2 border-ink font-headline text-headline-sm cartoon-btn">L</span>
+          <span class="px-2.5 py-1 rounded-sm bg-violet-pop text-on-violet-pop border-2 border-ink font-headline text-headline-sm cartoon-btn">E</span>
+          <span class="w-1.5"></span>
+          <span class="px-3 py-1 rounded-sm bg-ink text-sunny border-2 border-ink font-headline text-headline-sm cartoon-btn">KID</span>
+        </div>
+      </div>
+
+      <!-- Animation Controls -->
+      <div class="flex items-center justify-center gap-2 p-3 bg-light-surface border-t-4 border-ink flex-wrap">
+        <button type="button" data-mode="party" class="mode-btn cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer">Festa</button>
+        <button type="button" data-mode="dance" class="mode-btn cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">Ballo</button>
+        <button type="button" data-mode="bounce" class="mode-btn cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">Rimbalzo</button>
+        <button type="button" id="btn-jump" class="cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink font-label text-label-sm cursor-pointer">Salta!</button>
+      </div>
+    </div>
+
+    <!-- Module info footer -->
+    <footer class="mt-4 p-4 bg-light-surface border-2 border-ink rounded-xl text-center">
+      <p class="font-headline text-headline-sm text-light-on-background">Modulo M00 · Branding</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant mt-1">
+        Boot splash standalone · Logo animato con bandana arancione + occhiali (NO PINK)
+      </p>
+      <p class="font-mono text-xs text-light-on-surface-variant mt-2 opacity-70">
+        ID modulo: M00_branding · Asset A09 (SVG ufficiale) ancora bloccato
+      </p>
+    </footer>
+  </main>
+
+  <!-- PATCH-START M00_branding:logo_interactions_script -->
+  <script>
+    (function () {
+      const stage = document.getElementById('logo-stage');
+      const tapArea = document.getElementById('mascot-tap-area');
+      const bubbleText = document.getElementById('bubble-text');
+      const statusBadge = document.getElementById('status-badge');
+      const phrases = ['COOL!', 'CIAO!', 'GIOCA!', 'SUPER!', 'BOING!'];
+      let phraseIdx = 0;
+
+      function triggerJump() {
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        if (bubbleText) bubbleText.textContent = phrases[phraseIdx];
+        if (statusBadge) statusBadge.textContent = 'Boing! ' + phrases[phraseIdx];
+        stage.classList.add('jump-now');
+        setTimeout(() => stage.classList.remove('jump-now'), 240);
+      }
+
+      tapArea?.addEventListener('click', triggerJump);
+      document.getElementById('btn-jump')?.addEventListener('click', triggerJump);
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-mode');
+          stage.classList.remove('mode-party', 'mode-dance', 'mode-bounce');
+          stage.classList.add('mode-' + mode);
+          document.querySelectorAll('.mode-btn').forEach((b) => {
+            b.classList.remove('bg-sunny', 'text-on-sunny');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+          btn.classList.add('bg-sunny', 'text-on-sunny');
+        });
+      });
+    })();
+  </script>
+  <!-- PATCH-END M00_branding:logo_interactions_script -->
+
+  <!-- PATCH-START M00_branding:boot_sequence_script -->
+  <script>
+    (function () {
+      const overlay = document.getElementById('boot-overlay');
+      const fill = document.getElementById('boot-progress-fill');
+      const status = document.getElementById('boot-status-text');
+      const stages = [
+        { pct: 15, msg: 'Verifica configurazione genitore (S1)…' },
+        { pct: 35, msg: 'Caricamento profilo bambino (S2)…' },
+        { pct: 55, msg: 'Inizializzazione catalogo approvato (S3)…' },
+        { pct: 75, msg: 'Sincronizzazione silos locali…' },
+        { pct: 92, msg: 'Verifica stato sessione (S8)…' },
+        { pct: 100, msg: 'Pronto!' },
+      ];
+      let i = 0;
+      function step() {
+        if (i >= stages.length) {
+          setTimeout(() => {
+            overlay.classList.add('fade-out');
+            setTimeout(() => { overlay.style.display = 'none'; }, 600);
+          }, 400);
+          return;
+        }
+        const s = stages[i++];
+        if (fill) fill.style.width = s.pct + '%';
+        if (status) status.textContent = s.msg;
+        setTimeout(step, 450);
+      }
+      // Avvia dopo 300ms (dà tempo al DOM di renderizzare)
+      setTimeout(step, 300);
+    })();
+  </script>
+  <!-- PATCH-END M00_branding:boot_sequence_script -->
+</body>
+</html>
