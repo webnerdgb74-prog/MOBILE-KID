@@ -45,7 +45,7 @@ Regole fisse rispettate:
 | ID | Asset | Stato |
 |---|---|---|
 | A02 | FreeLLMAPI endpoint + provider keys | **PARZIALE** — endpoint `http://127.0.0.1:31416/v1/chat/completions` (modelli `auto`, `auto:fast`) + provider keys Google/Groq salvati in `key_folders/M13_hub_ai/keys.json`. **MANCA unified API key** da usare come Bearer token (diversa dalle provider keys). |
-| A04 | URL repo GitHub | **PARZIALE** — `https://github.com/webnerdgb74-prog/MOBILE-KID.git` ricevuto, repo vuota pronta. Git locale inizializzato con commit `db1cf3d`. **MANCA PAT GitHub** per push. Vedi `mobile-kid/src/modules/M14_pubblicazione/README_modulo.md`. |
+| A04 | URL repo GitHub + PAT | **SBLOCCATO** — `https://github.com/webnerdgb74-prog/MOBILE-KID.git`, PAT salvato in `key_folders/M14_pubblicazione/.env` (chmod 600, gitignored). Push iniziale completato: commit `4a00c9f` su `main`, 22 file caricati (struttura + 16 UI ref + design system + README). key_folders correttamente escluso dal repo. |
 | A05 | Vercel account/team | **BLOCCATO** — plugin Vercel MCP connesso ma nessun team disponibile. Serve: (a) collegare team al plugin, oppure (b) `VERCEL_TOKEN` per CLI, oppure (c) Giovanni fa deploy manuale. |
 
 #### Asset ancora totalmente mancanti
@@ -55,7 +55,7 @@ Regole fisse rispettate:
 | A01 | Credenziali Supabase (URL, anon key, service role key, JWT secret) | M09 Social | RLS da configurare per minori, consenso genitore, GDPR |
 | A02 | Endpoint + chiavi FreeLLMAPI (server locale Giovanni) | M13 Hub AI | **PARZIALMENTE SBLOCCATO**: endpoint + provider keys ricevuti; MANCA unified API key. Vedi `mobile-kid/src/modules/M13_hub_ai/README_modulo.md` |
 | A03 | Scheda master connessioni di Giovanni | Tutti | Anagrafica unica deployment (Regola 8) |
-| A04 | Nome repository GitHub + account + token PAT + webhook | M14 Pubblicazione | URL ricevuto: `webnerdgb74-prog/MOBILE-KID`. MANCA PAT per push |
+| A04 | Nome repository GitHub + account + token PAT + webhook | M14 Pubblicazione | **SBLOCCATO**: URL + PAT forniti, push iniziale completato (commit `4a00c9f` su `main`) |
 | A05 | Account Vercel + team ID + progetto | M14 Pubblicazione | Plugin Vercel connesso, nessun team disponibile. Da collegare o usare token CLI |
 | A06 | Link canali gratuiti verificati (YouTube Kids, RaiPlay Yoyo, Khan Academy Kids, Disney+, Netflix Kids profilo bimbi) | M03 Canali | Verificare embeddability in cornice TV |
 | A07 | Link siti lista bianca (Wikipedia ragazzi, National Geographic Kids, Rai Yoyo, Khan Academy, Scratch) | M03 Browser | Verificare anti-framing X-Frame-Options |
