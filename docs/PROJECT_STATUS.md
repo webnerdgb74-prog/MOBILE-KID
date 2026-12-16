@@ -20,10 +20,15 @@ Data ultimo aggiornamento: 2026-12-16
   - Silos: S1 (read enabled_sections), S2 (read+write total_score/badges_earned/game_records)
   - Funzioni: Mac-style dock filtrato, burger drawer, fan drawer, bacheca trofei (6 badge), 3 giochi formativi, filter chips
   - NO PINK verificato (0 #E11D48), 23 guardian markers, DEMO-SEED fallback
+- M05 Quaderno v1.0 (DONE) - archivio locale con IndexedDB + localStorage
+  - URL pubblico: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M05_quaderno/index.html
+  - Silos: S5 (entries localStorage + blobs IndexedDB), S2 (read child_id)
+  - Funzioni: gallery grid, filter per tipo, add photo/drawing/note, detail modal, delete, FAB, type stats
+  - NO PINK verificato (0 #E11D48), 16 guardian markers
 
 ## Moduli in coda
 M01_involucro (BLOCKED A13), M03_canali_siti (BLOCKED A06/A07),
-M05_quaderno (TODO), M06_lavagna (BLOCKED A11),
+M06_lavagna (BLOCKED A11),
 M07_fotocamera_gif (BLOCKED A13), M08_lens (BLOCKED A10), M09_social (BLOCKED A01/A15),
 M10_musica (BLOCKED A12), M11_telefono (TODO), M12_biblioteca (BLOCKED A08),
 M13_hub_ai (CONFIG OK), M14_pubblicazione (DONE), M15_mascotte (TODO),
@@ -39,3 +44,4 @@ M19_boutique (TODO), M20_storytelling (TODO)
 - M00 Branding splash: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M00_branding/index.html
 - M02 Pannello Genitore: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M02_pannello_genitore/index.html
 - M04 Home Launcher: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M04_dock_burger_giochi/index.html
+- M05 Quaderno: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M05_quaderno/index.html
