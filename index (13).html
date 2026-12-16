@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Pannello Genitore (M02)</title>
+
+  <!-- PATCH-START M02_pannello_genitore:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    /** @type {import('tailwindcss').Config} */
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'ink': '#090D16',
+            'sunny': '#FACC15',
+            'on-sunny': '#090D16',
+            'sky-pop': '#38BDF8',
+            'on-sky-pop': '#090D16',
+            'cobalt-pop': '#2563EB',
+            'on-cobalt-pop': '#FFFFFF',
+            'emerald-pop': '#059669',
+            'on-emerald-pop': '#1C1C1C',
+            'violet-pop': '#7E22CE',
+            'on-violet-pop': '#FFFFFF',
+            'amber-pop': '#EA580C',
+            'on-amber-pop': '#212121',
+            'success': '#059669',
+            'on-success': '#1C1C1C',
+            'warning': '#D97706',
+            'on-warning': '#2A2A2A',
+            'light-primary': '#0037B0',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#1D4ED8',
+            'light-on-primary-container': '#FFFFFF',
+            'light-background': '#F0F7FF',
+            'light-on-background': '#090D16',
+            'light-surface': '#FFFFFF',
+            'light-on-surface': '#090D16',
+            'light-surface-container-low': '#F3F2FE',
+            'light-surface-container': '#E0F2FE',
+            'light-surface-container-high': '#FEF9C3',
+            'light-on-surface-variant': '#334155',
+            'light-outline': '#090D16',
+            'light-outline-variant': '#CBD5E1',
+            'light-error': '#BA1A1A',
+            'light-on-error': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '10px',
+            'DEFAULT': '16px',
+            'md': '20px',
+            'lg': '24px',
+            'xl': '28px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'section': '28px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Fredoka"', 'sans-serif'],
+            'headline': ['"Fredoka"', 'sans-serif'],
+            'title': ['"Nunito"', 'sans-serif'],
+            'body': ['"Nunito"', 'sans-serif'],
+            'label': ['"Fredoka"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M02_pannello_genitore:cartoon_styles -->
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-stroke { stroke: #090D16; stroke-linecap: round; stroke-linejoin: round; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; }
+    .cartoon-btn {
+      box-shadow: 0 3px 0 #090D16;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .cartoon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #090D16;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; }
+    .btn-3d-dome {
+      position: relative;
+      background-image:
+        radial-gradient(85% 55% at 32% 10%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.16) 45%, transparent 72%),
+        linear-gradient(175deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 55%, rgba(255, 255, 255, 0.04) 100%);
+      box-shadow: 0 6px 0 #090D16, inset 0 3px 0 rgba(255,255,255,0.6), inset 0 -4px 0 rgba(9,13,22,0.2);
+      transform: translateY(-2px);
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+    }
+    .btn-3d-dome.is-selected {
+      outline: 3px solid #FACC15;
+      outline-offset: 2px;
+      box-shadow: 0 6px 0 #090D16, 0 0 18px 4px rgba(250,204,21,0.7), inset 0 3px 0 rgba(255,255,255,0.8);
+    }
+    .btn-3d-dome:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; }
+  </style>
+  <!-- PATCH-END M02_pannello_genitore:cartoon_styles -->
+
+  <!-- PATCH-START M02_pannello_genitore:pin_gate_styles -->
+  <style>
+    #pin-gate {
+      position: fixed; inset: 0; z-index: 998;
+      background: linear-gradient(135deg, #0037B0 0%, #1D4ED8 50%, #38BDF8 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 16px;
+      transition: opacity 420ms ease-out;
+    }
+    #pin-gate.fade-out { opacity: 0; pointer-events: none; }
+    .pin-dot {
+      width: 16px; height: 16px; border-radius: 50%;
+      border: 3px solid #090D16; background: transparent;
+      transition: background 160ms ease, transform 160ms ease;
+    }
+    .pin-dot.filled { background: #FACC15; transform: scale(1.15); }
+    .pin-keypad-btn {
+      width: 64px; height: 64px; border-radius: 16px;
+      background: #FFFFFF; color: #090D16;
+      border: 3px solid #090D16;
+      box-shadow: 0 4px 0 #090D16;
+      font-family: "Source Code Pro", monospace; font-weight: 700; font-size: 26px;
+      cursor: pointer;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .pin-keypad-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #090D16; }
+    @keyframes pin-shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .pin-shake { animation: pin-shake 400ms ease-in-out; }
+  </style>
+  <!-- PATCH-END M02_pannello_genitore:pin_gate_styles -->
+
+  <!-- PATCH-START M02_pannello_genitore:tab_styles -->
+  <style>
+    .tab-btn { transition: background 160ms ease, color 160ms ease; }
+    .tab-btn.active { background: #FACC15; color: #090D16; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: flex; }
+    @keyframes panel-enter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel.active { animation: panel-enter 220ms cubic-bezier(0.2, 0, 0, 1); }
+    @media (prefers-reduced-motion: reduce) {
+      .tab-panel.active { animation: none; }
+      .pin-shake { animation: none; }
+    }
+  </style>
+  <!-- PATCH-END M02_pannello_genitore:tab_styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <!-- PATCH-START M02_pannello_genitore:pin_gate_markup -->
+  <div id="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pin-gate-title">
+    <!-- Mini mascot -->
+    <svg viewBox="0 0 360 320" class="w-40 h-36 mb-2 overflow-visible" role="img" aria-label="Mascotte Mobile Kid">
+      <defs>
+        <linearGradient id="pinPhoneGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#38BDF8"></stop><stop offset="55%" stop-color="#1D4ED8"></stop><stop offset="100%" stop-color="#0037B0"></stop>
+        </linearGradient>
+        <linearGradient id="pinScreenGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FEF9C3"></stop><stop offset="100%" stop-color="#FDE047"></stop>
+        </linearGradient>
+        <linearGradient id="pinLensGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1E293B"></stop><stop offset="100%" stop-color="#090D16"></stop>
+        </linearGradient>
+      </defs>
+      <ellipse cx="174" cy="296" rx="76" ry="12" fill="#090D16" opacity="0.18"></ellipse>
+      <g id="pin-mascot-body">
+        <g id="pin-arm-left"><path d="M104 176 C72 174 58 150 66 130 C72 118 88 122 88 136 C88 148 96 154 106 156 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></path></g>
+        <g id="pin-arm-right"><path d="M244 176 C276 174 290 150 282 130 C276 118 260 122 260 136 C260 148 252 154 242 156 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></path></g>
+        <rect x="100" y="48" width="148" height="236" rx="30" fill="url(#pinPhoneGrad)" class="cartoon-stroke" stroke-width="6.5"></rect>
+        <rect x="114" y="84" width="120" height="162" rx="16" fill="url(#pinScreenGrad)" class="cartoon-stroke" stroke-width="5"></rect>
+        <circle cx="174" cy="264" r="10" fill="#FACC15" class="cartoon-stroke" stroke-width="4"></circle>
+        <g id="pin-bandana">
+          <path d="M97 86 Q174 72 251 86 L251 112 Q174 98 97 112 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="5"></path>
+          <circle cx="136" cy="96" r="3.2" fill="#FFFFFF"></circle>
+          <circle cx="174" cy="92" r="3.5" fill="#FFFFFF"></circle>
+          <circle cx="212" cy="96" r="3.2" fill="#FFFFFF"></circle>
+        </g>
+        <g id="pin-sunglasses">
+          <rect x="112" y="128" width="56" height="34" rx="10" fill="url(#pinLensGrad)" class="cartoon-stroke" stroke-width="5.5"></rect>
+          <rect x="180" y="128" width="56" height="34" rx="10" fill="url(#pinLensGrad)" class="cartoon-stroke" stroke-width="5.5"></rect>
+        </g>
+        <ellipse cx="134" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+        <ellipse cx="214" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+        <path d="M150 180 Q174 206 198 180 Z" fill="#991B1B" class="cartoon-stroke" stroke-width="4.5"></path>
+      </g>
+    </svg>
+
+    <h1 id="pin-gate-title" class="font-headline text-light-on-primary text-2xl mb-1 drop-shadow-[0_2px_0_#090D16]">Area Genitori</h1>
+    <p id="pin-gate-subtitle" class="font-body text-light-on-primary/90 text-sm mb-5">Inserisci il PIN per accedere</p>
+
+    <div id="pin-dots" class="flex items-center justify-center gap-3 mb-6">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+
+    <div id="pin-keypad" class="grid grid-cols-3 gap-3 mb-4">
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="1">1</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="2">2</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="3">3</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="4">4</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="5">5</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="6">6</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="7">7</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="8">8</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="9">9</button>
+      <button type="button" class="pin-keypad-btn cartoon-btn opacity-0 pointer-events-none" data-key="" aria-hidden="true"></button>
+      <button type="button" class="pin-keypad-btn cartoon-btn" data-key="0">0</button>
+      <button type="button" id="pin-back" class="pin-keypad-btn cartoon-btn flex items-center justify-center" aria-label="Cancella">
+        <span class="material-symbols-outlined" style="font-size:22px">backspace</span>
+      </button>
+    </div>
+
+    <p id="pin-error" class="font-label text-label-sm text-sunny min-h-[16px] text-center"></p>
+    <button id="pin-reset" type="button" class="mt-2 font-body text-body-sm text-light-on-primary/70 underline cursor-pointer hidden">PIN dimenticato? Reset completo</button>
+  </div>
+  <!-- PATCH-END M02_pannello_genitore:pin_gate_markup -->
+
+  <!-- Main app (hidden until PIN verified) -->
+  <div id="parent-app" class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl" hidden>
+
+    <!-- PATCH-START M02_pannello_genitore:app_header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../../../../index.html" aria-label="Torna alla dashboard" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Area Genitori</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Pannello di controllo · M02</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="px-gutter-md py-gutter-xs rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm">Protetto</span>
+        <button id="btn-lock" type="button" aria-label="Blocca pannello" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+        </button>
+      </div>
+    </header>
+    <!-- PATCH-END M02_pannello_genitore:app_header -->
+
+    <!-- PATCH-START M02_pannello_genitore:tab_navigation -->
+    <nav class="px-page-margin pt-gutter-md flex gap-gutter-sm" role="tablist" aria-label="Sezioni pannello genitore">
+      <button role="tab" data-tab="profile" class="tab-btn active cartoon-btn px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">child_care</span>
+        <span>Profilo Bambino</span>
+      </button>
+      <button role="tab" data-tab="settings" class="tab-btn cartoon-btn px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">settings</span>
+        <span>Impostazioni</span>
+      </button>
+      <button role="tab" data-tab="contacts" class="tab-btn cartoon-btn px-gutter-lg py-gutter-sm rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">contacts</span>
+        <span>Contatti</span>
+      </button>
+    </nav>
+    <!-- PATCH-END M02_pannello_genitore:tab_navigation -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- ===================== TAB: PROFILO BAMBINO (S2) ===================== -->
+      <!-- PATCH-START M02_pannello_genitore:tab_profile_markup -->
+      <section id="tab-panel-profile" class="tab-panel active flex-col gap-gutter-xl" role="tabpanel" aria-label="Profilo Bambino">
+
+        <!-- Live preview badge -->
+        <div class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center gap-gutter-md">
+          <span id="profile-avatar-badge" class="w-16 h-16 shrink-0 rounded-xl bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center font-headline text-display-lg-mobile">L</span>
+          <div class="min-w-0">
+            <h2 id="profile-preview-name" class="font-headline text-headline-md text-on-sky-pop">Leo</h2>
+            <p id="profile-preview-meta" class="font-body text-body-sm text-on-sky-pop">9 anni · Fascia 8+ anni</p>
+          </div>
+        </div>
+
+        <!-- Child details -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="child-name-input" class="font-headline text-headline-sm text-light-on-background">Nome o Soprannome</label>
+            <input id="child-name-input" type="text" placeholder="Es. Leo, Giulia..." class="cartoon-shadow w-full px-gutter-md py-gutter-md rounded-lg bg-light-surface text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0 focus:border-light-primary">
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="child-age-input" class="font-headline text-headline-sm text-light-on-background">Età</label>
+              <input id="child-age-input" type="number" min="3" max="14" class="cartoon-shadow w-full px-gutter-md py-gutter-md rounded-lg bg-light-surface text-light-on-surface border-2 border-ink font-mono text-mono-md tabular-nums focus:ring-0 focus:border-light-primary">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-headline text-headline-sm text-light-on-background">Colore Badge</span>
+              <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+                <button type="button" data-badge-bg="bg-amber-pop text-on-amber-pop" aria-label="Arancione" class="badge-color-opt w-10 h-10 rounded-full bg-amber-pop border-2 border-ink cursor-pointer"></button>
+                <button type="button" data-badge-bg="bg-emerald-pop text-on-emerald-pop" aria-label="Verde" class="badge-color-opt w-10 h-10 rounded-full bg-emerald-pop border-2 border-ink cursor-pointer"></button>
+                <button type="button" data-badge-bg="bg-cobalt-pop text-on-cobalt-pop" aria-label="Blu" class="badge-color-opt w-10 h-10 rounded-full bg-cobalt-pop border-2 border-ink cursor-pointer"></button>
+                <button type="button" data-badge-bg="bg-violet-pop text-on-violet-pop" aria-label="Viola" class="badge-color-opt w-10 h-10 rounded-full bg-violet-pop border-2 border-ink cursor-pointer"></button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Passioni -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Passioni Preferite</h2>
+          <div id="interests-chips" class="flex flex-wrap gap-gutter-sm"></div>
+        </div>
+
+        <!-- Sicurezza & limiti -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Sicurezza & Limiti</h2>
+          <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink overflow-hidden">
+            <div class="flex items-center justify-between p-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="material-symbols-outlined text-amber-pop" aria-hidden="true">timer</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface">Limite Giornaliero</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Tempo massimo di schermo al giorno</p>
+                </div>
+              </div>
+              <span id="profile-time-badge" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border-2 border-ink font-mono text-label-sm tabular-nums">60m</span>
+            </div>
+            <label class="flex items-center justify-between p-gutter-md border-t-2 border-ink cursor-pointer">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="material-symbols-outlined text-emerald-pop" aria-hidden="true">bedtime</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface">Pausa Notturna</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant">Blocca app dalle 21:00 alle 07:30</p>
+                </div>
+              </div>
+              <input id="profile-night-pause" type="checkbox" class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+            </label>
+          </div>
+        </div>
+
+        <!-- Save -->
+        <div class="pt-gutter-sm">
+          <button id="btn-save-profile" type="button" class="cartoon-btn cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
+            <span id="save-profile-label">Salva Profilo Bambino</span>
+          </button>
+        </div>
+      </section>
+      <!-- PATCH-END M02_pannello_genitore:tab_profile_markup -->
+
+      <!-- ===================== TAB: IMPOSTAZIONI (S1 + S2 mascotte) ===================== -->
+      <!-- PATCH-START M02_pannello_genitore:tab_settings_markup -->
+      <section id="tab-panel-settings" class="tab-panel flex-col gap-section" role="tabpanel" aria-label="Impostazioni">
+
+        <!-- Child identity block -->
+        <div class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <div class="w-14 h-14 shrink-0 rounded-lg bg-sky-pop border-2 border-ink flex items-center justify-center">
+              <span id="settings-child-initial" class="font-headline text-headline-lg text-on-sky-pop">L</span>
+            </div>
+            <div class="min-w-0">
+              <h2 id="settings-child-name" class="font-headline text-headline-md text-light-on-surface">Leo</h2>
+              <p id="settings-child-meta" class="font-body text-body-sm text-light-on-surface-variant">Profilo attivo · 9 anni</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mascotte customization -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Personalizza Mascotte</h2>
+          <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="mascot-name-input" class="font-label text-label-sm text-light-on-surface-variant">Dai il nome alla tua mascotte</label>
+              <input id="mascot-name-input" type="text" placeholder="Es. Leo, Turbo, Spark..." class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-headline text-headline-sm focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Colore Bandana</span>
+                <span id="bandana-selected-label" class="font-label text-label-sm text-light-primary">Arancio</span>
+              </div>
+              <div class="grid grid-cols-5 gap-gutter-xs" role="group" aria-label="Seleziona colore bandana">
+                <button type="button" data-bandana-color="Arancio" data-bandana-hex="#EA580C" aria-pressed="true" class="bandana-color-btn btn-3d-dome is-selected cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">Arancio</button>
+                <button type="button" data-bandana-color="Giallo" data-bandana-hex="#FACC15" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-[11px] text-center cursor-pointer">Giallo</button>
+                <button type="button" data-bandana-color="Blu" data-bandana-hex="#2563EB" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">Blu</button>
+                <button type="button" data-bandana-color="Verde" data-bandana-hex="#059669" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">Verde</button>
+                <button type="button" data-bandana-color="Viola" data-bandana-hex="#7E22CE" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">Viola</button>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-amber-pop" style="font-size:16px">block</span>
+                <span>Rosa (#E11D48) non consentito — direttiva NO PINK</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Age band -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Fascia d'Età</h2>
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <button type="button" data-age="under8" class="age-card btn-3d-dome cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs text-left cursor-pointer">
+              <span class="font-headline text-headline-sm">Sotto gli 8 anni</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant">Niente telefono né social. Libri illustrati.</span>
+            </button>
+            <button type="button" data-age="plus8" class="age-card btn-3d-dome is-selected cartoon-press rounded-lg bg-sunny text-on-sunny border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs text-left cursor-pointer">
+              <span class="font-headline text-headline-sm">Da 8 anni in su</span>
+              <span class="font-body text-body-sm text-on-sunny">Rubrica approvata, social chiuso e manga.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Time limit -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-sm text-light-on-background">Limite Tempo Giornaliero</h2>
+            <span id="time-selected-label" class="font-mono text-mono-md text-light-primary tabular-nums">60 min</span>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button type="button" data-mins="30" class="time-opt btn-3d-dome cartoon-press rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">30m</button>
+            <button type="button" data-mins="45" class="time-opt btn-3d-dome cartoon-press rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">45m</button>
+            <button type="button" data-mins="60" class="time-opt btn-3d-dome is-selected cartoon-press rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">60m</button>
+            <button type="button" data-mins="90" class="time-opt btn-3d-dome cartoon-press rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">90m</button>
+          </div>
+        </div>
+
+        <!-- Approved sections -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Sezioni Visibili</h2>
+          <div id="sections-toggle-list" class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink divide-y-2 divide-ink overflow-hidden"></div>
+        </div>
+
+        <!-- Admin data -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Dati Amministratore (Genitore)</h2>
+          <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="admin-name" class="font-label text-label-sm text-light-on-surface-variant">Nome e Cognome Tutore</label>
+              <input id="admin-name" type="text" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="admin-email" class="font-label text-label-sm text-light-on-surface-variant">Email di Recupero PIN</label>
+              <input id="admin-email" type="email" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="admin-phone" class="font-label text-label-sm text-light-on-surface-variant">Telefono Emergenza</label>
+              <input id="admin-phone" type="tel" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-mono text-mono-md tabular-nums focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm">
+          <button id="btn-save-settings" type="button" class="cartoon-btn cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">save</span>
+            <span id="save-settings-text">Salva Preferenze</span>
+          </button>
+          <button id="btn-change-pin" type="button" class="cartoon-btn cartoon-press w-full py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span>Cambia PIN Genitore</span>
+          </button>
+        </div>
+      </section>
+      <!-- PATCH-END M02_pannello_genitore:tab_settings_markup -->
+
+      <!-- ===================== TAB: CONTATTI (S4) ===================== -->
+      <!-- PATCH-START M02_pannello_genitore:tab_contacts_markup -->
+      <section id="tab-panel-contacts" class="tab-panel flex-col gap-gutter-xl" role="tabpanel" aria-label="Contatti">
+
+        <!-- Top: approved contacts -->
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-light-on-background">Approvazione Contatti · Telefono & Social</h2>
+            <span id="approved-contacts-count" class="px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-mono text-label-sm tabular-nums">0 attivi</span>
+          </div>
+          <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+            <p class="font-body text-body-sm text-light-on-surface-variant">Scegli per ogni contatto se autorizzare le chiamate telefoniche, la chat Social 8+ o entrambe.</p>
+            <div id="approved-contacts-list" class="flex flex-col gap-gutter-sm"></div>
+            <!-- Add contact -->
+            <div class="pt-gutter-sm border-t-2 border-ink flex flex-col gap-gutter-xs">
+              <label class="font-label text-label-sm text-light-on-surface-variant">Aggiungi Contatto Approvato</label>
+              <div class="flex gap-gutter-xs">
+                <input id="new-contact-name" type="text" placeholder="Nome (es. Zio Luca)" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-sm focus:ring-0">
+                <input id="new-contact-info" type="text" placeholder="Tel o @utente" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-mono text-label-sm focus:ring-0">
+              </div>
+              <button id="btn-add-approved-contact" type="button" class="cartoon-btn cartoon-press mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+                <span>Approva e Aggiungi Contatto</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup export -->
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Backup & Esportazione</h2>
+          <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+            <p class="font-body text-body-sm text-light-on-surface-variant">Esporta tutti i dati locali (S1 config, S2 profili, S4 rubrica) in un file JSON. Nessun cloud.</p>
+            <button id="btn-export-data" type="button" class="cartoon-btn cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+              <span>Esporta dati JSON</span>
+            </button>
+            <button id="btn-import-data" type="button" class="cartoon-btn cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">upload</span>
+              <span>Importa dati JSON</span>
+            </button>
+            <input id="import-file-input" type="file" accept="application/json" class="hidden">
+          </div>
+        </div>
+      </section>
+      <!-- PATCH-END M02_pannello_genitore:tab_contacts_markup -->
+
+    </main>
+
+    <!-- PATCH-START M02_pannello_genitore:module_footer -->
+    <footer class="mt-auto px-page-margin py-gutter-lg border-t-2 border-ink bg-light-surface">
+      <p class="font-headline text-headline-sm text-light-on-background text-center">Modulo M02 · Pannello Genitore</p>
+      <p class="font-body text-body-sm text-light-on-surface-variant text-center mt-1">Silos: S1 (config) · S2 (profilo bambino) · S4 (rubrica) · Storage locale</p>
+      <p class="font-mono text-xs text-light-on-surface-variant text-center mt-2 opacity-70">PIN hash SHA-256 + salt · NO PINK verificato · Guardian markers attivi</p>
+    </footer>
+    <!-- PATCH-END M02_pannello_genitore:module_footer -->
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- PATCH-START M02_pannello_genitore:silos_storage -->
+  <script>
+    // ===== Silos storage layer (S1, S2, S4) — localStorage only, no cloud =====
+    const MK_S1 = 'mk_s1_config';       // singleton: { pin_hash, pin_salt, age_band, time_limit_minutes, night_pause, enabled_sections, admin {...}, mascotte {...}, created_at, updated_at }
+    const MK_S2 = 'mk_s2_children';     // array:  [{ child_id, name, age_band, age, badge_color, passions, mascotte_config, total_score, badges_earned, created_at, updated_at }]
+    const MK_S4 = 'mk_s4_contacts';     // array:  [{ contact_id, child_id, name, phone_e164, avatar_color, relation, visibility, permissions {can_call, can_video, can_chat, can_share_gif}, time_window, created_at }]
+
+    const Silos = {
+      read(key, fallback) {
+        try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+        catch (e) { console.warn('Silos read error', key, e); return fallback; }
+      },
+      write(key, value) {
+        try { localStorage.setItem(key, JSON.stringify(value)); return true; }
+        catch (e) { console.error('Silos write error', key, e); return false; }
+      },
+      getConfig() { return this.read(MK_S1, null); },
+      saveConfig(cfg) { const prev = this.getConfig() || {}; const next = Object.assign({}, prev, cfg, { updated_at: new Date().toISOString() }); if (!next.created_at) next.created_at = new Date().toISOString(); this.write(MK_S1, next); return next; },
+      getChildren() { return this.read(MK_S2, []); },
+      saveChildren(arr) { this.write(MK_S2, arr); return arr; },
+      getActiveChild() { const arr = this.getChildren(); return arr[0] || null; },
+      upsertChild(child) { const arr = this.getChildren(); const idx = arr.findIndex(c => c.child_id === child.child_id); if (idx >= 0) { arr[idx] = Object.assign({}, arr[idx], child, { updated_at: new Date().toISOString() }); } else { child.created_at = new Date().toISOString(); child.updated_at = child.created_at; arr.push(child); } this.saveChildren(arr); return child; },
+      getContacts() { return this.read(MK_S4, []); },
+      saveContacts(arr) { this.write(MK_S4, arr); return arr; },
+      upsertContact(contact) { const arr = this.getContacts(); const idx = arr.findIndex(c => c.contact_id === contact.contact_id); if (idx >= 0) { arr[idx] = Object.assign({}, arr[idx], contact); } else { contact.created_at = new Date().toISOString(); arr.push(contact); } this.saveContacts(arr); return contact; },
+      removeContact(contact_id) { const arr = this.getContacts().filter(c => c.contact_id !== contact_id); this.saveContacts(arr); return arr; },
+      exportAll() { return { exported_at: new Date().toISOString(), version: 'M02-v1.0', s1_config: this.getConfig(), s2_children: this.getChildren(), s4_contacts: this.getContacts() }; },
+      importAll(data) { if (!data || typeof data !== 'object') throw new Error('Formato JSON non valido'); if (data.s1_config) this.write(MK_S1, data.s1_config); if (data.s2_children) this.write(MK_S2, data.s2_children); if (data.s4_contacts) this.write(MK_S4, data.s4_contacts); return true; }
+    };
+
+    // ===== Crypto: SHA-256 PIN hashing with salt (demonstrates S1.pin_hash concept) =====
+    const PinCrypto = {
+      async hash(pin, saltHex) {
+        const enc = new TextEncoder();
+        const salt = saltHex ? this.hexToBytes(saltHex) : crypto.getRandomValues(new Uint8Array(16));
+        const data = enc.encode(pin);
+        const merged = new Uint8Array(salt.length + data.length);
+        merged.set(salt, 0); merged.set(data, salt.length);
+        const digest = await crypto.subtle.digest('SHA-256', merged);
+        return { hash: this.bytesToHex(new Uint8Array(digest)), salt: this.bytesToHex(salt) };
+      },
+      bytesToHex(bytes) { return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join(''); },
+      hexToBytes(hex) { const arr = []; for (let i = 0; i < hex.length; i += 2) arr.push(parseInt(hex.substr(i, 2), 16)); return new Uint8Array(arr); }
+    };
+
+    // ===== DEMO-SEED (Regola 2: demo dichiarato e isolato) =====
+    const DEMO_SEED = {
+      child: { child_id: 'seed_leo', name: 'Leo', age: 9, age_band: 'plus8', badge_color: 'bg-amber-pop text-on-amber-pop', passions: ['Spazio & Pianeti', 'Dinosauri'], mascotte_config: { name: 'Leo', bandana_color: 'Arancio', bandana_hex: '#EA580C', glasses: true }, total_score: 0, badges_earned: [] },
+      contacts: [
+        { contact_id: 'seed_c1', child_id: 'seed_leo', name: 'Mamma (Elena)', phone_e164: '+39 340 555 0199', avatar_color: 'bg-sunny text-on-sunny', relation: 'Mamma', visibility: 'visible', permissions: { can_call: true, can_video: false, can_chat: true, can_share_gif: true }, time_window: 'always' },
+        { contact_id: 'seed_c2', child_id: 'seed_leo', name: 'Papà (Marco)', phone_e164: '+39 347 882 1140', avatar_color: 'bg-sky-pop text-on-sky-pop', relation: 'Papà', visibility: 'visible', permissions: { can_call: true, can_video: false, can_chat: true, can_share_gif: true }, time_window: 'always' },
+        { contact_id: 'seed_c3', child_id: 'seed_leo', name: 'Nonna Lucia', phone_e164: '+39 333 901 4421', avatar_color: 'bg-amber-pop text-on-amber-pop', relation: 'Nonna', visibility: 'visible', permissions: { can_call: true, can_video: false, can_chat: false, can_share_gif: false }, time_window: 'always' }
+      ],
+      interests: ['Spazio & Pianeti', 'Dinosauri', 'Disegno', 'Musica', 'Calcio', 'Lettura', 'Animali', 'Natura']
+    };
+
+    function ensureSeed() {
+      // Seed only if no config exists yet (first run). Marked DEMO-SEED per Regola 2.
+      const cfg = Silos.getConfig();
+      if (!cfg) {
+        if (Silos.getChildren().length === 0) Silos.saveChildren([DEMO_SEED.child]);
+        if (Silos.getContacts().length === 0) Silos.saveContacts(DEMO_SEED.contacts);
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.style.opacity = '1';
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:silos_storage -->
+
+  <!-- PATCH-START M02_pannello_genitore:pin_gate_script -->
+  <script>
+    (function () {
+      const gate = document.getElementById('pin-gate');
+      const app = document.getElementById('parent-app');
+      const dots = document.querySelectorAll('#pin-dots .pin-dot');
+      const subtitle = document.getElementById('pin-gate-subtitle');
+      const errEl = document.getElementById('pin-error');
+      const resetBtn = document.getElementById('pin-reset');
+      let mode = 'enter';
+      let entry = '';
+      let firstCreate = '';
+
+      function setMode(m) {
+        mode = m;
+        entry = ''; firstCreate = '';
+        updateDots();
+        errEl.textContent = '';
+        if (m === 'enter') { subtitle.textContent = 'Inserisci il PIN per accedere'; resetBtn.classList.toggle('hidden', !Silos.getConfig()); }
+        else if (m === 'create') { subtitle.textContent = 'Crea un nuovo PIN (4 cifre)'; resetBtn.classList.add('hidden'); }
+        else if (m === 'confirm') { subtitle.textContent = 'Conferma il nuovo PIN'; resetBtn.classList.add('hidden'); }
+      }
+
+      function updateDots() {
+        dots.forEach((d, i) => d.classList.toggle('filled', i < entry.length));
+      }
+
+      async function tryEnter() {
+        const cfg = Silos.getConfig();
+        if (!cfg || !cfg.pin_hash) { setMode('create'); return; }
+        const result = await PinCrypto.hash(entry, cfg.pin_salt);
+        if (result.hash === cfg.pin_hash) {
+          errEl.textContent = '';
+          gate.classList.add('fade-out');
+          setTimeout(() => { gate.style.display = 'none'; app.hidden = false; initApp(); }, 420);
+        } else {
+          errEl.textContent = 'PIN errato, riprova';
+          gate.classList.add('pin-shake');
+          setTimeout(() => gate.classList.remove('pin-shake'), 420);
+          entry = ''; updateDots();
+        }
+      }
+
+      async function tryCreate() {
+        if (mode === 'create') {
+          firstCreate = entry;
+          entry = '';
+          setMode('confirm');
+          return;
+        }
+        if (mode === 'confirm') {
+          if (entry !== firstCreate) {
+            errEl.textContent = 'I PIN non coincidono, ricomincia';
+            gate.classList.add('pin-shake');
+            setTimeout(() => gate.classList.remove('pin-shake'), 420);
+            firstCreate = ''; entry = '';
+            setMode('create');
+            return;
+          }
+          const result = await PinCrypto.hash(entry, null);
+          Silos.saveConfig({ pin_hash: result.hash, pin_salt: result.salt });
+          ensureSeed();
+          errEl.textContent = '';
+          gate.classList.add('fade-out');
+          setTimeout(() => { gate.style.display = 'none'; app.hidden = false; initApp(); }, 420);
+        }
+      }
+
+      function press(key) {
+        if (entry.length >= 4) return;
+        entry += key;
+        updateDots();
+        if (entry.length === 4) {
+          setTimeout(() => {
+            if (mode === 'enter') tryEnter();
+            else tryCreate();
+          }, 150);
+        }
+      }
+
+      function backspace() {
+        entry = entry.slice(0, -1);
+        updateDots();
+        errEl.textContent = '';
+      }
+
+      document.querySelectorAll('#pin-keypad .pin-keypad-btn[data-key]').forEach(btn => {
+        btn.addEventListener('click', () => { const k = btn.getAttribute('data-key'); if (k) press(k); });
+      });
+      document.getElementById('pin-back')?.addEventListener('click', backspace);
+
+      resetBtn?.addEventListener('click', () => {
+        if (!confirm('Reset completo? Tutti i dati locali verranno cancellati.')) return;
+        localStorage.removeItem(MK_S1); localStorage.removeItem(MK_S2); localStorage.removeItem(MK_S4);
+        location.reload();
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (gate.style.display === 'none' || gate.classList.contains('fade-out')) return;
+        if (/^[0-9]$/.test(e.key)) press(e.key);
+        else if (e.key === 'Backspace') backspace();
+      });
+
+      const cfg = Silos.getConfig();
+      if (!cfg || !cfg.pin_hash) setMode('create');
+      else setMode('enter');
+    })();
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:pin_gate_script -->
+
+  <!-- PATCH-START M02_pannello_genitore:tab_navigation_script -->
+  <script>
+    function initTabs() {
+      const tabs = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const target = tab.getAttribute('data-tab');
+          tabs.forEach(t => t.classList.remove('active'));
+          tab.classList.add('active');
+          panels.forEach(p => {
+            p.classList.toggle('active', p.id === 'tab-panel-' + target);
+          });
+        });
+      });
+    }
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:tab_navigation_script -->
+
+  <!-- PATCH-START M02_pannello_genitore:profile_form_script -->
+  <script>
+    function initProfileTab() {
+      const nameInput = document.getElementById('child-name-input');
+      const ageInput = document.getElementById('child-age-input');
+      const badge = document.getElementById('profile-avatar-badge');
+      const previewName = document.getElementById('profile-preview-name');
+      const previewMeta = document.getElementById('profile-preview-meta');
+      const timeBadge = document.getElementById('profile-time-badge');
+      const nightPause = document.getElementById('profile-night-pause');
+      const chipsHost = document.getElementById('interests-chips');
+      const saveBtn = document.getElementById('btn-save-profile');
+      const saveLabel = document.getElementById('save-profile-label');
+
+      const child = Silos.getActiveChild() || DEMO_SEED.child;
+      const cfg = Silos.getConfig() || { time_limit_minutes: 60, night_pause: true };
+
+      function activePassions() { return Array.isArray(child.passions) ? child.passions : []; }
+
+      function renderChips() {
+        chipsHost.innerHTML = '';
+        DEMO_SEED.interests.forEach(interest => {
+          const active = activePassions().includes(interest);
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'interest-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full border-2 border-ink font-label text-label-sm cursor-pointer ' +
+            (active ? 'bg-sunny text-on-sunny' : 'bg-light-surface text-light-on-surface');
+          chip.textContent = interest;
+          chip.addEventListener('click', () => {
+            const arr = activePassions();
+            const idx = arr.indexOf(interest);
+            if (idx >= 0) arr.splice(idx, 1); else arr.push(interest);
+            child.passions = arr;
+            renderChips();
+          });
+          chipsHost.appendChild(chip);
+        });
+      }
+
+      function updatePreview() {
+        const name = (nameInput.value || '').trim() || 'Leo';
+        const age = Math.max(3, Math.min(14, parseInt(ageInput.value || '9', 10) || 9));
+        const band = age >= 8 ? 'Fascia 8+ anni' : 'Fascia < 8 anni';
+        previewName.textContent = name;
+        badge.textContent = name.charAt(0).toUpperCase();
+        previewMeta.textContent = age + ' anni · ' + band;
+      }
+
+      nameInput.value = child.name || 'Leo';
+      ageInput.value = child.age || 9;
+      updatePreview();
+      renderChips();
+
+      const tm = cfg.time_limit_minutes || 60;
+      timeBadge.textContent = tm + 'm';
+      nightPause.checked = cfg.night_pause !== false;
+
+      nameInput.addEventListener('input', updatePreview);
+      ageInput.addEventListener('input', updatePreview);
+
+      document.querySelectorAll('.badge-color-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const classes = btn.getAttribute('data-badge-bg');
+          badge.className = 'w-16 h-16 shrink-0 rounded-xl ' + classes + ' border-2 border-ink inline-flex items-center justify-center font-headline text-display-lg-mobile';
+          child.badge_color = classes;
+        });
+      });
+
+      saveBtn.addEventListener('click', () => {
+        const name = (nameInput.value || '').trim() || 'Leo';
+        const age = Math.max(3, Math.min(14, parseInt(ageInput.value || '9', 10) || 9));
+        child.name = name;
+        child.age = age;
+        child.age_band = age >= 8 ? 'plus8' : 'under8';
+        Silos.upsertChild(child);
+        Silos.saveConfig({ time_limit_minutes: parseInt(cfg.time_limit_minutes || 60, 10), night_pause: nightPause.checked });
+        saveLabel.textContent = 'Profilo Salvato!';
+        showToast('Profilo bambino salvato (S2)');
+        setTimeout(() => { saveLabel.textContent = 'Salva Profilo Bambino'; }, 1600);
+      });
+    }
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:profile_form_script -->
+
+  <!-- PATCH-START M02_pannello_genitore:settings_form_script -->
+  <script>
+    function initSettingsTab() {
+      const cfg = Silos.getConfig() || {};
+      const child = Silos.getActiveChild() || DEMO_SEED.child;
+      const masc = child.mascotte_config || { name: child.name, bandana_color: 'Arancio', bandana_hex: '#EA580C', glasses: true };
+
+      document.getElementById('settings-child-initial').textContent = (child.name || 'L').charAt(0).toUpperCase();
+      document.getElementById('settings-child-name').textContent = child.name || 'Leo';
+      document.getElementById('settings-child-meta').textContent = 'Profilo attivo · ' + (child.age || 9) + ' anni';
+
+      const mascotName = document.getElementById('mascot-name-input');
+      mascotName.value = masc.name || child.name || 'Leo';
+      const bandanaLabel = document.getElementById('bandana-selected-label');
+      document.querySelectorAll('.bandana-color-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bandana-color-btn').forEach(b => { b.classList.remove('is-selected'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+          bandanaLabel.textContent = btn.getAttribute('data-bandana-color');
+          masc.bandana_color = btn.getAttribute('data-bandana-color');
+          masc.bandana_hex = btn.getAttribute('data-bandana-hex');
+        });
+      });
+
+      document.querySelectorAll('.age-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.age-card').forEach(c => { c.classList.remove('bg-sunny', 'text-on-sunny', 'is-selected'); c.classList.add('bg-light-surface', 'text-light-on-surface'); });
+          card.classList.remove('bg-light-surface', 'text-light-on-surface');
+          card.classList.add('bg-sunny', 'text-on-sunny', 'is-selected');
+        });
+      });
+
+      const timeLabel = document.getElementById('time-selected-label');
+      document.querySelectorAll('.time-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-opt').forEach(b => { b.classList.remove('bg-light-primary', 'text-light-on-primary', 'is-selected'); b.classList.add('bg-light-surface', 'text-light-on-surface'); });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary', 'is-selected');
+          const mins = parseInt(btn.getAttribute('data-mins'), 10);
+          timeLabel.textContent = mins + ' min';
+          cfg.time_limit_minutes = mins;
+        });
+      });
+
+      const SECTIONS = [
+        { code: 'canali', label: 'Canali TV e Siti Sicuri', desc: 'YouTube Kids, RaiPlay Yoyo, Scratch', icon: 'tv', color: 'text-amber-pop' },
+        { code: 'giochi', label: 'Giochi Formativi', desc: 'Sudoku, puzzle, parole crociate', icon: 'extension', color: 'text-sunny' },
+        { code: 'quaderno', label: 'Quaderno, Lavagna e GIF', desc: 'Salvataggio locale sul telefono', icon: 'brush', color: 'text-emerald-pop' },
+        { code: 'lens', label: 'Scopri il Mondo (Lens)', desc: 'Riconoscimento locale offline', icon: 'center_focus_strong', color: 'text-violet-pop' },
+        { code: 'social', label: 'Rubrica e Social 8+', desc: 'Solo contatti approvati dal genitore', icon: 'forum', color: 'text-light-primary' },
+        { code: 'musica', label: 'Musica', desc: 'Player stereo con ritmo simulato', icon: 'music_note', color: 'text-cobalt-pop' },
+        { code: 'biblioteca', label: 'Biblioteca', desc: 'Libri illustrati e manga', icon: 'menu_book', color: 'text-emerald-pop' }
+      ];
+      const enabled = cfg.enabled_sections || ['canali', 'giochi', 'quaderno', 'lens', 'social'];
+      const host = document.getElementById('sections-toggle-list');
+      host.innerHTML = '';
+      SECTIONS.forEach(sec => {
+        const checked = enabled.includes(sec.code);
+        const row = document.createElement('label');
+        row.className = 'flex items-center justify-between p-gutter-md cursor-pointer';
+        row.innerHTML =
+          '<div class="flex items-center gap-gutter-md min-w-0">' +
+            '<span class="material-symbols-outlined ' + sec.color + '" aria-hidden="true">' + sec.icon + '</span>' +
+            '<div class="min-w-0">' +
+              '<p class="font-title text-title-md text-light-on-surface">' + sec.label + '</p>' +
+              '<p class="font-body text-body-sm text-light-on-surface-variant">' + sec.desc + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<input type="checkbox" data-section="' + sec.code + '" ' + (checked ? 'checked' : '') + ' class="section-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">';
+        host.appendChild(row);
+      });
+
+      const admin = cfg.admin || {};
+      document.getElementById('admin-name').value = admin.name || '';
+      document.getElementById('admin-email').value = admin.email || '';
+      document.getElementById('admin-phone').value = admin.phone || '';
+
+      const saveBtn = document.getElementById('btn-save-settings');
+      const saveText = document.getElementById('save-settings-text');
+      saveBtn.addEventListener('click', () => {
+        masc.name = mascotName.value.trim() || child.name;
+        child.mascotte_config = masc;
+        Silos.upsertChild(child);
+
+        const enabledSections = Array.from(document.querySelectorAll('.section-toggle')).filter(cb => cb.checked).map(cb => cb.getAttribute('data-section'));
+        const activeAge = document.querySelector('.age-card.is-selected')?.getAttribute('data-age') || 'plus8';
+        Silos.saveConfig({
+          age_band: activeAge,
+          time_limit_minutes: cfg.time_limit_minutes || 60,
+          enabled_sections: enabledSections,
+          admin: {
+            name: document.getElementById('admin-name').value.trim(),
+            email: document.getElementById('admin-email').value.trim(),
+            phone: document.getElementById('admin-phone').value.trim()
+          }
+        });
+        saveText.textContent = 'Preferenze Salvate!';
+        showToast('Impostazioni salvate (S1 + S2 mascotte)');
+        setTimeout(() => { saveText.textContent = 'Salva Preferenze'; }, 1600);
+      });
+
+      document.getElementById('btn-change-pin')?.addEventListener('click', async () => {
+        const newPin = prompt('Inserisci il nuovo PIN (4 cifre):');
+        if (!newPin || !/^\d{4}$/.test(newPin)) { showToast('PIN non valido (4 cifre richieste)'); return; }
+        const result = await PinCrypto.hash(newPin, null);
+        Silos.saveConfig({ pin_hash: result.hash, pin_salt: result.salt });
+        showToast('PIN genitore aggiornato');
+      });
+
+      document.getElementById('btn-lock')?.addEventListener('click', () => location.reload());
+    }
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:settings_form_script -->
+
+  <!-- PATCH-START M02_pannello_genitore:contacts_manager_script -->
+  <script>
+    function initContactsTab() {
+      const list = document.getElementById('approved-contacts-list');
+      const countEl = document.getElementById('approved-contacts-count');
+      const addBtn = document.getElementById('btn-add-approved-contact');
+      const nameInput = document.getElementById('new-contact-name');
+      const infoInput = document.getElementById('new-contact-info');
+
+      function avatarColorFor(name) {
+        const palette = [
+          ['bg-sunny', 'text-on-sunny'], ['bg-sky-pop', 'text-on-sky-pop'],
+          ['bg-amber-pop', 'text-on-amber-pop'], ['bg-violet-pop', 'text-on-violet-pop'],
+          ['bg-emerald-pop', 'text-on-emerald-pop'], ['bg-cobalt-pop', 'text-on-cobalt-pop']
+        ];
+        const idx = (name.charCodeAt(0) || 0) % palette.length;
+        return palette[idx].join(' ');
+      }
+
+      function updateCount() {
+        const rows = list.querySelectorAll('.contact-perm-row');
+        let active = 0;
+        rows.forEach(row => { if (row.querySelector('.perm-toggle[aria-pressed="true"]')) active++; });
+        countEl.textContent = active + ' attivi';
+      }
+
+      function bindPermToggle(btn) {
+        btn.addEventListener('click', () => {
+          const isPhone = btn.getAttribute('data-perm') === 'phone';
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          const activeBg = isPhone ? 'bg-emerald-pop' : 'bg-cobalt-pop';
+          const activeTxt = isPhone ? 'text-on-emerald-pop' : 'text-on-cobalt-pop';
+          btn.classList.toggle(activeBg, next);
+          btn.classList.toggle(activeTxt, next);
+          btn.classList.toggle('is-selected', next);
+          btn.classList.toggle('bg-light-surface', !next);
+          btn.classList.toggle('text-light-on-surface-variant', !next);
+
+          const row = btn.closest('.contact-perm-row');
+          const cid = row?.getAttribute('data-contact-id');
+          if (cid) {
+            const contacts = Silos.getContacts();
+            const c = contacts.find(x => x.contact_id === cid);
+            if (c) {
+              if (isPhone) c.permissions.can_call = next;
+              else c.permissions.can_chat = next;
+              Silos.saveContacts(contacts);
+            }
+          }
+          updateCount();
+        });
+      }
+
+      function renderContact(c) {
+        const row = document.createElement('div');
+        row.className = 'contact-perm-row rounded-lg bg-light-surface-container border-2 border-ink p-gutter-sm flex items-center justify-between gap-gutter-sm';
+        row.setAttribute('data-contact-id', c.contact_id);
+        const initial = (c.name || '?').charAt(0).toUpperCase();
+        const phoneOn = c.permissions.can_call;
+        const socialOn = c.permissions.can_chat;
+        row.innerHTML =
+          '<div class="flex items-center gap-gutter-sm min-w-0 flex-1">' +
+            '<span class="w-10 h-10 shrink-0 rounded-DEFAULT ' + (c.avatar_color || avatarColorFor(c.name)) + ' border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">' + initial + '</span>' +
+            '<div class="min-w-0 flex-1">' +
+              '<p class="font-title text-title-sm text-light-on-surface truncate"></p>' +
+              '<p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums"></p>' +
+            '</div>' +
+            '<button type="button" class="contact-remove cartoon-btn w-8 h-8 rounded-DEFAULT bg-light-surface text-light-error border-2 border-ink inline-flex items-center justify-center cursor-pointer shrink-0" aria-label="Rimuovi contatto">' +
+              '<span class="material-symbols-outlined" style="font-size:16px">delete</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="flex items-center gap-gutter-xs shrink-0">' +
+            '<button type="button" data-perm="phone" aria-pressed="' + phoneOn + '" class="perm-toggle btn-3d-dome ' + (phoneOn ? 'is-selected bg-emerald-pop text-on-emerald-pop' : 'bg-light-surface text-light-on-surface-variant') + ' cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full border-2 border-ink font-label text-label-sm cursor-pointer">' +
+              '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">call</span><span>Tel</span></button>' +
+            '<button type="button" data-perm="social" aria-pressed="' + socialOn + '" class="perm-toggle btn-3d-dome ' + (socialOn ? 'is-selected bg-cobalt-pop text-on-cobalt-pop' : 'bg-light-surface text-light-on-surface-variant') + ' cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full border-2 border-ink font-label text-label-sm cursor-pointer">' +
+              '<span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span><span>Social</span></button>' +
+          '</div>';
+        row.querySelector('.font-title').textContent = c.name;
+        row.querySelector('.font-mono').textContent = c.phone_e164;
+        row.querySelectorAll('.perm-toggle').forEach(bindPermToggle);
+        row.querySelector('.contact-remove')?.addEventListener('click', () => {
+          if (!confirm('Rimuovere ' + c.name + '?')) return;
+          Silos.removeContact(c.contact_id);
+          row.remove();
+          updateCount();
+          showToast('Contatto rimosso (S4)');
+        });
+        return row;
+      }
+
+      function renderAll() {
+        list.innerHTML = '';
+        const contacts = Silos.getContacts();
+        contacts.forEach(c => list.appendChild(renderContact(c)));
+        updateCount();
+      }
+      renderAll();
+
+      addBtn.addEventListener('click', () => {
+        const name = (nameInput.value || '').trim();
+        const info = (infoInput.value || '').trim();
+        if (!name) { showToast('Inserisci un nome'); return; }
+        if (!info) { showToast('Inserisci telefono o @utente'); return; }
+        const contact = {
+          contact_id: 'c_' + Date.now(),
+          child_id: (Silos.getActiveChild() || {}).child_id || 'seed_leo',
+          name: name,
+          phone_e164: info,
+          avatar_color: avatarColorFor(name),
+          relation: 'Amico',
+          visibility: 'visible',
+          permissions: { can_call: true, can_video: false, can_chat: true, can_share_gif: false },
+          time_window: 'always'
+        };
+        Silos.upsertContact(contact);
+        list.appendChild(renderContact(contact));
+        updateCount();
+        nameInput.value = ''; infoInput.value = '';
+        showToast('Contatto approvato e aggiunto (S4)');
+      });
+
+      document.getElementById('btn-export-data')?.addEventListener('click', () => {
+        const data = Silos.exportAll();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mobile_kid_backup_' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON esportato');
+      });
+
+      const fileInput = document.getElementById('import-file-input');
+      document.getElementById('btn-import-data')?.addEventListener('click', () => fileInput.click());
+      fileInput?.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            Silos.importAll(data);
+            showToast('Dati importati, ricarico...');
+            setTimeout(() => location.reload(), 1000);
+          } catch (err) {
+            showToast('File JSON non valido');
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:contacts_manager_script -->
+
+  <!-- PATCH-START M02_pannello_genitore:app_init -->
+  <script>
+    function initApp() {
+      ensureSeed();
+      initTabs();
+      initProfileTab();
+      initSettingsTab();
+      initContactsTab();
+    }
+  </script>
+  <!-- PATCH-END M02_pannello_genitore:app_init -->
+</body>
+</html>

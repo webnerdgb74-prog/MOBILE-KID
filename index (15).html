@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Home Launcher (M04)</title>
+
+  <!-- PATCH-START M04_dock_burger_giochi:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'success':'#059669','warning':'#D97706',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE','light-surface-container-high':'#FEF9C3',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M04_dock_burger_giochi:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M04_dock_burger_giochi:cartoon_styles -->
+  <style>
+    .material-symbols-outlined { display:inline-block; width:1em; height:1em; line-height:1!important; box-sizing:content-box; overflow:hidden; white-space:nowrap; direction:ltr; vertical-align:middle; }
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+  </style>
+  <!-- PATCH-END M04_dock_burger_giochi:cartoon_styles -->
+
+  <!-- PATCH-START M04_dock_burger_giochi:dock_styles -->
+  <style>
+    .dock-item{transition:transform 180ms cubic-bezier(0.34,1.56,0.64,1);transform-origin:bottom center;}
+    .dock-label{transition:opacity 180ms ease;}
+    @keyframes dock-bounce{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-6px) scale(1.08);}}
+    .dock-item:active{animation:dock-bounce 300ms ease;}
+    @media (prefers-reduced-motion: reduce){.dock-item{transition:none;}.dock-item:active{animation:none;}}
+  </style>
+  <!-- PATCH-END M04_dock_burger_giochi:dock_styles -->
+
+  <!-- PATCH-START M04_dock_burger_giochi:fan_drawer_styles -->
+  <style>
+    .fan-blade{position:absolute;right:0;bottom:0;transform-origin:bottom right;transition:transform 280ms cubic-bezier(0.34,1.56,0.64,1),opacity 220ms ease-out;}
+    .fan-stage:not(.fan-open) .fan-blade{transform:rotate(0deg) translate(0px,0px) scale(0.75);opacity:0;pointer-events:none;}
+    .fan-stage.fan-open .fan-blade-1{transform:rotate(0deg) translate(-138px,0px);opacity:1;}
+    .fan-stage.fan-open .fan-blade-2{transform:rotate(18deg) translate(-134px,-16px);opacity:1;}
+    .fan-stage.fan-open .fan-blade-3{transform:rotate(36deg) translate(-124px,-32px);opacity:1;}
+    .fan-stage.fan-open .fan-blade-4{transform:rotate(54deg) translate(-108px,-46px);opacity:1;}
+    .fan-stage.fan-open .fan-blade-5{transform:rotate(72deg) translate(-88px,-58px);opacity:1;}
+    @keyframes panel-enter{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .section-visible{animation:panel-enter 220ms cubic-bezier(0.2,0,0,1);}
+    @media (prefers-reduced-motion: reduce){.section-visible{animation:none;}.fan-blade{transition:none;}}
+  </style>
+  <!-- PATCH-END M04_dock_burger_giochi:fan_drawer_styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background relative pb-28">
+
+    <!-- PATCH-START M04_dock_burger_giochi:app_header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button id="btn-burger" type="button" aria-label="Apri menu sezioni" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+        <div class="min-w-0">
+          <span id="header-child-name" class="font-headline text-headline-sm text-light-on-background leading-tight block">Ciao Leo!</span>
+          <span id="header-age-band" class="font-label text-label-sm text-light-primary">Fascia 8+ anni</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <span class="cartoon-shadow inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink">
+          <span class="material-symbols-outlined text-amber-pop text-body-md" aria-hidden="true">schedule</span>
+          <span id="header-timer" class="font-label text-label-sm tabular-nums">42m</span>
+        </span>
+        <a href="../M02_pannello_genitore/index.html" aria-label="Area Genitori con PIN" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+        </a>
+      </div>
+    </header>
+    <!-- PATCH-END M04_dock_burger_giochi:app_header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M04_dock_burger_giochi:welcome_banner -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center gap-gutter-md">
+        <svg viewBox="0 0 360 320" class="w-20 h-18 shrink-0 overflow-visible" role="img" aria-label="Mascotte Mobile Kid">
+          <defs>
+            <linearGradient id="mkPhoneGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="55%" stop-color="#1D4ED8"/><stop offset="100%" stop-color="#0037B0"/></linearGradient>
+            <linearGradient id="mkScreenGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FEF9C3"/><stop offset="100%" stop-color="#FDE047"/></linearGradient>
+            <linearGradient id="mkLensGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1E293B"/><stop offset="100%" stop-color="#090D16"/></linearGradient>
+          </defs>
+          <ellipse cx="174" cy="296" rx="76" ry="12" fill="#090D16" opacity="0.18"></ellipse>
+          <rect x="100" y="48" width="148" height="236" rx="30" fill="url(#mkPhoneGrad)" stroke="#090D16" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"></rect>
+          <rect x="114" y="84" width="120" height="162" rx="16" fill="url(#mkScreenGrad)" stroke="#090D16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></rect>
+          <circle cx="174" cy="264" r="10" fill="#FACC15" stroke="#090D16" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></circle>
+          <path d="M97 86 Q174 72 251 86 L251 112 Q174 98 97 112 Z" fill="#EA580C" stroke="#090D16" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+          <circle cx="136" cy="96" r="3.2" fill="#FFFFFF"></circle><circle cx="174" cy="92" r="3.5" fill="#FFFFFF"></circle><circle cx="212" cy="96" r="3.2" fill="#FFFFFF"></circle>
+          <rect x="112" y="128" width="56" height="34" rx="10" fill="url(#mkLensGrad)" stroke="#090D16" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></rect>
+          <rect x="180" y="128" width="56" height="34" rx="10" fill="url(#mkLensGrad)" stroke="#090D16" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"></rect>
+          <ellipse cx="134" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+          <ellipse cx="214" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+          <path d="M150 180 Q174 206 198 180 Z" fill="#991B1B" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        <div class="min-w-0">
+          <h1 id="welcome-title" class="font-headline text-headline-md text-on-sky-pop">Benvenuto Leo!</h1>
+          <p id="welcome-subtitle" class="font-body text-body-sm text-on-sky-pop">Scegli cosa fare oggi</p>
+          <div class="flex items-center gap-gutter-xs mt-gutter-xs">
+            <span id="score-pill" class="px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-mono text-label-sm tabular-nums">0★</span>
+            <span id="badges-pill" class="px-gutter-sm py-0.5 rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-mono text-label-sm tabular-nums">0 badge</span>
+          </div>
+        </div>
+      </section>
+      <!-- PATCH-END M04_dock_burger_giochi:welcome_banner -->
+
+      <!-- PATCH-START M04_dock_burger_giochi:filter_chips -->
+      <section aria-label="Filtra attività" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button type="button" data-filter="all" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Tutte</button>
+        <button type="button" data-filter="games" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Giochi</button>
+        <button type="button" data-filter="create" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Creatività</button>
+        <button type="button" data-filter="explore" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Esplora</button>
+        <button type="button" data-filter="rewards" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Premi</button>
+      </section>
+      <!-- PATCH-END M04_dock_burger_giochi:filter_chips -->
+
+      <!-- PATCH-START M04_dock_burger_giochi:trophy_case -->
+      <section id="trophy-case-section" data-cat="rewards" class="activity-section flex flex-col gap-gutter-md section-visible" aria-label="Bacheca dei Trofei">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <span class="material-symbols-outlined text-amber-pop text-headline-md" aria-hidden="true">emoji_events</span>
+            <h2 class="font-headline text-headline-md text-light-on-background truncate">Bacheca Trofei</h2>
+          </div>
+          <span id="trophy-stats-pill" class="px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-mono text-label-sm tabular-nums shrink-0">0/6 · 0★</span>
+        </div>
+        <div class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-label-sm">
+              <span id="trophy-level-label" class="font-headline text-light-on-surface">Livello 1 · Novellino</span>
+              <span id="trophy-xp-label" class="font-mono text-light-primary tabular-nums">0 / 400★</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-light-surface-container border-2 border-ink overflow-hidden">
+              <div id="trophy-xp-bar" class="h-full bg-sunny border-r-2 border-ink transition-all duration-300" style="width:0%"></div>
+            </div>
+          </div>
+          <div id="trophy-toast" hidden class="rounded-lg bg-emerald-pop text-on-emerald-pop border-2 border-ink px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span id="trophy-toast-text" class="font-label text-label-sm">+20 Stelle guadagnate!</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">celebration</span>
+          </div>
+          <div id="trophy-grid" class="grid grid-cols-3 gap-gutter-sm"></div>
+        </div>
+      </section>
+      <!-- PATCH-END M04_dock_burger_giochi:trophy_case -->
+
+      <!-- PATCH-START M04_dock_burger_giochi:featured_creative -->
+      <section data-cat="create" class="activity-section flex flex-col gap-gutter-md section-visible">
+        <article class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm mb-gutter-xs">Lavagna Interattiva</span>
+              <h1 class="font-headline text-headline-lg text-on-sky-pop">Disegna &amp; Crea</h1>
+              <p class="font-body text-body-sm text-on-sky-pop">Pennelli, cornici e libreria di timbri divisi per tema.</p>
+            </div>
+            <span class="w-12 h-12 shrink-0 rounded-lg bg-light-surface border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-pop text-headline-md" aria-hidden="true">palette</span>
+            </span>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm">Animali</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm">Spazio</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm">Sport</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm">Natura</span>
+          </div>
+          <button type="button" data-activity="lavagna" class="activity-btn cartoon-shadow cartoon-press w-full py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">Apri Lavagna</button>
+        </article>
+      </section>
+      <!-- PATCH-END M04_dock_burger_giochi:featured_creative -->
+
+      <!-- PATCH-START M04_dock_burger_giochi:giochi_formativi -->
+      <section data-cat="games" class="activity-section flex flex-col gap-gutter-md section-visible">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-background">Giochi Formativi</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Punteggio locale</span>
+        </div>
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <button type="button" data-game="sudoku" data-score="40" class="game-btn cartoon-shadow cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-12 h-12 shrink-0 rounded-DEFAULT bg-sunny border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-sunny" aria-hidden="true">grid_4x4</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-headline text-headline-sm">Sudoku Kids</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-game-record="sudoku">Record: 0 pt · Livello 1</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">play_arrow</span>
+          </button>
+          <button type="button" data-game="puzzle" data-score="50" class="game-btn cartoon-shadow cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-12 h-12 shrink-0 rounded-DEFAULT bg-emerald-pop border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-emerald-pop" aria-hidden="true">extension</span>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-headline text-headline-sm">Puzzle Animali</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-game-record="puzzle">Record: 0 pt · 0 tessere</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">play_arrow</span>
+          </button>
+          <button type="button" data-game="parole" data-score="30" class="game-btn cartoon-shadow cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-12 h-12 shrink-0 rounded-DEFAULT bg-cobalt-pop border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-cobalt-pop" aria-hidden="true">spellcheck</span>
+              </div>
+              <div class="min-w-0">
+                <h3 class="font-headline text-headline-sm">Parole Crociate</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-game-record="parole">Record: 0 pt</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+      </section>
+      <!-- PATCH-END M04_dock_burger_giochi:giochi_formativi -->
+
+      <!-- PATCH-START M04_dock_burger_giochi:esplora_grid -->
+      <section data-cat="explore" class="activity-section flex flex-col gap-gutter-md section-visible">
+        <h2 class="font-headline text-headline-md text-light-on-background">Esplora &amp; Scopri</h2>
+        <div id="explore-grid" class="grid grid-cols-2 gap-gutter-md items-stretch"></div>
+      </section>
+      <!-- PATCH-END M04_dock_burger_giochi:esplora_grid -->
+
+    </main>
+
+    <!-- PATCH-START M04_dock_burger_giochi:mac_dock -->
+    <nav aria-label="Dock principale" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-page-margin">
+      <div id="mac-dock" class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink px-gutter-md py-gutter-sm flex items-end justify-between gap-gutter-sm overflow-x-auto no-scrollbar"></div>
+    </nav>
+    <!-- PATCH-END M04_dock_burger_giochi:mac_dock -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:burger_drawer -->
+    <div id="burger-overlay" class="fixed inset-0 bg-ink/50 z-40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <aside id="burger-drawer" class="fixed top-0 left-0 bottom-0 z-50 w-72 max-w-[80vw] bg-light-surface border-r-4 border-ink flex flex-col transition-transform duration-260 -translate-x-full" style="transition-timing-function:cubic-bezier(0.2,0,0,1)">
+      <header class="px-gutter-lg py-gutter-md border-b-2 border-ink flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-background">Sezioni</h2>
+        <button id="btn-close-burger" type="button" aria-label="Chiudi menu" class="cartoon-btn w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav id="burger-nav" class="flex-1 overflow-y-auto p-gutter-md flex flex-col gap-gutter-sm"></nav>
+      <footer class="px-gutter-lg py-gutter-md border-t-2 border-ink bg-light-surface-container">
+        <p class="font-mono text-xs text-light-on-surface-variant text-center">M04 · Dock Burger Giochi · v1.0</p>
+      </footer>
+    </aside>
+    <!-- PATCH-END M04_dock_burger_giochi:burger_drawer -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:fan_drawer -->
+    <button id="btn-right-drawer" type="button" hidden aria-label="Apri preferiti" class="cartoon-btn fixed right-0 top-1/2 -translate-y-1/2 z-40 w-9 py-gutter-md rounded-l-xl bg-sunny text-on-sunny border-2 border-r-0 border-ink flex flex-col items-center justify-center gap-gutter-xs cursor-pointer">
+      <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chevron_left</span>
+    </button>
+    <div id="fan-overlay" class="fixed inset-0 bg-ink/40 z-40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <aside id="fan-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[80vw] bg-light-surface border-l-4 border-ink flex flex-col transition-transform duration-260 translate-x-full" style="transition-timing-function:cubic-bezier(0.2,0,0,1)">
+      <header class="px-gutter-lg py-gutter-md border-b-2 border-ink flex items-center justify-between">
+        <div class="min-w-0">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Preferiti</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Menu a ventaglio</p>
+        </div>
+        <button id="btn-close-fan" type="button" aria-label="Chiudi preferiti" class="cartoon-btn w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <div id="fan-stage" class="fan-stage relative h-56 w-full" aria-label="Preferiti a ventaglio">
+          <button type="button" class="fan-blade fan-blade-1 quick-tool-btn cartoon-shadow rounded-full bg-amber-pop text-on-amber-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">tv</span><span class="font-label text-label-sm">Canali TV</span>
+          </button>
+          <button type="button" class="fan-blade fan-blade-2 quick-tool-btn cartoon-shadow rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_esports</span><span class="font-label text-label-sm">Giochi</span>
+          </button>
+          <button type="button" class="fan-blade fan-blade-3 quick-tool-btn cartoon-shadow rounded-full bg-sunny text-on-sunny border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">brush</span><span class="font-label text-label-sm">Lavagna</span>
+          </button>
+          <button type="button" class="fan-blade fan-blade-4 quick-tool-btn cartoon-shadow rounded-full bg-sky-pop text-on-sky-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span><span class="font-label text-label-sm">Quaderno</span>
+          </button>
+          <button type="button" class="fan-blade fan-blade-5 quick-tool-btn cartoon-shadow rounded-full bg-violet-pop text-on-violet-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">music_note</span><span class="font-label text-label-sm">Musica</span>
+          </button>
+          <button type="button" id="btn-fan-pivot" class="cartoon-btn absolute right-0 bottom-0 w-14 h-14 rounded-full bg-light-primary text-light-on-primary border-2 border-ink inline-flex items-center justify-center cursor-pointer" aria-label="Apri o chiudi ventaglio">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">star</span>
+          </button>
+        </div>
+        <nav class="grid grid-cols-3 gap-gutter-sm" aria-label="Altre scorciatoie">
+          <button type="button" class="quick-tool-btn cartoon-btn rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-sm flex items-center gap-gutter-xs text-left cursor-pointer">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">home</span><span class="font-label text-label-sm">Home</span>
+          </button>
+          <button type="button" class="quick-tool-btn cartoon-btn rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-sm flex items-center gap-gutter-xs text-left cursor-pointer">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">contacts</span><span class="font-label text-label-sm">Contatti</span>
+          </button>
+          <button type="button" class="quick-tool-btn cartoon-btn rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-sm flex items-center gap-gutter-xs text-left cursor-pointer">
+            <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">emoji_events</span><span class="font-label text-label-sm">Diario</span>
+          </button>
+        </nav>
+      </div>
+    </aside>
+    <!-- PATCH-END M04_dock_burger_giochi:fan_drawer -->
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- PATCH-START M04_dock_burger_giochi:silos_reader -->
+    <script>
+      // Shared localStorage keys (same as M02)
+      const MK_S1 = 'mk_s1_config';
+      const MK_S2 = 'mk_s2_children';
+      const Silos = {
+        read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+        getConfig() { return this.read(MK_S1, null); },
+        getChildren() { return this.read(MK_S2, []); },
+        getActiveChild() { return this.getChildren()[0] || null; },
+        saveChildren(arr) { try { localStorage.setItem(MK_S2, JSON.stringify(arr)); } catch(e){} return arr; },
+        upsertChild(child) {
+          const arr = this.getChildren();
+          const idx = arr.findIndex(c => c.child_id === child.child_id);
+          if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], child, { updated_at: new Date().toISOString() });
+          else { child.created_at = new Date().toISOString(); child.updated_at = child.created_at; arr.push(child); }
+          this.saveChildren(arr);
+          return child;
+        }
+      };
+
+      // DEMO-SEED fallback (Regola 2) if M02 hasn't been set up yet
+      const DEMO_CHILD = {
+        child_id: 'seed_leo', name: 'Leo', age: 9, age_band: 'plus8',
+        total_score: 0, badges_earned: [],
+        mascotte_config: { name: 'Leo', bandana_color: 'Arancio', bandana_hex: '#EA580C', glasses: true }
+      };
+      const DEMO_CONFIG = {
+        age_band: 'plus8', time_limit_minutes: 60, night_pause: true,
+        enabled_sections: ['canali','giochi','quaderno','lens','social','musica','biblioteca']
+      };
+
+      function getChild() { return Silos.getActiveChild() || DEMO_CHILD; }
+      function getConfig() { return Silos.getConfig() || DEMO_CONFIG; }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg; t.style.opacity = '1';
+        clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+      }
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:silos_reader -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:header_render -->
+    <script>
+      (function () {
+        const child = getChild();
+        const cfg = getConfig();
+        const nameEl = document.getElementById('header-child-name');
+        const bandEl = document.getElementById('header-age-band');
+        const welcomeEl = document.getElementById('welcome-title');
+        const welcomeSub = document.getElementById('welcome-subtitle');
+        const timerEl = document.getElementById('header-timer');
+        const scorePill = document.getElementById('score-pill');
+        const badgesPill = document.getElementById('badges-pill');
+
+        const name = child.name || 'Leo';
+        const band = child.age_band === 'under8' ? 'Fascia < 8 anni' : 'Fascia 8+ anni';
+        nameEl.textContent = 'Ciao ' + name + '!';
+        bandEl.textContent = band;
+        welcomeEl.textContent = 'Benvenuto ' + name + '!';
+        welcomeSub.textContent = 'Scegli cosa fare oggi';
+        timerEl.textContent = (cfg.time_limit_minutes || 60) + 'm';
+        scorePill.textContent = (child.total_score || 0) + '★';
+        badgesPill.textContent = (child.badges_earned || []).length + ' badge';
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:header_render -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:dock_builder -->
+    <script>
+      (function () {
+        const SECTIONS = [
+          { code: 'canali', label: 'Canali', icon: 'tv', bg: 'bg-amber-pop', text: 'text-on-amber-pop' },
+          { code: 'giochi', label: 'Giochi', icon: 'sports_esports', bg: 'bg-emerald-pop', text: 'text-on-emerald-pop' },
+          { code: 'quaderno', label: 'Disegno', icon: 'palette', bg: 'bg-sunny', text: 'text-on-sunny' },
+          { code: 'lens', label: 'Scopri', icon: 'center_focus_strong', bg: 'bg-violet-pop', text: 'text-on-violet-pop' },
+          { code: 'social', label: 'Social', icon: 'forum', bg: 'bg-cobalt-pop', text: 'text-on-cobalt-pop' },
+          { code: 'musica', label: 'Musica', icon: 'music_note', bg: 'bg-violet-pop', text: 'text-on-violet-pop' },
+          { code: 'biblioteca', label: 'Libri', icon: 'auto_stories', bg: 'bg-light-primary', text: 'text-light-on-primary' }
+        ];
+        const cfg = getConfig();
+        const enabled = cfg.enabled_sections || ['canali','giochi','quaderno','lens','social','musica','biblioteca'];
+        const dock = document.getElementById('mac-dock');
+        const burgerNav = document.getElementById('burger-nav');
+
+        SECTIONS.filter(s => enabled.includes(s.code)).forEach(sec => {
+          // Dock item
+          const dockBtn = document.createElement('button');
+          dockBtn.type = 'button';
+          dockBtn.className = 'dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer';
+          dockBtn.setAttribute('aria-label', sec.label);
+          dockBtn.innerHTML =
+            '<span class="w-12 h-12 rounded-md ' + sec.bg + ' ' + sec.text + ' border-2 border-ink inline-flex items-center justify-center">' +
+            '<span class="material-symbols-outlined" aria-hidden="true">' + sec.icon + '</span></span>' +
+            '<span class="font-label text-label-sm text-light-on-surface">' + sec.label + '</span>';
+          dock.appendChild(dockBtn);
+
+          // Burger menu item
+          const burgerBtn = document.createElement('button');
+          burgerBtn.type = 'button';
+          burgerBtn.className = 'cartoon-btn rounded-lg ' + sec.bg + ' ' + sec.text + ' border-2 border-ink p-gutter-md flex items-center gap-gutter-md text-left cursor-pointer';
+          burgerBtn.innerHTML =
+            '<span class="w-10 h-10 shrink-0 rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink inline-flex items-center justify-center">' +
+            '<span class="material-symbols-outlined text-body-md" aria-hidden="true">' + sec.icon + '</span></span>' +
+            '<span class="font-headline text-headline-sm">' + sec.label + '</span>';
+          burgerNav.appendChild(burgerBtn);
+        });
+
+        // Mac-style dock magnification
+        const items = Array.from(dock.querySelectorAll('.dock-item'));
+        dock.addEventListener('pointermove', (e) => {
+          items.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            const center = rect.left + rect.width / 2;
+            const dist = Math.abs(e.clientX - center);
+            const scale = Math.max(1, 1.32 - dist / 150);
+            const lift = (scale - 1) * -28;
+            item.style.transform = 'translateY(' + lift.toFixed(1) + 'px) scale(' + scale.toFixed(2) + ')';
+          });
+        });
+        dock.addEventListener('pointerleave', () => {
+          items.forEach((item) => { item.style.transform = 'translateY(0px) scale(1)'; });
+        });
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:dock_builder -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:explore_grid_builder -->
+    <script>
+      (function () {
+        const cfg = getConfig();
+        const enabled = cfg.enabled_sections || [];
+        const grid = document.getElementById('explore-grid');
+        const CARDS = [
+          { code: 'lens', icon: 'center_focus_strong', label: 'Scopri il Mondo', desc: 'Inquadra oggetti', bg: 'bg-violet-pop', text: 'text-on-violet-pop' },
+          { code: 'quaderno', icon: 'gif_box', label: 'Crea GIF', desc: 'Da foto scattate', bg: 'bg-amber-pop', text: 'text-on-amber-pop' },
+          { code: 'biblioteca', icon: 'auto_stories', label: 'Biblioteca', desc: 'Manga e libri 8+', bg: 'bg-light-primary', text: 'text-light-on-primary' },
+          { code: 'quaderno', icon: 'menu_book', label: 'Quaderno', desc: 'Archivio locale', bg: 'bg-emerald-pop', text: 'text-on-emerald-pop' }
+        ];
+        grid.innerHTML = '';
+        CARDS.forEach(card => {
+          if (enabled.length && !enabled.includes(card.code)) return;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'activity-btn cartoon-shadow cartoon-press h-full rounded-lg ' + card.bg + ' ' + card.text + ' border-2 border-ink p-gutter-md flex flex-col justify-between gap-gutter-sm text-left cursor-pointer';
+          btn.setAttribute('data-activity', card.label);
+          btn.innerHTML =
+            '<span class="material-symbols-outlined text-headline-md" aria-hidden="true">' + card.icon + '</span>' +
+            '<div class="min-w-0"><h3 class="font-headline text-headline-sm">' + card.label + '</h3><p class="font-body text-body-sm">' + card.desc + '</p></div>';
+          grid.appendChild(btn);
+        });
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:explore_grid_builder -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:trophy_system -->
+    <script>
+      (function () {
+        const BADGES = [
+          { id: 'painter', label: 'Pittore', desc: '3 disegni', icon: 'palette', bg: 'bg-sky-pop', text: 'text-on-sky-pop', threshold: 60 },
+          { id: 'sudoku', label: 'Genio', desc: 'Sudoku', icon: 'military_tech', bg: 'bg-sunny', text: 'text-on-sunny', threshold: 100 },
+          { id: 'explorer', label: 'Esploratore', desc: '5 scoperte', icon: 'explore', bg: 'bg-emerald-pop', text: 'text-on-emerald-pop', threshold: 150 },
+          { id: 'puzzle', label: 'Puzzle Pro', desc: '12 tessere', icon: 'workspace_premium', bg: 'bg-amber-pop', text: 'text-on-amber-pop', threshold: 200 },
+          { id: 'gif', label: 'Regista GIF', desc: 'Crea 1 GIF', icon: 'auto_awesome', bg: 'bg-violet-pop', text: 'text-on-violet-pop', threshold: 300 },
+          { id: 'social', label: 'Super Amico', desc: 'Invia 1 foto', icon: 'stars', bg: 'bg-cobalt-pop', text: 'text-on-cobalt-pop', threshold: 400 }
+        ];
+        const child = getChild();
+        let totalScore = child.total_score || 0;
+        let earned = Array.isArray(child.badges_earned) ? child.badges_earned.slice() : [];
+
+        const grid = document.getElementById('trophy-grid');
+        const statsPill = document.getElementById('trophy-stats-pill');
+        const xpLabel = document.getElementById('trophy-xp-label');
+        const xpBar = document.getElementById('trophy-xp-bar');
+        const levelLabel = document.getElementById('trophy-level-label');
+        const toast = document.getElementById('trophy-toast');
+        const toastText = document.getElementById('trophy-toast-text');
+        let toastTimer = null;
+
+        function levelName(score) {
+          if (score >= 800) return 'Maestro';
+          if (score >= 400) return 'Esperto';
+          if (score >= 200) return 'Piccolo Artista';
+          if (score >= 100) return 'Apprendista';
+          if (score >= 50) return 'Esploratore';
+          return 'Novellino';
+        }
+
+        function showTrophyToast(msg) {
+          toastText.textContent = msg;
+          toast.removeAttribute('hidden');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(() => toast.setAttribute('hidden', ''), 2400);
+        }
+
+        function renderBadges() {
+          grid.innerHTML = '';
+          BADGES.forEach(b => {
+            const unlocked = earned.includes(b.id) || totalScore >= b.threshold;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.setAttribute('data-badge-id', b.id);
+            btn.className = 'trophy-badge cartoon-press rounded-lg ' + (unlocked ? b.bg + ' ' + b.text : 'bg-light-surface-container text-light-on-surface-variant') + ' border-2 ' + (unlocked ? 'border-ink' : 'border-dashed border-ink') + ' p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer';
+            btn.innerHTML =
+              '<span class="w-11 h-11 rounded-full ' + (unlocked ? 'bg-sunny text-on-sunny' : 'bg-light-surface text-light-on-surface-variant') + ' border-2 border-ink inline-flex items-center justify-center">' +
+              '<span class="material-symbols-outlined text-headline-sm" aria-hidden="true">' + (unlocked ? b.icon : 'lock') + '</span></span>' +
+              '<span class="font-headline text-label-sm leading-tight">' + b.label + '</span>' +
+              '<span class="font-body text-label-sm ' + (unlocked ? 'opacity-90' : '') + '">' + (unlocked ? b.desc : b.threshold + '★') + '</span>';
+            btn.addEventListener('click', () => {
+              if (unlocked) {
+                showTrophyToast('Medaglia "' + b.label + '" conquistata!');
+              } else {
+                showTrophyToast('Serve ' + b.threshold + '★ per sbloccare ' + b.label);
+              }
+            });
+            grid.appendChild(btn);
+          });
+        }
+
+        function updateRewardUI() {
+          statsPill.textContent = earned.length + '/6 · ' + totalScore + '★';
+          const nextGoal = Math.ceil((totalScore + 1) / 400) * 400;
+          xpLabel.textContent = totalScore + ' / ' + (nextGoal || 400) + '★';
+          xpBar.style.width = Math.min(100, Math.round((totalScore % 400) / 4)) + '%';
+          levelLabel.textContent = 'Livello ' + (Math.floor(totalScore / 200) + 1) + ' · ' + levelName(totalScore);
+          renderBadges();
+        }
+
+        // Check for new badge unlocks
+        function checkUnlocks() {
+          BADGES.forEach(b => {
+            if (!earned.includes(b.id) && totalScore >= b.threshold) {
+              earned.push(b.id);
+              showTrophyToast('Nuova medaglia: ' + b.label + '! +' + b.threshold + '★');
+            }
+          });
+        }
+
+        // Expose for game buttons
+        window.M04_addScore = function (pts) {
+          totalScore += pts;
+          checkUnlocks();
+          // Persist to S2
+          child.total_score = totalScore;
+          child.badges_earned = earned;
+          Silos.upsertChild(child);
+          updateRewardUI();
+          // Update header pills
+          document.getElementById('score-pill').textContent = totalScore + '★';
+          document.getElementById('badges-pill').textContent = earned.length + ' badge';
+          showTrophyToast('+' + pts + '★ guadagnate!');
+        };
+
+        updateRewardUI();
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:trophy_system -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:games_and_activities -->
+    <script>
+      (function () {
+        const child = getChild();
+        const records = child.game_records || {};
+
+        // Update game record labels
+        document.querySelectorAll('[data-game-record]').forEach(el => {
+          const game = el.getAttribute('data-game-record');
+          const r = records[game] || 0;
+          if (game === 'sudoku') el.textContent = 'Record: ' + r + ' pt · Livello ' + (Math.floor(r / 40) + 1);
+          else if (game === 'puzzle') el.textContent = 'Record: ' + r + ' pt · ' + Math.floor(r / 10) + ' tessere';
+          else el.textContent = 'Record: ' + r + ' pt';
+        });
+
+        // Game buttons → add score
+        document.querySelectorAll('.game-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const game = btn.getAttribute('data-game');
+            const pts = parseInt(btn.getAttribute('data-score'), 10) || 20;
+            records[game] = (records[game] || 0) + pts;
+            child.game_records = records;
+            Silos.upsertChild(child);
+            // Update label
+            const label = btn.querySelector('[data-game-record]');
+            if (label) {
+              const r = records[game];
+              if (game === 'sudoku') label.textContent = 'Record: ' + r + ' pt · Livello ' + (Math.floor(r / 40) + 1);
+              else if (game === 'puzzle') label.textContent = 'Record: ' + r + ' pt · ' + Math.floor(r / 10) + ' tessere';
+              else label.textContent = 'Record: ' + r + ' pt';
+            }
+            window.M04_addScore(pts);
+          });
+        });
+
+        // Activity buttons (lavagna, explore cards) → small score
+        document.querySelectorAll('.activity-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-activity') || 'Attività';
+            window.M04_addScore(10);
+            showToast(name + ' aperta! +10★');
+          });
+        });
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:games_and_activities -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:filter_chips_script -->
+    <script>
+      (function () {
+        const chips = document.querySelectorAll('.filter-chip');
+        const sections = document.querySelectorAll('.activity-section');
+        chips.forEach(chip => {
+          chip.addEventListener('click', () => {
+            const filter = chip.getAttribute('data-filter');
+            chips.forEach(c => {
+              c.classList.remove('bg-sunny', 'text-on-sunny');
+              c.classList.add('bg-light-surface', 'text-light-on-surface');
+            });
+            chip.classList.remove('bg-light-surface', 'text-light-on-surface');
+            chip.classList.add('bg-sunny', 'text-on-sunny');
+            sections.forEach(sec => {
+              const cat = sec.getAttribute('data-cat');
+              const show = filter === 'all' || cat === filter;
+              sec.classList.toggle('hidden', !show);
+              if (show) {
+                sec.classList.remove('section-visible');
+                void sec.offsetWidth; // reflow to restart animation
+                sec.classList.add('section-visible');
+              }
+            });
+          });
+        });
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:filter_chips_script -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:burger_drawer_script -->
+    <script>
+      (function () {
+        const drawer = document.getElementById('burger-drawer');
+        const overlay = document.getElementById('burger-overlay');
+        function open() {
+          drawer.classList.remove('-translate-x-full');
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+        }
+        function close() {
+          drawer.classList.add('-translate-x-full');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+        document.getElementById('btn-burger')?.addEventListener('click', open);
+        document.getElementById('btn-close-burger')?.addEventListener('click', close);
+        overlay?.addEventListener('click', close);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:burger_drawer_script -->
+
+    <!-- PATCH-START M04_dock_burger_giochi:fan_drawer_script -->
+    <script>
+      (function () {
+        const drawer = document.getElementById('fan-drawer');
+        const overlay = document.getElementById('fan-overlay');
+        const fanStage = document.getElementById('fan-stage');
+        const btnRight = document.getElementById('btn-right-drawer');
+        function open() {
+          drawer.classList.remove('translate-x-full');
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          btnRight.setAttribute('hidden', '');
+          requestAnimationFrame(() => fanStage.classList.add('fan-open'));
+        }
+        function close() {
+          fanStage.classList.remove('fan-open');
+          drawer.classList.add('translate-x-full');
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+        }
+        btnRight?.addEventListener('click', open);
+        document.getElementById('btn-close-fan')?.addEventListener('click', close);
+        overlay?.addEventListener('click', close);
+        document.getElementById('btn-fan-pivot')?.addEventListener('click', () => fanStage.classList.toggle('fan-open'));
+        document.querySelectorAll('.quick-tool-btn').forEach(b => b.addEventListener('click', close));
+
+        // Swipe: right-to-left opens, left-to-right closes
+        let sx = null, sy = null;
+        document.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+        document.addEventListener('pointerup', e => {
+          if (sx === null) return;
+          const dx = e.clientX - sx, dy = Math.abs(e.clientY - sy);
+          sx = null; sy = null;
+          if (dy > 60) return;
+          const isOpen = !drawer.classList.contains('translate-x-full');
+          if (dx < -50 && !isOpen) open();
+          else if (dx > 50 && isOpen) close();
+        });
+      })();
+    </script>
+    <!-- PATCH-END M04_dock_burger_giochi:fan_drawer_script -->
+  </div>
+</body>
+</html>

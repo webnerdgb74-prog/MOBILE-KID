@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Consenso GDPR (M18)</title>
+
+  <!-- PATCH-START M18_consenso_gdpr:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M18_consenso_gdpr:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M18_consenso_gdpr:styles -->
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+    @keyframes bounce-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .bounce-in{animation:bounce-in 300ms cubic-bezier(0.2,0,0,1);}
+    @media (prefers-reduced-motion:reduce){.bounce-in{animation:none;}}
+  </style>
+  <!-- PATCH-END M18_consenso_gdpr:styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl">
+
+    <!-- PATCH-START M18_consenso_gdpr:header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../M02_pannello_genitore/index.html" aria-label="Torna al pannello genitori" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Privacy &amp; Consenso</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">GDPR · Policy v1.0</p>
+        </div>
+      </div>
+      <span id="header-badge" class="px-gutter-md py-gutter-xs rounded-full bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-label-sm">0/8</span>
+    </header>
+    <!-- PATCH-END M18_consenso_gdpr:header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M18_consenso_gdpr:info_banner -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <span class="inline-flex self-start px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm">Obbligatorio per minori</span>
+          <h2 class="font-headline text-headline-md text-on-sky-pop">Consenso Genitore</h2>
+          <p class="font-body text-body-sm text-on-sky-pop">Ogni consenso è revocabile. L'elaborazione dati è necessaria per il funzionamento dell'app.</p>
+        </div>
+        <span class="w-12 h-12 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-sunny text-headline-md" aria-hidden="true">shield_lock</span>
+        </span>
+      </section>
+      <!-- PATCH-END M18_consenso_gdpr:info_banner -->
+
+      <!-- PATCH-START M18_consenso_gdpr:consent_list -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Tipi di Consenso</h2>
+        <div id="consent-list" class="flex flex-col gap-gutter-md"></div>
+      </section>
+      <!-- PATCH-END M18_consenso_gdpr:consent_list -->
+
+      <!-- PATCH-START M18_consenso_gdpr:audit_and_export -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-background">Storico Completo</h2>
+          <button id="btn-export" type="button" class="cartoon-btn inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">download</span>
+            <span>Esporta</span>
+          </button>
+        </div>
+        <div id="audit-log" class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs max-h-64 overflow-y-auto no-scrollbar"></div>
+      </section>
+      <!-- PATCH-END M18_consenso_gdpr:audit_and_export -->
+
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- PATCH-START M18_consenso_gdpr:storage_layer -->
+  <script>
+    const MK_S12 = 'mk_s12_consent';
+    const MK_S2 = 'mk_s2_children';
+    const POLICY_VERSION = '1.0';
+    const Silos = {
+      read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+      write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } },
+      getActiveChild() { const arr = this.read(MK_S2, []); return arr[0] || { child_id:'seed_leo', name:'Leo' }; },
+      getConsents() { return this.read(MK_S12, []); },
+      addConsent(c) { const arr = this.getConsents(); c.consent_id = 'cs_' + Date.now() + '_' + Math.random().toString(36).slice(2,7); arr.unshift(c); this.write(MK_S12, arr); return c; },
+      getLatestByType(type, childId) {
+        const all = this.getConsents().filter(c => c.consent_type === type && c.child_id === childId);
+        return all.length ? all[0] : null;
+      }
+    };
+
+    // 8 consent types (S12 schema)
+    const CONSENT_TYPES = [
+      { type:'data_processing', label:'Elaborazione Dati', desc:'Base necessaria per il funzionamento dell\'app', icon:'database', color:'text-amber-pop', required:true, withdrawable:false },
+      { type:'camera', label:'Fotocamera', desc:'Scatta foto per Quaderno e Lens', icon:'photo_camera', color:'text-sky-pop', required:false, withdrawable:true },
+      { type:'mic', label:'Microfono', desc:'Registrazione audio per storytelling', icon:'mic', color:'text-violet-pop', required:false, withdrawable:true },
+      { type:'social_internal', label:'Social Interno', desc:'Bacheca chiusa tra contatti approvati', icon:'forum', color:'text-cobalt-pop', required:false, withdrawable:true },
+      { type:'external_social_yt', label:'YouTube Supervisionato', desc:'YouTube Kids con filtro età', icon:'smart_display', color:'text-light-error', required:false, withdrawable:true },
+      { type:'external_social_ig', label:'Instagram Teen', desc:'Profilo supervisionato 13+', icon:'camera_alt', color:'text-violet-pop', required:false, withdrawable:true },
+      { type:'external_social_tt', label:'TikTok Teen', desc:'Contenuti filtrati e tempo limitato', icon:'music_video', color:'text-cobalt-pop', required:false, withdrawable:true },
+      { type:'backup_export', label:'Backup & Esportazione', desc:'Scarica dati locali in JSON', icon:'download', color:'text-emerald-pop', required:false, withdrawable:true }
+    ];
+
+    function showToast(msg) {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+  </script>
+  <!-- PATCH-END M18_consenso_gdpr:storage_layer -->
+
+  <!-- PATCH-START M18_consenso_gdpr:render_script -->
+  <script>
+    function renderConsents() {
+      const child = Silos.getActiveChild();
+      const host = document.getElementById('consent-list');
+      host.innerHTML = '';
+      let grantedCount = 0;
+
+      CONSENT_TYPES.forEach(ct => {
+        const latest = Silos.getLatestByType(ct.type, child.child_id);
+        const granted = latest ? latest.granted : false;
+        if (granted) grantedCount++;
+
+        const card = document.createElement('div');
+        card.className = 'cartoon-shadow rounded-xl bg-light-surface border-2 border-ink overflow-hidden flex flex-col';
+
+        const statusBadge = granted
+          ? '<span class="px-gutter-sm py-gutter-xs rounded-full bg-emerald-pop text-on-emerald-pop border border-ink font-label text-label-sm">Concesso</span>'
+          : (ct.required
+            ? '<span class="px-gutter-sm py-gutter-xs rounded-full bg-amber-pop text-on-amber-pop border border-ink font-label text-label-sm">Richiesto</span>'
+            : '<span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant border border-ink font-label text-label-sm">Non concesso</span>');
+
+        const timeText = latest
+          ? new Date(latest.granted_at).toLocaleString('it-IT', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' })
+          : 'Mai';
+
+        const toggleDisabled = ct.required && granted;
+        const toggleHtml = ct.required
+          ? '<input type="checkbox" ' + (granted ? 'checked' : '') + ' ' + (toggleDisabled ? 'disabled' : '') + ' class="consent-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0" data-type="' + ct.type + '">'
+          : '<input type="checkbox" ' + (granted ? 'checked' : '') + ' class="consent-toggle w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0" data-type="' + ct.type + '">';
+
+        card.innerHTML =
+          '<div class="flex items-center justify-between p-gutter-md">' +
+            '<div class="flex items-center gap-gutter-md min-w-0">' +
+              '<span class="w-11 h-11 shrink-0 rounded-DEFAULT bg-light-surface-container border-2 border-ink inline-flex items-center justify-center">' +
+                '<span class="material-symbols-outlined ' + ct.color + '" aria-hidden="true">' + ct.icon + '</span></span>' +
+              '<div class="min-w-0">' +
+                '<p class="font-title text-title-md text-light-on-surface">' + ct.label + (ct.required ? ' <span class="text-amber-pop">*</span>' : '') + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface-variant">' + ct.desc + '</p>' +
+              '</div>' +
+            '</div>' +
+            '<div class="flex flex-col items-end gap-gutter-xs shrink-0">' +
+              toggleHtml +
+            '</div>' +
+          '</div>' +
+          '<div class="px-gutter-md pb-gutter-sm flex items-center justify-between border-t-2 border-ink/10 pt-gutter-sm">' +
+            statusBadge +
+            '<span class="font-mono text-label-sm text-light-on-surface-variant">' + timeText + '</span>' +
+          '</div>';
+        host.appendChild(card);
+      });
+
+      document.getElementById('header-badge').textContent = grantedCount + '/8';
+      document.getElementById('header-badge').className = 'px-gutter-md py-gutter-xs rounded-full ' + (grantedCount >= 1 ? 'bg-emerald-pop text-on-emerald-pop' : 'bg-amber-pop text-on-amber-pop') + ' border-2 border-ink font-label text-label-sm';
+
+      // Bind toggles
+      document.querySelectorAll('.consent-toggle').forEach(toggle => {
+        toggle.addEventListener('change', () => {
+          const type = toggle.getAttribute('data-type');
+          const ct = CONSENT_TYPES.find(c => c.type === type);
+          if (ct.required && !toggle.checked) {
+            toggle.checked = true;
+            showToast('Elaborazione Dati è obbligatoria');
+            return;
+          }
+          const granted = toggle.checked;
+          Silos.addConsent({
+            child_id: child.child_id,
+            consent_type: type,
+            granted: granted,
+            granted_by: 'parent',
+            policy_version: POLICY_VERSION,
+            granted_at: new Date().toISOString(),
+            withdrawable: ct.withdrawable,
+            withdrawn_at: granted ? null : new Date().toISOString()
+          });
+          showToast(granted ? 'Concesso: ' + ct.label : 'Revocato: ' + ct.label);
+          renderConsents();
+          renderAuditLog();
+        });
+      });
+    }
+
+    function renderAuditLog() {
+      const log = Silos.getConsents();
+      const host = document.getElementById('audit-log');
+      if (log.length === 0) {
+        host.innerHTML = '<p class="font-body text-body-sm text-light-on-surface-variant text-center py-gutter-sm">Nessun consenso registrato.</p>';
+        return;
+      }
+      host.innerHTML = '';
+      log.slice(0, 30).forEach(c => {
+        const date = new Date(c.granted_at).toLocaleString('it-IT', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+        const ct = CONSENT_TYPES.find(t => t.type === c.consent_type);
+        const label = ct ? ct.label : c.consent_type;
+        const status = c.granted ? 'Concesso' : 'Revocato';
+        const statusColor = c.granted ? 'text-emerald-pop' : 'text-light-error';
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-ink/10 last:border-0';
+        row.innerHTML =
+          '<div class="min-w-0 flex flex-col">' +
+            '<span class="font-label text-label-sm text-light-on-surface truncate">' + label + '</span>' +
+            '<span class="font-mono text-label-sm text-light-on-surface-variant">' + date + ' · v' + (c.policy_version || '1.0') + '</span>' +
+          '</div>' +
+          '<span class="font-label text-label-sm ' + statusColor + ' shrink-0">' + status + '</span>';
+        host.appendChild(row);
+      });
+    }
+  </script>
+  <!-- PATCH-END M18_consenso_gdpr:render_script -->
+
+  <!-- PATCH-START M18_consenso_gdpr:export_script -->
+  <script>
+    (function () {
+      document.getElementById('btn-export')?.addEventListener('click', () => {
+        const data = {
+          exported_at: new Date().toISOString(),
+          policy_version: POLICY_VERSION,
+          child_id: Silos.getActiveChild().child_id,
+          consents: Silos.getConsents()
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mobile_kid_consent_log_' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Log consenso esportato (' + Silos.getConsents().length + ' record)');
+      });
+
+      renderConsents();
+      renderAuditLog();
+    })();
+  </script>
+  <!-- PATCH-END M18_consenso_gdpr:export_script -->
+</body>
+</html>

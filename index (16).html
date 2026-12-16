@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Quaderno (M05)</title>
+
+  <!-- PATCH-START M05_quaderno:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'success':'#059669','warning':'#D97706',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE','light-surface-container-high':'#FEF9C3',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M05_quaderno:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M05_quaderno:cartoon_styles -->
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+    @keyframes modal-in{from{opacity:0;transform:scale(0.9) translateY(20px);}to{opacity:1;transform:scale(1) translateY(0);}}
+    .modal-in{animation:modal-in 220ms cubic-bezier(0.34,1.56,0.64,1);}
+    @keyframes fab-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+    .fab{animation:fab-pulse 2.5s ease-in-out infinite;}
+    @media (prefers-reduced-motion:reduce){.modal-in{animation:none;}.fab{animation:none;}}
+  </style>
+  <!-- PATCH-END M05_quaderno:cartoon_styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background relative pb-28">
+
+    <!-- PATCH-START M05_quaderno:app_header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../M04_dock_burger_giochi/index.html" aria-label="Torna alla home" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Il Mio Quaderno</h1>
+          <p id="header-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Archivio locale · 0 elementi</p>
+        </div>
+      </div>
+      <a href="../M02_pannello_genitore/index.html" aria-label="Area Genitori" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+      </a>
+    </header>
+    <!-- PATCH-END M05_quaderno:app_header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M05_quaderno:stats_banner -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <span class="inline-flex self-start px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm">Archivio Locale</span>
+          <h2 class="font-headline text-headline-lg text-on-sky-pop">Le Mie Creazioni</h2>
+          <p class="font-body text-body-sm text-on-sky-pop">Foto, disegni, GIF e schede Lens salvate sul telefono.</p>
+        </div>
+        <span class="w-14 h-14 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-sunny text-headline-lg" aria-hidden="true">photo_library</span>
+        </span>
+      </section>
+      <!-- PATCH-END M05_quaderno:stats_banner -->
+
+      <!-- PATCH-START M05_quaderno:type_stats -->
+      <section class="grid grid-cols-4 gap-gutter-sm">
+        <div class="cartoon-shadow rounded-lg bg-light-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs">
+          <span class="w-9 h-9 rounded-md bg-amber-pop border-2 border-ink inline-flex items-center justify-center"><span class="material-symbols-outlined text-on-amber-pop text-body-md" aria-hidden="true">photo_camera</span></span>
+          <span id="count-photo" class="font-mono text-label-sm tabular-nums text-light-on-surface">0</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Foto</span>
+        </div>
+        <div class="cartoon-shadow rounded-lg bg-light-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs">
+          <span class="w-9 h-9 rounded-md bg-sunny border-2 border-ink inline-flex items-center justify-center"><span class="material-symbols-outlined text-on-sunny text-body-md" aria-hidden="true">brush</span></span>
+          <span id="count-drawing" class="font-mono text-label-sm tabular-nums text-light-on-surface">0</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Disegni</span>
+        </div>
+        <div class="cartoon-shadow rounded-lg bg-light-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs">
+          <span class="w-9 h-9 rounded-md bg-violet-pop border-2 border-ink inline-flex items-center justify-center"><span class="material-symbols-outlined text-on-violet-pop text-body-md" aria-hidden="true">gif_box</span></span>
+          <span id="count-gif" class="font-mono text-label-sm tabular-nums text-light-on-surface">0</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">GIF</span>
+        </div>
+        <div class="cartoon-shadow rounded-lg bg-light-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs">
+          <span class="w-9 h-9 rounded-md bg-emerald-pop border-2 border-ink inline-flex items-center justify-center"><span class="material-symbols-outlined text-on-emerald-pop text-body-md" aria-hidden="true">center_focus_strong</span></span>
+          <span id="count-lens_card" class="font-mono text-label-sm tabular-nums text-light-on-surface">0</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">Lens</span>
+        </div>
+      </section>
+      <!-- PATCH-END M05_quaderno:type_stats -->
+
+      <!-- PATCH-START M05_quaderno:filter_chips -->
+      <section aria-label="Filtra elementi" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button type="button" data-filter="all" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Tutte</button>
+        <button type="button" data-filter="photo" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Foto</button>
+        <button type="button" data-filter="drawing" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Disegni</button>
+        <button type="button" data-filter="gif" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">GIF</button>
+        <button type="button" data-filter="lens_card" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Lens</button>
+        <button type="button" data-filter="diary_page" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Note</button>
+      </section>
+      <!-- PATCH-END M05_quaderno:filter_chips -->
+
+      <!-- PATCH-START M05_quaderno:gallery_grid -->
+      <section class="flex flex-col gap-gutter-md">
+        <div id="gallery-grid" class="grid grid-cols-2 gap-gutter-md"></div>
+        <div id="empty-state" class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink border-dashed p-gutter-xl flex flex-col items-center gap-gutter-md text-center">
+          <span class="w-16 h-16 rounded-full bg-light-surface-container border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-on-surface-variant text-headline-lg" aria-hidden="true">inbox</span>
+          </span>
+          <div>
+            <h3 class="font-headline text-headline-sm text-light-on-background">Quaderno vuoto</h3>
+            <p class="font-body text-body-sm text-light-on-surface-variant mt-1">Aggiungi una foto, un disegno o una nota per iniziare.</p>
+          </div>
+          <button id="btn-empty-add" type="button" class="cartoon-btn px-gutter-lg py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer">Aggiungi il primo elemento</button>
+        </div>
+      </section>
+      <!-- PATCH-END M05_quaderno:gallery_grid -->
+
+    </main>
+
+    <!-- PATCH-START M05_quaderno:fab_add -->
+    <button id="btn-fab-add" type="button" aria-label="Aggiungi elemento" class="fab cartoon-btn fixed bottom-24 right-4 z-30 w-14 h-14 rounded-full bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+      <span class="material-symbols-outlined text-headline-md" aria-hidden="true">add</span>
+    </button>
+    <!-- PATCH-END M05_quaderno:fab_add -->
+
+    <!-- PATCH-START M05_quaderno:add_modal -->
+    <div id="add-overlay" class="fixed inset-0 bg-ink/50 z-40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="add-modal" class="fixed bottom-0 left-1/2 -translate-x-1/2 z-50 w-full max-w-md bg-light-surface border-t-4 border-ink rounded-t-xl p-gutter-lg flex flex-col gap-gutter-md translate-y-full transition-transform duration-260" style="transition-timing-function:cubic-bezier(0.2,0,0,1)">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-background">Nuovo elemento</h2>
+        <button id="btn-close-add" type="button" aria-label="Chiudi" class="cartoon-btn w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="grid grid-cols-3 gap-gutter-sm">
+        <button type="button" data-add-type="photo" class="add-type-btn cartoon-btn rounded-lg bg-amber-pop text-on-amber-pop border-2 border-ink p-gutter-md flex flex-col items-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+          <span class="font-label text-label-sm">Foto</span>
+        </button>
+        <button type="button" data-add-type="drawing" class="add-type-btn cartoon-btn rounded-lg bg-sunny text-on-sunny border-2 border-ink p-gutter-md flex flex-col items-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">brush</span>
+          <span class="font-label text-label-sm">Disegno</span>
+        </button>
+        <button type="button" data-add-type="diary_page" class="add-type-btn cartoon-btn rounded-lg bg-emerald-pop text-on-emerald-pop border-2 border-ink p-gutter-md flex flex-col items-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">edit_note</span>
+          <span class="font-label text-label-sm">Nota</span>
+        </button>
+      </div>
+      <div id="add-form-photo" class="flex flex-col gap-gutter-sm" hidden>
+        <label class="font-label text-label-sm text-light-on-surface-variant">Scegli una foto</label>
+        <input id="photo-input" type="file" accept="image/*" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-sm cursor-pointer">
+        <label class="font-label text-label-sm text-light-on-surface-variant">Titolo (opzionale)</label>
+        <input id="photo-title" type="text" placeholder="Es. Il mio gatto" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+        <button id="btn-save-photo" type="button" class="cartoon-btn w-full py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">Salva Foto</button>
+      </div>
+      <div id="add-form-drawing" class="flex flex-col gap-gutter-sm" hidden>
+        <label class="font-label text-label-sm text-light-on-surface-variant">Titolo del disegno</label>
+        <input id="drawing-title" type="text" placeholder="Es. Dinosauro spaziale" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+        <label class="font-label text-label-sm text-light-on-surface-variant">Tag</label>
+        <div id="drawing-tags" class="flex flex-wrap gap-gutter-xs"></div>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Il disegno verrà creato con la Lavagna (M06). Per ora viene salvato come bozza.</p>
+        <button id="btn-save-drawing" type="button" class="cartoon-btn w-full py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">Salva Bozza Disegno</button>
+      </div>
+      <div id="add-form-note" class="flex flex-col gap-gutter-sm" hidden>
+        <label class="font-label text-label-sm text-light-on-surface-variant">Titolo della nota</label>
+        <input id="note-title" type="text" placeholder="Es. Oggi ho imparato..." class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+        <label class="font-label text-label-sm text-light-on-surface-variant">Testo</label>
+        <textarea id="note-text" rows="3" placeholder="Scrivi qui..." class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0 resize-none"></textarea>
+        <button id="btn-save-note" type="button" class="cartoon-btn w-full py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">Salva Nota</button>
+      </div>
+    </div>
+    <!-- PATCH-END M05_quaderno:add_modal -->
+
+    <!-- PATCH-START M05_quaderno:detail_modal -->
+    <div id="detail-overlay" class="fixed inset-0 bg-ink/60 z-40 opacity-0 pointer-events-none transition-opacity duration-200"></div>
+    <div id="detail-modal" class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-full max-w-sm bg-light-surface border-4 border-ink rounded-xl p-gutter-lg flex flex-col gap-gutter-md modal-in" style="display:none">
+      <div class="flex items-center justify-between">
+        <h2 id="detail-title" class="font-headline text-headline-md text-light-on-background truncate"></h2>
+        <button id="btn-close-detail" type="button" aria-label="Chiudi" class="cartoon-btn w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface border-2 border-ink inline-flex items-center justify-center cursor-pointer shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="detail-media" class="w-full rounded-lg bg-light-surface-container border-2 border-ink overflow-hidden flex items-center justify-center min-h-[160px]"></div>
+      <div id="detail-meta" class="flex flex-col gap-gutter-xs"></div>
+      <div id="detail-tags" class="flex flex-wrap gap-gutter-xs"></div>
+      <button id="btn-delete-entry" type="button" class="cartoon-btn w-full py-gutter-sm rounded-DEFAULT bg-light-error text-light-on-error border-2 border-ink font-label text-label-sm cursor-pointer flex items-center justify-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">delete</span>
+        <span>Elimina elemento</span>
+      </button>
+    </div>
+    <!-- PATCH-END M05_quaderno:detail_modal -->
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+    <!-- PATCH-START M05_quaderno:storage_layer -->
+    <script>
+      // ===== S5 Quaderno — localStorage metadata + IndexedDB blobs =====
+      const MK_S5 = 'mk_s5_entries';       // array: [{ entry_id, child_id, type, blob_path, thumbnail_data_url, title, tags, lens_data, drawing_history, note_text, created_at, updated_at }]
+      const MK_S1 = 'mk_s1_config';
+      const MK_S2 = 'mk_s2_children';
+      const DB_NAME = 'mk_quaderno_db';
+      const STORE_BLOBS = 'blobs';
+
+      const Silos = {
+        read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+        write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } },
+        getEntries() { return this.read(MK_S5, []); },
+        saveEntries(arr) { return this.write(MK_S5, arr); },
+        getActiveChild() { const arr = this.read(MK_S2, []); return arr[0] || { child_id: 'seed_leo', name: 'Leo' }; },
+        upsertEntry(entry) {
+          const arr = this.getEntries();
+          const idx = arr.findIndex(e => e.entry_id === entry.entry_id);
+          if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], entry, { updated_at: new Date().toISOString() });
+          else { entry.created_at = new Date().toISOString(); entry.updated_at = entry.created_at; arr.unshift(entry); }
+          this.saveEntries(arr);
+          return entry;
+        },
+        removeEntry(entry_id) { const arr = this.getEntries().filter(e => e.entry_id !== entry_id); this.saveEntries(arr); return arr; }
+      };
+
+      // ===== IndexedDB for blob storage =====
+      const BlobDB = {
+        db: null,
+        async open() {
+          if (this.db) return this.db;
+          return new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(STORE_BLOBS)) db.createObjectStore(STORE_BLOBS);
+            };
+            req.onsuccess = (e) => { this.db = e.target.result; resolve(this.db); };
+            req.onerror = (e) => reject(e.target.error);
+          });
+        },
+        async put(key, blob) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_BLOBS, 'readwrite');
+            tx.objectStore(STORE_BLOBS).put(blob, key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = (e) => reject(e.target.error);
+          });
+        },
+        async get(key) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_BLOBS, 'readonly');
+            const req = tx.objectStore(STORE_BLOBS).get(key);
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = (e) => reject(e.target.error);
+          });
+        },
+        async delete(key) {
+          const db = await this.open();
+          return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_BLOBS, 'readwrite');
+            tx.objectStore(STORE_BLOBS).delete(key);
+            tx.oncomplete = () => resolve(true);
+            tx.onerror = (e) => reject(e.target.error);
+          });
+        }
+      };
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg; t.style.opacity = '1';
+        clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+      }
+
+      // Generate thumbnail from image file (canvas resize to max 200px)
+      function makeThumbnail(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              const maxDim = 200;
+              let w = img.width, h = img.height;
+              if (w > h) { if (w > maxDim) { h = Math.round(h * maxDim / w); w = maxDim; } }
+              else { if (h > maxDim) { w = Math.round(w * maxDim / h); h = maxDim; } }
+              canvas.width = w; canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL('image/jpeg', 0.7));
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // Type metadata
+      const TYPE_META = {
+        photo:      { label: 'Foto',    icon: 'photo_camera',    bg: 'bg-amber-pop',   text: 'text-on-amber-pop' },
+        drawing:    { label: 'Disegno', icon: 'brush',           bg: 'bg-sunny',       text: 'text-on-sunny' },
+        gif:        { label: 'GIF',     icon: 'gif_box',         bg: 'bg-violet-pop',  text: 'text-on-violet-pop' },
+        lens_card:  { label: 'Lens',    icon: 'center_focus_strong', bg: 'bg-emerald-pop', text: 'text-on-emerald-pop' },
+        diary_page: { label: 'Nota',    icon: 'edit_note',       bg: 'bg-cobalt-pop',  text: 'text-on-cobalt-pop' }
+      };
+
+      const TAG_OPTIONS = ['Animali', 'Spazio', 'Famiglia', 'Scuola', 'Natura', 'Sport', 'Cibo', 'Viaggio'];
+    </script>
+    <!-- PATCH-END M05_quaderno:storage_layer -->
+
+    <!-- PATCH-START M05_quaderno:gallery_render -->
+    <script>
+      let currentFilter = 'all';
+      let selectedTags = [];
+
+      function renderGallery() {
+        const entries = Silos.getEntries();
+        const grid = document.getElementById('gallery-grid');
+        const empty = document.getElementById('empty-state');
+
+        // Update counts
+        const counts = { photo: 0, drawing: 0, gif: 0, lens_card: 0, diary_page: 0 };
+        entries.forEach(e => { if (counts[e.type] !== undefined) counts[e.type]++; });
+        document.getElementById('count-photo').textContent = counts.photo;
+        document.getElementById('count-drawing').textContent = counts.drawing;
+        document.getElementById('count-gif').textContent = counts.gif;
+        document.getElementById('count-lens_card').textContent = counts.lens_card;
+        document.getElementById('header-subtitle').textContent = 'Archivio locale · ' + entries.length + ' elementi';
+
+        // Filter
+        const filtered = currentFilter === 'all' ? entries : entries.filter(e => e.type === currentFilter);
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '';
+          empty.style.display = 'flex';
+          if (entries.length > 0) {
+            document.getElementById('btn-empty-add').textContent = 'Nessun elemento in questa categoria';
+          }
+          return;
+        }
+        empty.style.display = 'none';
+
+        grid.innerHTML = '';
+        filtered.forEach(entry => {
+          const meta = TYPE_META[entry.type] || TYPE_META.photo;
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'cartoon-shadow rounded-lg bg-light-surface border-2 border-ink overflow-hidden cursor-pointer text-left';
+          card.setAttribute('data-entry-id', entry.entry_id);
+          card.innerHTML =
+            '<div class="w-full aspect-square bg-light-surface-container flex items-center justify-center overflow-hidden">' +
+              (entry.thumbnail_data_url
+                ? '<img src="' + entry.thumbnail_data_url + '" alt="' + (entry.title || '') + '" class="w-full h-full object-cover">'
+                : '<span class="material-symbols-outlined ' + meta.text + ' text-headline-lg" aria-hidden="true">' + meta.icon + '</span>') +
+            '</div>' +
+            '<div class="p-gutter-sm flex flex-col gap-gutter-xs">' +
+              '<span class="inline-flex self-start px-gutter-xs py-0.5 rounded-full ' + meta.bg + ' ' + meta.text + ' border border-ink font-label text-label-sm">' + meta.label + '</span>' +
+              '<h3 class="font-headline text-label-sm text-light-on-surface truncate">' + (entry.title || 'Senza titolo') + '</h3>' +
+              (entry.tags && entry.tags.length ? '<div class="flex flex-wrap gap-1"><span class="font-body text-label-sm text-light-on-surface-variant">' + entry.tags.slice(0, 2).join(' · ') + '</span></div>' : '') +
+            '</div>';
+          card.addEventListener('click', () => openDetail(entry.entry_id));
+          grid.appendChild(card);
+        });
+      }
+    </script>
+    <!-- PATCH-END M05_quaderno:gallery_render -->
+
+    <!-- PATCH-START M05_quaderno:filter_script -->
+    <script>
+      (function () {
+        document.querySelectorAll('.filter-chip').forEach(chip => {
+          chip.addEventListener('click', () => {
+            currentFilter = chip.getAttribute('data-filter');
+            document.querySelectorAll('.filter-chip').forEach(c => {
+              c.classList.remove('bg-sunny', 'text-on-sunny');
+              c.classList.add('bg-light-surface', 'text-light-on-surface');
+            });
+            chip.classList.remove('bg-light-surface', 'text-light-on-surface');
+            chip.classList.add('bg-sunny', 'text-on-sunny');
+            renderGallery();
+          });
+        });
+      })();
+    </script>
+    <!-- PATCH-END M05_quaderno:filter_script -->
+
+    <!-- PATCH-START M05_quaderno:add_modal_script -->
+    <script>
+      (function () {
+        const overlay = document.getElementById('add-overlay');
+        const modal = document.getElementById('add-modal');
+        let currentAddType = null;
+
+        function openAdd() {
+          overlay.classList.remove('opacity-0', 'pointer-events-none');
+          modal.classList.remove('translate-y-full');
+        }
+        function closeAdd() {
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          modal.classList.add('translate-y-full');
+          document.querySelectorAll('[id^="add-form-"]').forEach(f => f.hidden = true);
+          currentAddType = null;
+        }
+
+        document.getElementById('btn-fab-add')?.addEventListener('click', openAdd);
+        document.getElementById('btn-empty-add')?.addEventListener('click', openAdd);
+        document.getElementById('btn-close-add')?.addEventListener('click', closeAdd);
+        overlay?.addEventListener('click', closeAdd);
+
+        document.querySelectorAll('.add-type-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const type = btn.getAttribute('data-add-type');
+            currentAddType = type;
+            document.querySelectorAll('[id^="add-form-"]').forEach(f => f.hidden = true);
+            const form = document.getElementById('add-form-' + (type === 'photo' ? 'photo' : type === 'drawing' ? 'drawing' : 'note'));
+            if (form) form.hidden = false;
+            if (type === 'drawing') renderTagChips();
+          });
+        });
+
+        // Render tag chips for drawing
+        function renderTagChips() {
+          const host = document.getElementById('drawing-tags');
+          if (!host) return;
+          selectedTags = [];
+          host.innerHTML = '';
+          TAG_OPTIONS.forEach(tag => {
+            const chip = document.createElement('button');
+            chip.type = 'button';
+            chip.className = 'cartoon-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer';
+            chip.textContent = tag;
+            chip.addEventListener('click', () => {
+              const idx = selectedTags.indexOf(tag);
+              if (idx >= 0) { selectedTags.splice(idx, 1); chip.className = 'cartoon-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer'; }
+              else { selectedTags.push(tag); chip.className = 'cartoon-btn px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer'; }
+            });
+            host.appendChild(chip);
+          });
+        }
+
+        // Save photo
+        document.getElementById('btn-save-photo')?.addEventListener('click', async () => {
+          const input = document.getElementById('photo-input');
+          const title = document.getElementById('photo-title').value.trim() || 'Foto senza titolo';
+          if (!input.files || !input.files[0]) { showToast('Scegli una foto prima'); return; }
+          const file = input.files[0];
+          try {
+            const thumb = await makeThumbnail(file);
+            const child = Silos.getActiveChild();
+            const entryId = 'e_' + Date.now();
+            const blobPath = 'blob_' + entryId;
+            await BlobDB.put(blobPath, file);
+            Silos.upsertEntry({
+              entry_id: entryId, child_id: child.child_id, type: 'photo',
+              blob_path: blobPath, thumbnail_data_url: thumb, title: title, tags: []
+            });
+            showToast('Foto salvata nel Quaderno!');
+            input.value = '';
+            document.getElementById('photo-title').value = '';
+            closeAdd();
+            renderGallery();
+          } catch (e) { showToast('Errore nel salvataggio foto'); }
+        });
+
+        // Save drawing (bozza)
+        document.getElementById('btn-save-drawing')?.addEventListener('click', () => {
+          const title = document.getElementById('drawing-title').value.trim() || 'Disegno senza titolo';
+          const child = Silos.getActiveChild();
+          const entryId = 'e_' + Date.now();
+          Silos.upsertEntry({
+            entry_id: entryId, child_id: child.child_id, type: 'drawing',
+            blob_path: null, thumbnail_data_url: null, title: title, tags: selectedTags.slice(),
+            drawing_history: []
+          });
+          showToast('Bozza disegno salvata! Usa la Lavagna (M06) per disegnare.');
+          document.getElementById('drawing-title').value = '';
+          closeAdd();
+          renderGallery();
+        });
+
+        // Save note
+        document.getElementById('btn-save-note')?.addEventListener('click', () => {
+          const title = document.getElementById('note-title').value.trim() || 'Nota senza titolo';
+          const text = document.getElementById('note-text').value.trim();
+          const child = Silos.getActiveChild();
+          const entryId = 'e_' + Date.now();
+          Silos.upsertEntry({
+            entry_id: entryId, child_id: child.child_id, type: 'diary_page',
+            blob_path: null, thumbnail_data_url: null, title: title, tags: [], note_text: text
+          });
+          showToast('Nota salvata nel Quaderno!');
+          document.getElementById('note-title').value = '';
+          document.getElementById('note-text').value = '';
+          closeAdd();
+          renderGallery();
+        });
+      })();
+    </script>
+    <!-- PATCH-END M05_quaderno:add_modal_script -->
+
+    <!-- PATCH-START M05_quaderno:detail_modal_script -->
+    <script>
+      let currentDetailId = null;
+
+      async function openDetail(entryId) {
+        const entries = Silos.getEntries();
+        const entry = entries.find(e => e.entry_id === entryId);
+        if (!entry) return;
+        currentDetailId = entryId;
+        const meta = TYPE_META[entry.type] || TYPE_META.photo;
+
+        document.getElementById('detail-title').textContent = entry.title || 'Senza titolo';
+
+        // Media
+        const mediaHost = document.getElementById('detail-media');
+        mediaHost.innerHTML = '';
+        if (entry.thumbnail_data_url) {
+          const img = document.createElement('img');
+          img.src = entry.thumbnail_data_url;
+          img.className = 'w-full max-h-64 object-contain';
+          mediaHost.appendChild(img);
+        } else if (entry.type === 'diary_page' && entry.note_text) {
+          const p = document.createElement('p');
+          p.className = 'font-body text-body-md text-light-on-surface p-gutter-md whitespace-pre-wrap';
+          p.textContent = entry.note_text;
+          mediaHost.appendChild(p);
+        } else {
+          const span = document.createElement('span');
+          span.className = 'material-symbols-outlined ' + meta.text + ' text-headline-lg';
+          span.textContent = meta.icon;
+          mediaHost.appendChild(span);
+        }
+
+        // Meta
+        const metaHost = document.getElementById('detail-meta');
+        const created = new Date(entry.created_at).toLocaleString('it-IT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        metaHost.innerHTML =
+          '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="inline-flex px-gutter-sm py-gutter-xs rounded-full ' + meta.bg + ' ' + meta.text + ' border border-ink font-label text-label-sm">' + meta.label + '</span>' +
+            '<span class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">' + created + '</span>' +
+          '</div>';
+
+        // Tags
+        const tagsHost = document.getElementById('detail-tags');
+        tagsHost.innerHTML = '';
+        if (entry.tags && entry.tags.length) {
+          entry.tags.forEach(tag => {
+            const chip = document.createElement('span');
+            chip.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface border border-ink font-label text-label-sm';
+            chip.textContent = tag;
+            tagsHost.appendChild(chip);
+          });
+        }
+
+        // Show modal
+        document.getElementById('detail-overlay').classList.remove('opacity-0', 'pointer-events-none');
+        document.getElementById('detail-modal').style.display = 'flex';
+      }
+
+      (function () {
+        const overlay = document.getElementById('detail-overlay');
+        function closeDetail() {
+          overlay.classList.add('opacity-0', 'pointer-events-none');
+          document.getElementById('detail-modal').style.display = 'none';
+          currentDetailId = null;
+        }
+        document.getElementById('btn-close-detail')?.addEventListener('click', closeDetail);
+        overlay?.addEventListener('click', closeDetail);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
+
+        document.getElementById('btn-delete-entry')?.addEventListener('click', async () => {
+          if (!currentDetailId) return;
+          const entry = Silos.getEntries().find(e => e.entry_id === currentDetailId);
+          if (!entry) return;
+          if (!confirm('Eliminare "' + (entry.title || 'questo elemento') + '"?')) return;
+          if (entry.blob_path) { try { await BlobDB.delete(entry.blob_path); } catch(e){} }
+          Silos.removeEntry(currentDetailId);
+          showToast('Elemento eliminato');
+          closeDetail();
+          renderGallery();
+        });
+      })();
+    </script>
+    <!-- PATCH-END M05_quaderno:detail_modal_script -->
+
+    <!-- PATCH-START M05_quaderno:init -->
+    <script>
+      renderGallery();
+    </script>
+    <!-- PATCH-END M05_quaderno:init -->
+  </div>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Diario (M16)</title>
+
+  <!-- PATCH-START M16_diario:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M16_diario:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M16_diario:styles -->
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .no-scrollbar::-webkit-scrollbar{display:none;}
+    .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+    .opt-selected{outline:3px solid #FACC15;outline-offset:2px;}
+    @keyframes bounce-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+    .bounce-in{animation:bounce-in 300ms cubic-bezier(0.2,0,0,1);}
+    @media (prefers-reduced-motion:reduce){.bounce-in{animation:none;}}
+  </style>
+  <!-- PATCH-END M16_diario:styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl">
+
+    <!-- PATCH-START M16_diario:header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../M04_dock_burger_giochi/index.html" aria-label="Torna alla home" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Il Mio Diario</h1>
+          <p id="header-subtitle" class="font-body text-body-sm text-light-on-surface-variant">Attività di Leo</p>
+        </div>
+      </div>
+      <a href="../M02_pannello_genitore/index.html" aria-label="Area Genitori" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+      </a>
+    </header>
+    <!-- PATCH-END M16_diario:header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M16_diario:summary_banner -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <span id="today-date" class="inline-flex self-start px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm">Oggi</span>
+          <h2 class="font-headline text-headline-lg text-on-sky-pop">Diario di Leo</h2>
+          <p class="font-body text-body-sm text-on-sky-pop">Come ti senti oggi? Cosa hai fatto?</p>
+        </div>
+        <span class="w-14 h-14 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-sunny text-headline-lg" aria-hidden="true">emoji_events</span>
+        </span>
+      </section>
+      <!-- PATCH-END M16_diario:summary_banner -->
+
+      <!-- PATCH-START M16_diario:mood_selector -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Umore di Oggi</h2>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-mood="happy" class="mood-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs cursor-pointer">
+            <span class="text-2xl">😄</span><span class="font-label text-label-sm">Felice</span>
+          </button>
+          <button type="button" data-mood="calm" class="mood-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs cursor-pointer">
+            <span class="text-2xl">😊</span><span class="font-label text-label-sm">Calmo</span>
+          </button>
+          <button type="button" data-mood="excited" class="mood-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs cursor-pointer">
+            <span class="text-2xl">🤩</span><span class="font-label text-label-sm">Festoso</span>
+          </button>
+          <button type="button" data-mood="tired" class="mood-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-sm flex flex-col items-center gap-gutter-xs cursor-pointer">
+            <span class="text-2xl">😴</span><span class="font-label text-label-sm">Stanco</span>
+          </button>
+        </div>
+      </section>
+      <!-- PATCH-END M16_diario:mood_selector -->
+
+      <!-- PATCH-START M16_diario:daily_note -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Nota del Giorno</h2>
+        <textarea id="diary-note" rows="3" placeholder="Oggi ho imparato..." class="cartoon-shadow w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0 focus:border-light-primary resize-none"></textarea>
+        <button id="btn-save-diary" type="button" class="cartoon-btn cartoon-press w-full py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer flex items-center justify-center gap-gutter-sm">
+          <span class="material-symbols-outlined" aria-hidden="true">save</span>
+          <span id="save-diary-text">Salva Diario</span>
+        </button>
+      </section>
+      <!-- PATCH-END M16_diario:daily_note -->
+
+      <!-- PATCH-START M16_diario:filter_chips -->
+      <section aria-label="Filtra attività" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button type="button" data-filter="all" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Tutte</button>
+        <button type="button" data-filter="games" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Giochi</button>
+        <button type="button" data-filter="create" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Creatività</button>
+        <button type="button" data-filter="photo" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Foto</button>
+        <button type="button" data-filter="note" class="filter-chip cartoon-btn px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">Note</button>
+      </section>
+      <!-- PATCH-END M16_diario:filter_chips -->
+
+      <!-- PATCH-START M16_diario:timeline -->
+      <section id="timeline-section" class="flex flex-col gap-gutter-md"></section>
+      <!-- PATCH-END M16_diario:timeline -->
+
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- PATCH-START M16_diario:storage_layer -->
+  <script>
+    const MK_S5 = 'mk_s5_entries';
+    const MK_S2 = 'mk_s2_children';
+    const MK_S11 = 'mk_s11_diary';  // array: [{ diary_page_id, child_id, day, mood, activities_done, note_text, created_at }]
+    const Silos = {
+      read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+      write(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch(e) { return false; } },
+      getEntries() { return this.read(MK_S5, []); },
+      getChildren() { return this.read(MK_S2, []); },
+      getActiveChild() { const arr = this.getChildren(); return arr[0] || { child_id:'seed_leo', name:'Leo', age_band:'plus8', total_score:0, game_records:{} }; },
+      getDiary() { return this.read(MK_S11, []); },
+      saveDiary(arr) { return this.write(MK_S11, arr); },
+      upsertDiary(page) {
+        const arr = this.getDiary();
+        const idx = arr.findIndex(p => p.day === page.day);
+        if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], page);
+        else { page.created_at = new Date().toISOString(); arr.unshift(page); }
+        this.saveDiary(arr);
+        return page;
+      },
+      getDiaryByDay(day) { return this.getDiary().find(p => p.day === day); }
+    };
+    function showToast(msg) {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+    function todayStr() { return new Date().toISOString().slice(0, 10); }
+    function dateLabel(day) {
+      const today = todayStr();
+      const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+      if (day === today) return 'Oggi';
+      if (day === yesterday) return 'Ieri';
+      const d = new Date(day);
+      return d.toLocaleDateString('it-IT', { weekday:'long', day:'numeric', month:'long' });
+    }
+  </script>
+  <!-- PATCH-END M16_diario:storage_layer -->
+
+  <!-- PATCH-START M16_diario:mood_and_note_script -->
+  <script>
+    (function () {
+      const child = Silos.getActiveChild();
+      document.getElementById('header-subtitle').textContent = 'Attività di ' + (child.name || 'Leo');
+      document.getElementById('today-date').textContent = dateLabel(todayStr()) + ' · ' + new Date().toLocaleDateString('it-IT');
+
+      const today = todayStr();
+      let currentMood = null;
+
+      // Load today's diary
+      const todayPage = Silos.getDiaryByDay(today);
+      if (todayPage) {
+        currentMood = todayPage.mood || null;
+        document.getElementById('diary-note').value = todayPage.note_text || '';
+        if (currentMood) {
+          document.querySelectorAll('.mood-opt').forEach(b => {
+            if (b.getAttribute('data-mood') === currentMood) {
+              b.classList.add('opt-selected');
+              b.classList.add('bg-sunny', 'text-on-sunny');
+              b.classList.remove('bg-light-surface', 'text-light-on-surface');
+            }
+          });
+        }
+      }
+
+      // Mood selection
+      document.querySelectorAll('.mood-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentMood = btn.getAttribute('data-mood');
+          document.querySelectorAll('.mood-opt').forEach(b => {
+            b.classList.remove('opt-selected', 'bg-sunny', 'text-on-sunny');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.add('opt-selected', 'bg-sunny', 'text-on-sunny');
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+        });
+      });
+
+      // Save diary
+      document.getElementById('btn-save-diary').addEventListener('click', () => {
+        const note = document.getElementById('diary-note').value.trim();
+        if (!currentMood && !note) { showToast('Scegli un umore o scrivi una nota'); return; }
+        Silos.upsertDiary({
+          diary_page_id: 'dp_' + today,
+          child_id: child.child_id,
+          day: today,
+          mood: currentMood,
+          activities_done: [],
+          note_text: note
+        });
+        const txt = document.getElementById('save-diary-text');
+        txt.textContent = 'Diario Salvato!';
+        showToast('Diario di oggi salvato (S11)');
+        setTimeout(() => { txt.textContent = 'Salva Diario'; }, 1600);
+      });
+    })();
+  </script>
+  <!-- PATCH-END M16_diario:mood_and_note_script -->
+
+  <!-- PATCH-START M16_diario:timeline_script -->
+  <script>
+    let currentFilter = 'all';
+
+    const TYPE_META = {
+      photo:      { label:'Foto',       icon:'photo_camera',    bg:'bg-amber-pop',   text:'text-on-amber-pop',   cat:'photo' },
+      drawing:    { label:'Disegno',    icon:'brush',           bg:'bg-sunny',       text:'text-on-sunny',       cat:'create' },
+      gif:        { label:'GIF',        icon:'gif_box',         bg:'bg-violet-pop',  text:'text-on-violet-pop',  cat:'create' },
+      lens_card:  { label:'Lens',       icon:'center_focus_strong', bg:'bg-emerald-pop', text:'text-on-emerald-pop', cat:'create' },
+      diary_page: { label:'Nota',       icon:'edit_note',       bg:'bg-cobalt-pop',  text:'text-on-cobalt-pop',  cat:'note' }
+    };
+
+    function renderTimeline() {
+      const child = Silos.getActiveChild();
+      const entries = Silos.getEntries();
+      const gameRecords = child.game_records || {};
+
+      // Build activity items from S5 entries + S2 game records
+      const items = [];
+      entries.forEach(e => {
+        const meta = TYPE_META[e.type] || TYPE_META.diary_page;
+        items.push({
+          day: (e.created_at || '').slice(0, 10),
+          time: new Date(e.created_at).toLocaleTimeString('it-IT', { hour:'2-digit', minute:'2-digit' }),
+          label: e.title || meta.label,
+          desc: meta.label + (e.tags && e.tags.length ? ' · ' + e.tags.join(', ') : ''),
+          icon: meta.icon, bg: meta.bg, text: meta.text, cat: meta.cat
+        });
+      });
+
+      // Add game records as activities
+      if (gameRecords.sudoku) items.push({ day: todayStr(), time:'--:--', label:'Sudoku Kids', desc:'Record: ' + gameRecords.sudoku + ' pt', icon:'grid_4x4', bg:'bg-sunny', text:'text-on-sunny', cat:'games' });
+      if (gameRecords.puzzle) items.push({ day: todayStr(), time:'--:--', label:'Puzzle Animali', desc:'Record: ' + gameRecords.puzzle + ' pt', icon:'extension', bg:'bg-emerald-pop', text:'text-on-emerald-pop', cat:'games' });
+      if (gameRecords.parole) items.push({ day: todayStr(), time:'--:--', label:'Parole Crociate', desc:'Record: ' + gameRecords.parole + ' pt', icon:'spellcheck', bg:'bg-cobalt-pop', text:'text-on-cobalt-pop', cat:'games' });
+
+      // Filter
+      const filtered = currentFilter === 'all' ? items : items.filter(i => i.cat === currentFilter);
+
+      // Group by day
+      const byDay = {};
+      filtered.forEach(i => {
+        if (!byDay[i.day]) byDay[i.day] = [];
+        byDay[i.day].push(i);
+      });
+
+      const days = Object.keys(byDay).sort((a, b) => b.localeCompare(a));
+      const host = document.getElementById('timeline-section');
+
+      if (days.length === 0) {
+        host.innerHTML =
+          '<div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink border-dashed p-gutter-xl flex flex-col items-center gap-gutter-md text-center">' +
+            '<span class="w-16 h-16 rounded-full bg-light-surface-container border-2 border-ink inline-flex items-center justify-center">' +
+              '<span class="material-symbols-outlined text-light-on-surface-variant text-headline-lg" aria-hidden="true">history</span></span>' +
+            '<div><h3 class="font-headline text-headline-sm text-light-on-background">Nessuna attività</h3>' +
+            '<p class="font-body text-body-sm text-light-on-surface-variant mt-1">Gioca, scatta foto o disegna per riempire il diario.</p></div>' +
+          '</div>';
+        return;
+      }
+
+      host.innerHTML = '';
+      days.forEach(day => {
+        const dayItems = byDay[day].sort((a, b) => b.time.localeCompare(a.time));
+        const mood = Silos.getDiaryByDay(day)?.mood;
+        const moodEmoji = mood ? { happy:'😄', calm:'😊', excited:'🤩', tired:'😴' }[mood] : '';
+
+        const section = document.createElement('section');
+        section.className = 'flex flex-col gap-gutter-md bounce-in';
+        section.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<h2 class="font-headline text-headline-md text-light-on-background">' + dateLabel(day) + '</h2>' +
+            (moodEmoji ? '<span class="text-2xl">' + moodEmoji + '</span>' : '') +
+          '</div>' +
+          '<div class="relative pl-gutter-xl border-l-2 border-ink flex flex-col gap-gutter-md ml-gutter-sm"></div>';
+        const timeline = section.querySelector('.relative');
+
+        dayItems.forEach(item => {
+          const article = document.createElement('article');
+          article.className = 'relative';
+          article.innerHTML =
+            '<span class="absolute -left-[31px] top-4 w-5 h-5 rounded-full ' + item.bg + ' border-2 border-ink" aria-hidden="true"></span>' +
+            '<div class="cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md">' +
+              '<div class="flex items-center gap-gutter-md min-w-0">' +
+                '<span class="w-11 h-11 shrink-0 rounded-DEFAULT ' + item.bg + ' ' + item.text + ' border-2 border-ink inline-flex items-center justify-center">' +
+                  '<span class="material-symbols-outlined" aria-hidden="true">' + item.icon + '</span></span>' +
+                '<div class="min-w-0">' +
+                  '<h3 class="font-headline text-headline-sm truncate">' + item.label + '</h3>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant truncate">' + item.desc + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<span class="font-mono text-label-sm text-light-primary tabular-nums shrink-0">' + item.time + '</span>' +
+            '</div>';
+          timeline.appendChild(article);
+        });
+
+        // Show note if exists
+        const page = Silos.getDiaryByDay(day);
+        if (page && page.note_text) {
+          const noteArt = document.createElement('article');
+          noteArt.className = 'relative';
+          noteArt.innerHTML =
+            '<span class="absolute -left-[31px] top-4 w-5 h-5 rounded-full bg-cobalt-pop border-2 border-ink" aria-hidden="true"></span>' +
+            '<div class="cartoon-shadow rounded-xl bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs">' +
+              '<div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-cobalt-pop text-body-md" aria-hidden="true">edit_note</span><span class="font-label text-label-sm text-light-on-surface-variant">Nota del giorno</span></div>' +
+              '<p class="font-body text-body-sm text-light-on-surface">' + page.note_text + '</p>' +
+            '</div>';
+          timeline.appendChild(noteArt);
+        }
+
+        host.appendChild(section);
+      });
+    }
+
+    // Filter chips
+    document.querySelectorAll('.filter-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        currentFilter = chip.getAttribute('data-filter');
+        document.querySelectorAll('.filter-chip').forEach(c => {
+          c.classList.remove('bg-sunny', 'text-on-sunny');
+          c.classList.add('bg-light-surface', 'text-light-on-surface');
+        });
+        chip.classList.remove('bg-light-surface', 'text-light-on-surface');
+        chip.classList.add('bg-sunny', 'text-on-sunny');
+        renderTimeline();
+      });
+    });
+
+    renderTimeline();
+  </script>
+  <!-- PATCH-END M16_diario:timeline_script -->
+</body>
+</html>
