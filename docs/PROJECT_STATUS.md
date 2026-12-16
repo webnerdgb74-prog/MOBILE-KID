@@ -45,6 +45,11 @@ Data ultimo aggiornamento: 2026-12-16
   - Silos: S4 (read+write permissions+time_window), S12 (write consent log — NUOVO)
   - Funzioni: contact selector, 4 toggle (call/video/chat/gif), 3 fasce orarie, audit log S12
   - NO PINK verificato (0 #E11D48), 8 guardian markers
+- M18 Consenso GDPR v1.0 (DONE) - 8 consent types + audit + export
+  - URL pubblico: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M18_consenso_gdpr/index.html
+  - Silos: S12 (read+write 8 consent types + audit log, shared con M17)
+  - Funzioni: 8 toggle (data_processing required, 7 withdrawable), status badge, audit log 30 voci, export JSON
+  - NO PINK verificato (0 #E11D48), 9 guardian markers
 
 ## Moduli in coda
 M01_involucro (BLOCKED A13), M03_canali_siti (BLOCKED A06/A07),
@@ -52,7 +57,6 @@ M06_lavagna (BLOCKED A11),
 M07_fotocamera_gif (BLOCKED A13), M08_lens (BLOCKED A10), M09_social (BLOCKED A01/A15),
 M10_musica (BLOCKED A12), M12_biblioteca (BLOCKED A08),
 M13_hub_ai (CONFIG OK), M14_pubblicazione (DONE),
-M18_consenso_gdpr (TODO),
 M19_boutique (TODO), M20_storytelling (TODO)
 
 ## Git + Vercel status
@@ -69,3 +73,4 @@ M19_boutique (TODO), M20_storytelling (TODO)
 - M15 Mascotte: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M15_mascotte/index.html
 - M16 Diario: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M16_diario/index.html
 - M17 Permessi: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M17_permessi_contatto/index.html
+- M18 GDPR: https://mobile-kwfdj644z-gb-faef.vercel.app/src/modules/M18_consenso_gdpr/index.html
