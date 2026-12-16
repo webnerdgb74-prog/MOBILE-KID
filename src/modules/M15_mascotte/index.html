@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0037B0">
+  <title>Mobile Kid — Personalizza Mascotte (M15)</title>
+
+  <!-- PATCH-START M15_mascotte:tailwind_config -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          'ink':'#090D16','sunny':'#FACC15','on-sunny':'#090D16','sky-pop':'#38BDF8','on-sky-pop':'#090D16',
+          'cobalt-pop':'#2563EB','on-cobalt-pop':'#FFFFFF','emerald-pop':'#059669','on-emerald-pop':'#1C1C1C',
+          'violet-pop':'#7E22CE','on-violet-pop':'#FFFFFF','amber-pop':'#EA580C','on-amber-pop':'#212121',
+          'light-primary':'#0037B0','light-on-primary':'#FFFFFF','light-background':'#F0F7FF','light-on-background':'#090D16',
+          'light-surface':'#FFFFFF','light-on-surface':'#090D16','light-surface-container':'#E0F2FE',
+          'light-on-surface-variant':'#334155','light-error':'#BA1A1A','light-on-error':'#FFFFFF'
+        },
+        borderRadius: {'sm':'10px','DEFAULT':'16px','md':'20px','lg':'24px','xl':'28px','full':'9999px'},
+        spacing: {'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'12px','gutter-lg':'16px','gutter-xl':'24px','section':'28px','page-margin':'16px'},
+        fontFamily: {'display':['"Fredoka"','sans-serif'],'headline':['"Fredoka"','sans-serif'],'title':['"Nunito"','sans-serif'],'body':['"Nunito"','sans-serif'],'label':['"Fredoka"','sans-serif'],'mono':['"Source Code Pro"','monospace']}
+      }}
+    };
+  </script>
+  <!-- PATCH-END M15_mascotte:tailwind_config -->
+
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+
+  <!-- PATCH-START M15_mascotte:styles -->
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}
+    [hidden]{display:none!important;}
+    .cartoon-shadow{position:relative;box-shadow:0 4px 0 #090D16;}
+    .cartoon-shadow-lg{position:relative;box-shadow:0 6px 0 #090D16;}
+    .cartoon-btn{box-shadow:0 3px 0 #090D16;transition:transform 120ms ease-out,box-shadow 120ms ease-out;}
+    .cartoon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #090D16;}
+    .cartoon-press:active{transform:translateY(3px)!important;box-shadow:0 1px 0 #090D16;}
+    .cartoon-stroke{stroke:#090D16;stroke-linecap:round;stroke-linejoin:round;}
+    .opt-selected{outline:3px solid #FACC15;outline-offset:2px;}
+    @keyframes mascot-float{0%,100%{transform:translateY(0px);}50%{transform:translateY(-7px);}}
+    @keyframes tail-wave{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-10deg);}}
+    .mascot-float{animation:mascot-float 2s ease-in-out infinite;}
+    .tail-wave{animation:tail-wave 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:right center;}
+    @keyframes bounce-in{from{opacity:0;transform:scale(0.8);}to{opacity:1;transform:scale(1);}}
+    .bounce-in{animation:bounce-in 300ms cubic-bezier(0.34,1.56,0.64,1);}
+    @media (prefers-reduced-motion:reduce){.mascot-float,.tail-wave,.bounce-in{animation:none;}}
+  </style>
+  <!-- PATCH-END M15_mascotte:styles -->
+</head>
+
+<body class="bg-light-background text-light-on-background font-body min-h-screen select-none">
+
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl">
+
+    <!-- PATCH-START M15_mascotte:header -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../M04_dock_burger_giochi/index.html" aria-label="Torna alla home" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight">Personalizza Mascotte</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant">Scegli bandana, occhiali e accessori</p>
+        </div>
+      </div>
+      <button id="btn-random" type="button" aria-label="Stile casuale" class="cartoon-btn inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">casino</span>
+      </button>
+    </header>
+    <!-- PATCH-END M15_mascotte:header -->
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- PATCH-START M15_mascotte:preview_stage -->
+      <section aria-label="Anteprima Mascotte">
+        <div class="cartoon-shadow-lg rounded-xl bg-sky-pop border-2 border-ink p-gutter-lg flex flex-col items-center gap-gutter-sm">
+          <div class="w-full flex items-center justify-between">
+            <span id="look-summary" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm">Bandana Arancione · Wayfarer</span>
+            <span id="mascot-name-badge" class="px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm">Leo</span>
+          </div>
+          <svg viewBox="0 0 260 230" class="w-56 h-52 overflow-visible mascot-float" role="img" aria-label="Anteprima mascotte personalizzata">
+            <ellipse cx="130" cy="216" rx="56" ry="9" fill="#090D16" opacity="0.2"></ellipse>
+            <path id="svg-arm-l" d="M74 128 C50 126 40 108 46 94 C50 84 62 88 62 98 C62 106 68 110 76 112 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="4.5"></path>
+            <path id="svg-arm-r" d="M186 128 C210 126 220 108 214 94 C210 84 198 88 198 98 C198 106 192 110 184 112 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="4.5"></path>
+            <rect id="svg-body" x="72" y="24" width="116" height="182" rx="24" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></rect>
+            <path d="M84 48 L84 182" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.6"></path>
+            <rect x="84" y="52" width="92" height="124" rx="13" fill="#FEF9C3" class="cartoon-stroke" stroke-width="4"></rect>
+            <path d="M89 57 L160 57 L89 144 Z" fill="#FFFFFF" opacity="0.32"></path>
+            <circle cx="130" cy="190" r="8" fill="#FACC15" class="cartoon-stroke" stroke-width="3.5"></circle>
+            <g id="svg-bandana-group">
+              <g class="tail-wave">
+                <path id="svg-bandana-tail-1" d="M72 60 C54 50 44 58 46 69 C54 71 63 69 72 67 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="3.5"></path>
+                <path id="svg-bandana-tail-2" d="M70 67 C53 75 48 84 54 92 C62 87 68 80 73 74 Z" fill="#C2410C" class="cartoon-stroke" stroke-width="3.5"></path>
+              </g>
+              <path id="svg-bandana-band" d="M70 53 Q130 42 190 53 L190 74 Q130 63 70 74 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="4"></path>
+              <circle cx="102" cy="61" r="2.8" fill="#FFFFFF"></circle>
+              <circle cx="130" cy="58" r="3" fill="#FFFFFF"></circle>
+              <circle cx="158" cy="61" r="2.8" fill="#FFFFFF"></circle>
+              <circle id="svg-bandana-knot" cx="73" cy="63" r="7.5" fill="#EA580C" class="cartoon-stroke" stroke-width="3.5"></circle>
+            </g>
+            <g id="svg-glasses-group">
+              <path d="M76 92 L84 94 M176 94 L184 92" fill="none" class="cartoon-stroke" stroke-width="4.5"></path>
+              <path d="M124 94 Q130 90 136 94" fill="none" class="cartoon-stroke" stroke-width="4.5"></path>
+              <rect id="svg-lens-l" x="83" y="86" width="42" height="26" rx="8" fill="#090D16" class="cartoon-stroke" stroke-width="4.5"></rect>
+              <rect id="svg-lens-r" x="135" y="86" width="42" height="26" rx="8" fill="#090D16" class="cartoon-stroke" stroke-width="4.5"></rect>
+              <path id="svg-lens-shine-l" d="M89 92 L99 92 L91 107 L86 107 Z" fill="#38BDF8" opacity="0.75"></path>
+              <path id="svg-lens-shine-r" d="M141 92 L151 92 L143 107 L138 107 Z" fill="#38BDF8" opacity="0.75"></path>
+            </g>
+            <ellipse cx="100" cy="124" rx="8" ry="4.5" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"></ellipse>
+            <ellipse cx="160" cy="124" rx="8" ry="4.5" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"></ellipse>
+            <path d="M112 128 Q130 148 148 128 Z" fill="#991B1B" class="cartoon-stroke" stroke-width="3.5"></path>
+            <g id="svg-accessory-group"></g>
+          </svg>
+          <p class="font-body text-body-sm text-on-sky-pop flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-amber-pop" style="font-size:14px">block</span>
+            <span>Rosa non consentito — direttiva NO PINK</span>
+          </p>
+        </div>
+      </section>
+      <!-- PATCH-END M15_mascotte:preview_stage -->
+
+      <!-- PATCH-START M15_mascotte:name_input -->
+      <section class="flex flex-col gap-gutter-xs">
+        <label for="mascot-name-input" class="font-headline text-headline-sm text-light-on-background">Nome della Mascotte</label>
+        <input id="mascot-name-input" type="text" maxlength="20" placeholder="Es. Leo, Turbo, Spark..." class="cartoon-shadow w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-headline text-headline-sm focus:ring-0 focus:border-light-primary">
+      </section>
+      <!-- PATCH-END M15_mascotte:name_input -->
+
+      <!-- PATCH-START M15_mascotte:bandana_options -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Colore Bandana</h2>
+        <div class="grid grid-cols-5 gap-gutter-sm">
+          <button type="button" data-bandana="#EA580C" data-dark="#C2410C" data-label="Arancione" class="bandana-opt cartoon-btn rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">Arancio</button>
+          <button type="button" data-bandana="#FACC15" data-dark="#EAB308" data-label="Giallo" class="bandana-opt cartoon-btn rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">Giallo</button>
+          <button type="button" data-bandana="#2563EB" data-dark="#1E40AF" data-label="Blu" class="bandana-opt cartoon-btn rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">Blu</button>
+          <button type="button" data-bandana="#059669" data-dark="#047857" data-label="Verde" class="bandana-opt cartoon-btn rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">Verde</button>
+          <button type="button" data-bandana="#7E22CE" data-dark="#581C87" data-label="Viola" class="bandana-opt cartoon-btn rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">Viola</button>
+        </div>
+      </section>
+      <!-- PATCH-END M15_mascotte:bandana_options -->
+
+      <!-- PATCH-START M15_mascotte:glasses_options -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Occhiali da Sole</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" data-glasses="wayfarer" data-glabel="Wayfarer" class="glasses-opt cartoon-btn rounded-lg bg-sunny text-on-sunny border-2 border-ink p-gutter-md flex items-center gap-gutter-sm cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">eyeglasses</span><span class="font-label text-label-sm">Wayfarer Nero</span>
+          </button>
+          <button type="button" data-glasses="sport" data-glabel="Sport Blu" class="glasses-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center gap-gutter-sm cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">visibility</span><span class="font-label text-label-sm">Sport Azzurro</span>
+          </button>
+          <button type="button" data-glasses="retro" data-glabel="Sole Giallo" class="glasses-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center gap-gutter-sm cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span><span class="font-label text-label-sm">Sole Giallo</span>
+          </button>
+          <button type="button" data-glasses="none" data-glabel="Senza" class="glasses-opt cartoon-btn rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center gap-gutter-sm cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">face</span><span class="font-label text-label-sm">Senza Occhiali</span>
+          </button>
+        </div>
+      </section>
+      <!-- PATCH-END M15_mascotte:glasses_options -->
+
+      <!-- PATCH-START M15_mascotte:body_options -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Colore Telefono</h2>
+        <div class="grid grid-cols-3 gap-gutter-sm">
+          <button type="button" data-body="#1D4ED8" data-label="Blu Reale" class="body-opt cartoon-btn rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink py-gutter-sm px-gutter-md font-label text-label-sm cursor-pointer">Blu Reale</button>
+          <button type="button" data-body="#059669" data-label="Verde Pop" class="body-opt cartoon-btn rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink py-gutter-sm px-gutter-md font-label text-label-sm cursor-pointer">Verde Pop</button>
+          <button type="button" data-body="#EA580C" data-label="Arancione" class="body-opt cartoon-btn rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink py-gutter-sm px-gutter-md font-label text-label-sm cursor-pointer">Arancione</button>
+        </div>
+      </section>
+      <!-- PATCH-END M15_mascotte:body_options -->
+
+      <!-- PATCH-START M15_mascotte:accessory_options -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background">Accessorio</h2>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-acc="none" data-label="Nessuno" class="acc-opt cartoon-btn rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">
+            <span class="material-symbols-outlined block mb-1" aria-hidden="true">close</span>Nessuno
+          </button>
+          <button type="button" data-acc="star" data-label="Stella" class="acc-opt cartoon-btn rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">
+            <span class="material-symbols-outlined block mb-1 text-amber-pop" aria-hidden="true">star</span>Stella
+          </button>
+          <button type="button" data-acc="headphones" data-label="Cuffie" class="acc-opt cartoon-btn rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">
+            <span class="material-symbols-outlined block mb-1 text-cobalt-pop" aria-hidden="true">headphones</span>Cuffie
+          </button>
+          <button type="button" data-acc="cape" data-label="Mantello" class="acc-opt cartoon-btn rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm px-1 font-label text-[11px] text-center cursor-pointer">
+            <span class="material-symbols-outlined block mb-1 text-violet-pop" aria-hidden="true">hero</span>Mantello
+          </button>
+        </div>
+      </section>
+      <!-- PATCH-END M15_mascotte:accessory_options -->
+
+      <!-- PATCH-START M15_mascotte:save_action -->
+      <div class="pt-gutter-sm">
+        <button id="btn-save" type="button" class="cartoon-btn cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          <span id="save-text">Salva Look</span>
+        </button>
+      </div>
+      <!-- PATCH-END M15_mascotte:save_action -->
+
+    </main>
+  </div>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[999] px-gutter-lg py-gutter-sm rounded-DEFAULT bg-ink text-sunny border-2 border-sunny font-label text-label-sm opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <!-- PATCH-START M15_mascotte:storage_layer -->
+  <script>
+    const MK_S2 = 'mk_s2_children';
+    const Silos = {
+      read(k, fb) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : fb; } catch(e) { return fb; } },
+      getChildren() { return this.read(MK_S2, []); },
+      getActiveChild() { return this.getChildren()[0] || null; },
+      saveChildren(arr) { try { localStorage.setItem(MK_S2, JSON.stringify(arr)); } catch(e){} },
+      upsertChild(child) {
+        const arr = this.getChildren();
+        const idx = arr.findIndex(c => c.child_id === child.child_id);
+        if (idx >= 0) arr[idx] = Object.assign({}, arr[idx], child, { updated_at: new Date().toISOString() });
+        else { child.created_at = new Date().toISOString(); child.updated_at = child.created_at; arr.push(child); }
+        this.saveChildren(arr);
+        return child;
+      }
+    };
+    const DEMO_CHILD = { child_id:'seed_leo', name:'Leo', mascotte_config:{ name:'Leo', bandana_color:'Arancio', bandana_hex:'#EA580C', glasses:'wayfarer', body_color:'#1D4ED8', accessory:'none' } };
+    function getChild() { const c = Silos.getActiveChild(); return c || DEMO_CHILD; }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast'); if (!t) return;
+      t.textContent = msg; t.style.opacity = '1';
+      clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.opacity = '0'; }, 2200);
+    }
+
+    // State
+    let state = { bandana_hex:'#EA580C', bandana_dark:'#C2410C', bandana_label:'Arancio', glasses:'wayfarer', glasses_label:'Wayfarer', body_color:'#1D4ED8', body_label:'Blu Reale', accessory:'none', acc_label:'Nessuno', name:'Leo' };
+  </script>
+  <!-- PATCH-END M15_mascotte:storage_layer -->
+
+  <!-- PATCH-START M15_mascotte:render_script -->
+  <script>
+    function updatePreview() {
+      // Bandana
+      document.getElementById('svg-bandana-band').setAttribute('fill', state.bandana_hex);
+      document.getElementById('svg-bandana-knot').setAttribute('fill', state.bandana_hex);
+      document.getElementById('svg-bandana-tail-1').setAttribute('fill', state.bandana_hex);
+      document.getElementById('svg-bandana-tail-2').setAttribute('fill', state.bandana_dark);
+      // Body + arms
+      document.getElementById('svg-body').setAttribute('fill', state.body_color);
+      document.getElementById('svg-arm-l').setAttribute('fill', state.body_color);
+      document.getElementById('svg-arm-r').setAttribute('fill', state.body_color);
+      // Glasses
+      const group = document.getElementById('svg-glasses-group');
+      const lensL = document.getElementById('svg-lens-l');
+      const lensR = document.getElementById('svg-lens-r');
+      const shineL = document.getElementById('svg-lens-shine-l');
+      const shineR = document.getElementById('svg-lens-shine-r');
+      if (state.glasses === 'none') { group.setAttribute('hidden', 'true'); }
+      else {
+        group.removeAttribute('hidden');
+        const fill = state.glasses === 'sport' ? '#0037B0' : state.glasses === 'retro' ? '#EA580C' : '#090D16';
+        const shine = state.glasses === 'retro' ? '#FACC15' : '#38BDF8';
+        lensL.setAttribute('fill', fill); lensR.setAttribute('fill', fill);
+        shineL.setAttribute('fill', shine); shineR.setAttribute('fill', shine);
+      }
+      // Accessory
+      const accGroup = document.getElementById('svg-accessory-group');
+      accGroup.innerHTML = '';
+      if (state.accessory === 'star') {
+        accGroup.innerHTML = '<path d="M130 6 L133 15 L143 17 L136 23 L138 33 L130 28 L122 33 L124 23 L117 17 L127 15 Z" fill="#FACC15" stroke="#090D16" stroke-width="2" stroke-linejoin="round"></path>';
+      } else if (state.accessory === 'headphones') {
+        accGroup.innerHTML = '<path d="M88 34 Q130 14 172 34" fill="none" stroke="#2563EB" stroke-width="5" stroke-linecap="round"></path><rect x="80" y="30" width="14" height="20" rx="6" fill="#2563EB" stroke="#090D16" stroke-width="2.5"></rect><rect x="166" y="30" width="14" height="20" rx="6" fill="#2563EB" stroke="#090D16" stroke-width="2.5"></rect>';
+      } else if (state.accessory === 'cape') {
+        accGroup.innerHTML = '<path d="M84 36 L60 70 L68 76 L88 52 Z" fill="#7E22CE" stroke="#090D16" stroke-width="2.5" stroke-linejoin="round"></path><path d="M176 36 L200 70 L192 76 L172 52 Z" fill="#7E22CE" stroke="#090D16" stroke-width="2.5" stroke-linejoin="round"></path>';
+      }
+      // Summary
+      document.getElementById('look-summary').textContent = 'Bandana ' + state.bandana_label + ' · ' + state.glasses_label;
+      document.getElementById('mascot-name-badge').textContent = state.name || 'Leo';
+    }
+
+    function selectOpt(selector, attr, value, activeClass, inactiveClass) {
+      document.querySelectorAll(selector).forEach(b => {
+        const v = b.getAttribute(attr);
+        if (v === value) {
+          b.classList.add(activeClass); b.classList.remove(inactiveClass); b.classList.add('opt-selected');
+        } else {
+          b.classList.add(inactiveClass); b.classList.remove(activeClass); b.classList.remove('opt-selected');
+        }
+      });
+    }
+  </script>
+  <!-- PATCH-END M15_mascotte:render_script -->
+
+  <!-- PATCH-START M15_mascotte:interactions_script -->
+  <script>
+    (function () {
+      // Load from S2
+      const child = getChild();
+      const masc = child.mascotte_config || {};
+      if (masc.bandana_hex) state.bandana_hex = masc.bandana_hex;
+      if (masc.bandana_color) state.bandana_label = masc.bandana_color;
+      if (masc.glasses) state.glasses = masc.glasses;
+      if (masc.body_color) state.body_color = masc.body_color;
+      if (masc.accessory) state.accessory = masc.accessory;
+      if (masc.name) state.name = masc.name;
+      else if (child.name) state.name = child.name;
+
+      // Map glasses code to label
+      const GLASSES_LABELS = { wayfarer:'Wayfarer', sport:'Sport Blu', retro:'Sole Giallo', none:'Senza' };
+      state.glasses_label = GLASSES_LABELS[state.glasses] || 'Wayfarer';
+
+      // Map bandana hex to dark + label if not set
+      const BANDANA_MAP = {
+        '#EA580C': { dark:'#C2410C', label:'Arancio' },
+        '#FACC15': { dark:'#EAB308', label:'Giallo' },
+        '#2563EB': { dark:'#1E40AF', label:'Blu' },
+        '#059669': { dark:'#047857', label:'Verde' },
+        '#7E22CE': { dark:'#581C87', label:'Viola' }
+      };
+      if (BANDANA_MAP[state.bandana_hex]) { state.bandana_dark = BANDANA_MAP[state.bandana_hex].dark; state.bandana_label = BANDANA_MAP[state.bandana_hex].label; }
+
+      // Map body hex to label
+      const BODY_MAP = { '#1D4ED8':'Blu Reale', '#059669':'Verde Pop', '#EA580C':'Arancione' };
+      state.body_label = BODY_MAP[state.body_color] || 'Blu Reale';
+
+      const ACC_LABELS = { none:'Nessuno', star:'Stella', headphones:'Cuffie', cape:'Mantello' };
+      state.acc_label = ACC_LABELS[state.accessory] || 'Nessuno';
+
+      // Name input
+      const nameInput = document.getElementById('mascot-name-input');
+      nameInput.value = state.name;
+      nameInput.addEventListener('input', () => { state.name = nameInput.value.trim() || 'Leo'; updatePreview(); });
+
+      // Bandana
+      document.querySelectorAll('.bandana-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.bandana_hex = btn.getAttribute('data-bandana');
+          state.bandana_dark = btn.getAttribute('data-dark');
+          state.bandana_label = btn.getAttribute('data-label');
+          document.querySelectorAll('.bandana-opt').forEach(b => b.classList.remove('opt-selected'));
+          btn.classList.add('opt-selected');
+          updatePreview();
+        });
+      });
+
+      // Glasses
+      document.querySelectorAll('.glasses-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.glasses = btn.getAttribute('data-glasses');
+          state.glasses_label = btn.getAttribute('data-glabel');
+          selectOpt('.glasses-opt', 'data-glasses', state.glasses, 'bg-sunny text-on-sunny', 'bg-light-surface text-light-on-surface');
+          updatePreview();
+        });
+      });
+
+      // Body
+      document.querySelectorAll('.body-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.body_color = btn.getAttribute('data-body');
+          state.body_label = btn.getAttribute('data-label');
+          document.querySelectorAll('.body-opt').forEach(b => b.classList.remove('opt-selected'));
+          btn.classList.add('opt-selected');
+          updatePreview();
+        });
+      });
+
+      // Accessory
+      document.querySelectorAll('.acc-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.accessory = btn.getAttribute('data-acc');
+          state.acc_label = btn.getAttribute('data-label');
+          selectOpt('.acc-opt', 'data-acc', state.accessory, 'bg-sunny text-on-sunny', 'bg-light-surface text-light-on-surface');
+          updatePreview();
+        });
+      });
+
+      // Random
+      document.getElementById('btn-random').addEventListener('click', () => {
+        const bandanas = document.querySelectorAll('.bandana-opt');
+        const glasses = document.querySelectorAll('.glasses-opt');
+        const bodies = document.querySelectorAll('.body-opt');
+        const accs = document.querySelectorAll('.acc-opt');
+        bandanas[Math.floor(Math.random() * bandanas.length)].click();
+        glasses[Math.floor(Math.random() * glasses.length)].click();
+        bodies[Math.floor(Math.random() * bodies.length)].click();
+        accs[Math.floor(Math.random() * accs.length)].click();
+        showToast('Look casuale!');
+      });
+
+      // Save → S2.mascotte_config
+      document.getElementById('btn-save').addEventListener('click', () => {
+        child.mascotte_config = {
+          name: state.name,
+          bandana_color: state.bandana_label,
+          bandana_hex: state.bandana_hex,
+          glasses: state.glasses,
+          body_color: state.body_color,
+          body_label: state.body_label,
+          accessory: state.accessory,
+          acc_label: state.acc_label
+        };
+        child.name = state.name;
+        Silos.upsertChild(child);
+        const txt = document.getElementById('save-text');
+        txt.textContent = 'Look Salvato!';
+        showToast('Mascotte salvata in S2!');
+        setTimeout(() => { txt.textContent = 'Salva Look'; }, 1600);
+      });
+
+      // Initial render + highlight selected
+      updatePreview();
+      // Highlight current selections
+      document.querySelectorAll('.bandana-opt').forEach(b => { if (b.getAttribute('data-bandana') === state.bandana_hex) b.classList.add('opt-selected'); });
+      selectOpt('.glasses-opt', 'data-glasses', state.glasses, 'bg-sunny text-on-sunny', 'bg-light-surface text-light-on-surface');
+      document.querySelectorAll('.body-opt').forEach(b => { if (b.getAttribute('data-body') === state.body_color) b.classList.add('opt-selected'); });
+      selectOpt('.acc-opt', 'data-acc', state.accessory, 'bg-sunny text-on-sunny', 'bg-light-surface text-light-on-surface');
+    })();
+  </script>
+  <!-- PATCH-END M15_mascotte:interactions_script -->
+</body>
+</html>
