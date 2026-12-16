@@ -1,0 +1,1066 @@
+<title>MOBILE KID · Logo 3D Cartoonesco</title>
+
+    <!-- Caricamento Tailwind CSS per layout e stile responsivi -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Font cartooneschi leggibili (Fredoka e Nunito) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Three.js per rendering 3D in tempo reale -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        font-family: 'Nunito', sans-serif;
+        background: radial-gradient(circle at 22% 18%, #ffe066 0%, #38bdf8 48%, #1d4ed8 100%);
+      }
+
+      .font-cartoon {
+        font-family: 'Fredoka', 'Nunito', sans-serif;
+      }
+
+      .cartoon-panel {
+        background: rgba(15, 23, 42, 0.84);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 3px solid #090d16;
+        box-shadow: 0 6px 0 #090d16, 0 12px 24px rgba(0, 0, 0, 0.35);
+      }
+
+      .cartoon-btn {
+        border: 2.5px solid #090d16;
+        box-shadow: 0 4px 0 #090d16;
+        transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+      }
+
+      .cartoon-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 0 #090d16;
+      }
+
+      .cartoon-btn:active {
+        transform: translateY(3px);
+        box-shadow: 0 1px 0 #090d16;
+      }
+
+      .cartoon-btn.active-mode {
+        background-color: #facc15 !important;
+        color: #090d16 !important;
+        transform: translateY(-1px);
+      }
+    </style>
+  </head>
+  <body class="select-none text-white">
+    <!-- Contenitore canvas 3D a schermo intero -->
+    <div id="canvas-container" class="fixed inset-0 w-full h-full z-0"></div>
+
+    <!-- Header superiore compatto e leggibile -->
+    <header class="fixed top-3 left-3 right-3 sm:top-5 sm:left-5 sm:right-5 z-20 flex items-center justify-between gap-2 pointer-events-none">
+      <div class="cartoon-panel rounded-3xl px-4 py-2 sm:px-5 sm:py-2.5 flex items-center gap-3 pointer-events-auto">
+        <span class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-400 text-slate-950 font-cartoon font-bold text-lg sm:text-xl border-2 border-slate-950 shadow-[0_3px_0_#090d16]">
+          MK
+        </span>
+        <div>
+          <h1 class="font-cartoon font-bold text-base sm:text-xl leading-tight tracking-wide text-amber-300 drop-shadow-[0_2px_0_#090d16]">
+            MOBILE KID · 3D LOGO
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-200 font-semibold">
+            Trascina per ruotare · Tocca la scena per saltare!
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="btn-reset-view"
+        type="button"
+        class="cartoon-btn pointer-events-auto rounded-2xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-cartoon font-bold text-xs sm:text-sm px-3.5 py-2.5 sm:px-4 sm:py-3 cursor-pointer"
+        title="Riporta la visuale al centro"
+      >
+        ↺ Reset
+      </button>
+    </header>
+
+    <!-- Notifica toast non bloccante -->
+    <div
+      id="toast-banner"
+      class="fixed top-20 sm:top-24 left-1/2 -translate-x-1/2 z-30 pointer-events-none opacity-0 transition-all duration-300 -translate-y-2"
+    >
+      <div class="cartoon-panel rounded-full px-4 py-1.5 text-xs sm:text-sm font-cartoon font-bold text-white flex items-center gap-2 whitespace-nowrap">
+        <span id="toast-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+        <span id="toast-text">Pronto!</span>
+      </div>
+    </div>
+
+    <!-- Barra controlli inferiore -->
+    <footer class="fixed bottom-3 left-3 right-3 sm:bottom-5 sm:left-1/2 sm:-translate-x-1/2 sm:w-auto z-20 pointer-events-none">
+      <div class="cartoon-panel rounded-3xl p-2.5 sm:p-3 flex flex-wrap items-center justify-center gap-2 pointer-events-auto">
+        <!-- Modalità animazione -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="mode-party"
+            type="button"
+            class="cartoon-btn active-mode rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+          >
+            🎉 Festa
+          </button>
+          <button
+            id="mode-dance"
+            type="button"
+            class="cartoon-btn rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+          >
+            💃 Ballo
+          </button>
+          <button
+            id="mode-bounce"
+            type="button"
+            class="cartoon-btn rounded-2xl bg-slate-800 hover:bg-slate-700 text-white font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+          >
+            🏀 Rimbalzo
+          </button>
+        </div>
+
+        <div class="hidden sm:block w-0.5 h-7 bg-slate-600/70 rounded-full mx-0.5"></div>
+
+        <!-- Sfondo, Zoom + / - e Pausa -->
+        <div class="flex items-center gap-1.5">
+          <button
+            id="btn-bg"
+            type="button"
+            class="cartoon-btn rounded-2xl bg-pink-500 hover:bg-pink-400 text-white font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+          >
+            🎨 Sfondo
+          </button>
+          <button
+            id="btn-zoom-in"
+            type="button"
+            class="cartoon-btn rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+            title="Avvicina"
+          >
+            ＋
+          </button>
+          <button
+            id="btn-zoom-out"
+            type="button"
+            class="cartoon-btn rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+            title="Allontana"
+          >
+            －
+          </button>
+          <button
+            id="btn-pause"
+            type="button"
+            class="cartoon-btn rounded-2xl bg-violet-500 hover:bg-violet-400 text-white font-cartoon font-bold text-xs sm:text-sm px-3 py-2 cursor-pointer"
+          >
+            ⏸ Pausa
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Stato globale della scena 3D e dell'interfaccia
+      let scene, camera, renderer;
+      let heroGroup, phoneMascot, textGroup, orbitToysGroup, confettiGroup, starsGroup;
+      let leftEye, rightEye, smileMesh, speakerLeft, speakerRight, antennaTip, phoneScreenMat;
+      let letterMeshes = [];
+      let orbitItems = [];
+      let confettiPieces = [];
+      let starSprites = [];
+
+      let currentMode = 'party';
+      let currentPaletteIndex = 0;
+      let isPaused = false;
+      let cameraDistance = 12.5;
+      const defaultCameraDistance = 12.5;
+
+      // Rotazione interattiva con trascinamento mouse/touch e impulso di salto
+      let isDragging = false;
+      let prevPointer = { x: 0, y: 0 };
+      let targetRotY = 0;
+      let targetRotX = 0.08;
+      let pointerDownPos = { x: 0, y: 0 };
+      let jumpBoost = 0;
+      let simTime = 0;
+      let lastFrameTime = 0;
+      let toastTimeout = null;
+
+      // Palette ad alto contrasto per lo sfondo e l'accento della notifica
+      const palettes = [
+        {
+          bg: 'radial-gradient(circle at 22% 18%, #ffe066 0%, #38bdf8 48%, #1d4ed8 100%)',
+          dot: '#facc15',
+          label: 'Sole & Mare'
+        },
+        {
+          bg: 'radial-gradient(circle at 25% 20%, #ff85c0 0%, #7c3aed 52%, #1e1b4b 100%)',
+          dot: '#f472b6',
+          label: 'Fragola & Viola'
+        },
+        {
+          bg: 'radial-gradient(circle at 75% 20%, #6ee7b7 0%, #0d9488 50%, #042f2e 100%)',
+          dot: '#34d399',
+          label: 'Menta & Smeraldo'
+        },
+        {
+          bg: 'radial-gradient(circle at 30% 15%, #fde047 0%, #ea580c 52%, #431407 100%)',
+          dot: '#fb923c',
+          label: 'Tramonto Pop'
+        }
+      ];
+
+      // Crea una geometria arrotondata morbida ("pillola / cuscino") senza spigoli vivi
+      function createSoftPillGeometry(width, height, depth, radius) {
+        const w = Math.max(0.1, width - radius * 2);
+        const h = Math.max(0.1, height - radius * 2);
+        const r = Math.max(0.02, radius);
+
+        const shape = new THREE.Shape();
+        const hw = w / 2;
+        const hh = h / 2;
+
+        shape.moveTo(-hw, -hh - r);
+        shape.lineTo(hw, -hh - r);
+        shape.quadraticCurveTo(hw + r, -hh - r, hw + r, -hh);
+        shape.lineTo(hw + r, hh);
+        shape.quadraticCurveTo(hw + r, hh + r, hw, hh + r);
+        shape.lineTo(-hw, hh + r);
+        shape.quadraticCurveTo(-hw - r, hh + r, -hw - r, hh);
+        shape.lineTo(-hw - r, -hh);
+        shape.quadraticCurveTo(-hw - r, -hh - r, -hw, -hh - r);
+
+        const extrudeDepth = Math.max(0.02, depth - r * 2);
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth: extrudeDepth,
+          bevelEnabled: true,
+          bevelSegments: 8,
+          steps: 1,
+          bevelSize: r,
+          bevelThickness: r,
+          curveSegments: 16
+        });
+        geo.center();
+        return geo;
+      }
+
+      // Compatibilità BufferGeometry: costruisce una capsula arrotondata tramite profilo LatheGeometry
+      function createCapsuleGeometry(radius, length, capSubdivisions, radialSegments) {
+        const r = Math.max(0.02, radius || 0.1);
+        const len = Math.max(0.02, length || 0.2);
+        const segs = radialSegments || 18;
+        const capSegs = Math.max(4, capSubdivisions || 14);
+        const halfLen = len / 2;
+
+        const points = [];
+        // Calotta inferiore (da -PI/2 a 0)
+        for (let i = 0; i <= capSegs; i++) {
+          const t = i / capSegs;
+          const phi = -Math.PI / 2 + t * (Math.PI / 2);
+          const x = Math.max(0.0001, Math.cos(phi) * r);
+          const y = -halfLen + Math.sin(phi) * r;
+          points.push(new THREE.Vector2(x, y));
+        }
+        // Calotta superiore (da 0 a PI/2)
+        for (let j = 0; j <= capSegs; j++) {
+          const t = j / capSegs;
+          const phi = t * (Math.PI / 2);
+          const x = Math.max(0.0001, Math.cos(phi) * r);
+          const y = halfLen + Math.sin(phi) * r;
+          points.push(new THREE.Vector2(x, y));
+        }
+
+        const geo = new THREE.LatheGeometry(points, segs);
+        geo.computeVertexNormals();
+        return geo;
+      }
+
+      // Aggiunge un contorno scuro cartoonesco attorno a una mesh
+      function addCartoonOutline(mesh, scaleFactor) {
+        if (!mesh || !mesh.geometry) return;
+        const outlineMat = new THREE.MeshBasicMaterial({
+          color: 0x090d16,
+          side: THREE.BackSide
+        });
+        const outline = new THREE.Mesh(mesh.geometry, outlineMat);
+        outline.scale.setScalar(scaleFactor || 1.08);
+        mesh.add(outline);
+      }
+
+      // Genera una texture canvas ad alto contrasto con bordi e lettere ben marcati
+      function createLetterTexture(letter, bgColor, textColor) {
+        const canvas = document.createElement('canvas');
+        canvas.width = 256;
+        canvas.height = 256;
+        const ctx = canvas.getContext('2d');
+
+        // Sfondo della tessera con contrasto ben definito
+        ctx.fillStyle = bgColor;
+        ctx.fillRect(0, 0, 256, 256);
+
+        // Cornice esterna scura molto marcata e bordo interno chiaro
+        ctx.strokeStyle = '#090d16';
+        ctx.lineWidth = 18;
+        ctx.strokeRect(9, 9, 238, 238);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(24, 24, 208, 208);
+
+        // Lettera grande, piena e con doppio bordo per massima leggibilità
+        ctx.font = '900 184px Fredoka, Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+
+        // Contorno scuro esterno pesante
+        ctx.lineWidth = 44;
+        ctx.strokeStyle = '#090d16';
+        ctx.strokeText(letter, 128, 136);
+
+        // Riempimento ad alto contrasto scelto per la lettera
+        ctx.fillStyle = textColor || '#fde047';
+        ctx.fillText(letter, 128, 136);
+
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.needsUpdate = true;
+        return texture;
+      }
+
+      // Crea una placca frontale piana con coordinate UV normalizzate (0..1) per garantire la lettura della lettera
+      function createLetterFaceBadge(letter, bgColor, textColor, width, height, zOffset) {
+        const tex = createLetterTexture(letter, bgColor, textColor);
+        const badgeGeo = new THREE.PlaneGeometry(width, height);
+        const badgeMat = new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true
+        });
+        const badge = new THREE.Mesh(badgeGeo, badgeMat);
+        badge.position.set(0, 0, zOffset);
+        return badge;
+      }
+
+      // Mostra un messaggio toast temporaneo in alto
+      function showToast(message, dotColor) {
+        try {
+          const banner = document.getElementById('toast-banner');
+          const textEl = document.getElementById('toast-text');
+          const dotEl = document.getElementById('toast-dot');
+          if (!banner || !textEl || !dotEl) return;
+
+          textEl.textContent = message;
+          dotEl.style.backgroundColor = dotColor || '#facc15';
+
+          banner.classList.remove('opacity-0', '-translate-y-2');
+          banner.classList.add('opacity-100', 'translate-y-0');
+
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            banner.classList.remove('opacity-100', 'translate-y-0');
+            banner.classList.add('opacity-0', '-translate-y-2');
+          }, 2100);
+        } catch (err) {
+          console.warn('Toast non mostrato:', err);
+        }
+      }
+
+      // Inizializza scena, luci, camera e oggetti 3D
+      function initScene() {
+        try {
+          const container = document.getElementById('canvas-container');
+          if (!container || typeof THREE === 'undefined') {
+            throw new Error('Contenitore o Three.js non disponibile');
+          }
+
+          const width = window.innerWidth || 800;
+          const height = window.innerHeight || 600;
+
+          scene = new THREE.Scene();
+
+          camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 120);
+          updateCameraPosition();
+
+          renderer = new THREE.WebGLRenderer({
+            antialias: true,
+            alpha: true,
+            powerPreference: 'high-performance'
+          });
+          renderer.setSize(width, height);
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.shadowMap.enabled = true;
+          renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+          container.innerHTML = '';
+          container.appendChild(renderer.domElement);
+
+          // Luci ben contrastate per staccare volumi, ombre e bordi scuri
+          const ambientLight = new THREE.AmbientLight(0xffffff, 0.72);
+          scene.add(ambientLight);
+
+          const keyLight = new THREE.DirectionalLight(0xfffbeb, 1.45);
+          keyLight.position.set(7, 12, 10);
+          keyLight.castShadow = true;
+          keyLight.shadow.mapSize.width = 1024;
+          keyLight.shadow.mapSize.height = 1024;
+          keyLight.shadow.camera.near = 2;
+          keyLight.shadow.camera.far = 35;
+          const d = 9;
+          keyLight.shadow.camera.left = -d;
+          keyLight.shadow.camera.right = d;
+          keyLight.shadow.camera.top = d;
+          keyLight.shadow.camera.bottom = -d;
+          scene.add(keyLight);
+
+          const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.85);
+          rimLight.position.set(-8, 5, -7);
+          scene.add(rimLight);
+
+          const warmBounce = new THREE.PointLight(0xffb703, 0.9, 22);
+          warmBounce.position.set(0, -3, 6);
+          scene.add(warmBounce);
+
+          // Gruppo principale del logo
+          heroGroup = new THREE.Group();
+          scene.add(heroGroup);
+
+          buildPhoneMascot();
+          buildTitleLetters();
+          buildOrbitingToys();
+          buildConfettiAndStars();
+          buildGroundPedestal();
+
+          attachEvents();
+          showToast('Logo più morbido e ad alto contrasto!', palettes[0].dot);
+        } catch (err) {
+          console.error('Errore inizializzazione scena 3D:', err);
+          showToast('Errore durante la creazione della scena 3D.', '#f87171');
+        }
+      }
+
+      // Costruisce la mascotte smartphone cartoonesca con bordi morbidi e colori ad alto contrasto
+      function buildPhoneMascot() {
+        phoneMascot = new THREE.Group();
+        phoneMascot.position.set(0, 1.65, -0.35);
+        phoneMascot.scale.setScalar(0.86);
+
+        // Corpo principale morbido e arrotondato (niente spigoli vivi)
+        const bodyGeo = createSoftPillGeometry(2.35, 3.65, 0.56, 0.34);
+        const bodyMat = new THREE.MeshToonMaterial({ color: 0x1d4ed8 });
+        const bodyMesh = new THREE.Mesh(bodyGeo, bodyMat);
+        bodyMesh.castShadow = true;
+        bodyMesh.receiveShadow = true;
+        addCartoonOutline(bodyMesh, 1.055);
+        phoneMascot.add(bodyMesh);
+
+        // Schermo luminoso ad alto contrasto con angoli morbidi
+        const screenGeo = createSoftPillGeometry(1.92, 2.92, 0.08, 0.22);
+        phoneScreenMat = new THREE.MeshToonMaterial({
+          color: 0xfef08a,
+          emissive: 0xfacc15,
+          emissiveIntensity: 0.16
+        });
+        const screenMesh = new THREE.Mesh(screenGeo, phoneScreenMat);
+        screenMesh.position.set(0, 0.05, 0.31);
+        phoneMascot.add(screenMesh);
+
+        // Piccola tacca / fotocamera in alto sullo schermo
+        const notchGeo = new THREE.SphereGeometry(0.12, 20, 20);
+        const notchMat = new THREE.MeshToonMaterial({ color: 0x090d16 });
+        const notchMesh = new THREE.Mesh(notchGeo, notchMat);
+        notchMesh.position.set(0, 1.32, 0.36);
+        phoneMascot.add(notchMesh);
+
+        // Occhioni cartooneschi molto contrastati
+        const eyeWhiteGeo = new THREE.SphereGeometry(0.35, 24, 24);
+        const eyeWhiteMat = new THREE.MeshToonMaterial({ color: 0xffffff });
+        const pupilGeo = new THREE.SphereGeometry(0.18, 20, 20);
+        const pupilMat = new THREE.MeshToonMaterial({ color: 0x090d16 });
+
+        leftEye = new THREE.Group();
+        const lWhite = new THREE.Mesh(eyeWhiteGeo, eyeWhiteMat);
+        addCartoonOutline(lWhite, 1.08);
+        const lPupil = new THREE.Mesh(pupilGeo, pupilMat);
+        lPupil.position.set(0.05, 0, 0.25);
+        leftEye.add(lWhite, lPupil);
+        leftEye.position.set(-0.46, 0.35, 0.38);
+
+        rightEye = new THREE.Group();
+        const rWhite = new THREE.Mesh(eyeWhiteGeo, eyeWhiteMat);
+        addCartoonOutline(rWhite, 1.08);
+        const rPupil = new THREE.Mesh(pupilGeo, pupilMat);
+        rPupil.position.set(-0.05, 0, 0.25);
+        rightEye.add(rWhite, rPupil);
+        rightEye.position.set(0.46, 0.35, 0.38);
+
+        phoneMascot.add(leftEye, rightEye);
+
+        // Guance rosse vivaci
+        const cheekGeo = new THREE.SphereGeometry(0.22, 20, 20);
+        const cheekMat = new THREE.MeshToonMaterial({ color: 0xe11d48 });
+        const cheekL = new THREE.Mesh(cheekGeo, cheekMat);
+        cheekL.position.set(-0.72, -0.02, 0.37);
+        cheekL.scale.set(1.22, 0.78, 0.45);
+        const cheekR = new THREE.Mesh(cheekGeo, cheekMat);
+        cheekR.position.set(0.72, -0.02, 0.37);
+        cheekR.scale.set(1.22, 0.78, 0.45);
+        phoneMascot.add(cheekL, cheekR);
+
+        // Sorriso gioioso con contorno scuro marcato
+        const smileGeo = new THREE.TorusGeometry(0.45, 0.1, 18, 28, Math.PI);
+        const smileMat = new THREE.MeshToonMaterial({ color: 0xdc2626 });
+        smileMesh = new THREE.Mesh(smileGeo, smileMat);
+        smileMesh.rotation.z = Math.PI;
+        smileMesh.position.set(0, -0.15, 0.38);
+        addCartoonOutline(smileMesh, 1.14);
+        phoneMascot.add(smileMesh);
+
+        // Due altoparlanti / cassa stereo arrotondati ai lati
+        const spkGeo = new THREE.CylinderGeometry(0.34, 0.34, 0.26, 24);
+        spkGeo.rotateZ(Math.PI / 2);
+        const spkMat = new THREE.MeshToonMaterial({ color: 0x7e22ce });
+        const coneGeo = new THREE.SphereGeometry(0.19, 20, 20);
+        const coneMat = new THREE.MeshToonMaterial({ color: 0xf59e0b });
+
+        speakerLeft = new THREE.Group();
+        const sLBody = new THREE.Mesh(spkGeo, spkMat);
+        addCartoonOutline(sLBody, 1.09);
+        const sLCone = new THREE.Mesh(coneGeo, coneMat);
+        sLCone.position.set(-0.14, 0, 0);
+        addCartoonOutline(sLCone, 1.09);
+        speakerLeft.add(sLBody, sLCone);
+        speakerLeft.position.set(-1.38, -0.25, 0);
+
+        speakerRight = new THREE.Group();
+        const sRBody = new THREE.Mesh(spkGeo, spkMat);
+        addCartoonOutline(sRBody, 1.09);
+        const sRCone = new THREE.Mesh(coneGeo.clone(), coneMat);
+        sRCone.position.set(0.14, 0, 0);
+        addCartoonOutline(sRCone, 1.09);
+        speakerRight.add(sRBody, sRCone);
+        speakerRight.position.set(1.38, -0.25, 0);
+
+        phoneMascot.add(speakerLeft, speakerRight);
+
+        // Antenna morbida con sfera/bolla lucida in cima
+        const stemGeo = createCapsuleGeometry(0.08, 0.56, 12, 16);
+        const stemMat = new THREE.MeshToonMaterial({ color: 0x059669 });
+        const stemMesh = new THREE.Mesh(stemGeo, stemMat);
+        stemMesh.position.set(0, 2.15, 0);
+        addCartoonOutline(stemMesh, 1.12);
+
+        const tipGeo = new THREE.SphereGeometry(0.36, 24, 24);
+        const tipMat = new THREE.MeshToonMaterial({ color: 0xea580c });
+        antennaTip = new THREE.Mesh(tipGeo, tipMat);
+        antennaTip.position.set(0, 2.62, 0);
+        addCartoonOutline(antennaTip, 1.1);
+
+        phoneMascot.add(stemMesh, antennaTip);
+
+        // Piedini morbidi e arrotondati
+        const footGeo = new THREE.SphereGeometry(0.38, 22, 22);
+        footGeo.scale(1.22, 0.72, 1.42);
+        const footMat = new THREE.MeshToonMaterial({ color: 0xdb2777 });
+
+        const footL = new THREE.Mesh(footGeo, footMat);
+        footL.position.set(-0.62, -2.02, 0.12);
+        footL.castShadow = true;
+        addCartoonOutline(footL, 1.09);
+
+        const footR = new THREE.Mesh(footGeo, footMat);
+        footR.position.set(0.62, -2.02, 0.12);
+        footR.castShadow = true;
+        addCartoonOutline(footR, 1.09);
+
+        phoneMascot.add(footL, footR);
+
+        heroGroup.add(phoneMascot);
+      }
+
+      // Costruisce il nome "MOBILE KID" con tasselli arrotondati morbidi e colori ad alto contrasto
+      function buildTitleLetters() {
+        textGroup = new THREE.Group();
+        letterMeshes = [];
+
+        const line1 = 'MOBILE';
+        const line2 = 'KID';
+
+        // Colori di tessera e colori di lettera alternati ad altissimo contrasto
+        const tilesLine1 = [
+          { bg: '#1e1b4b', fg: '#fde047' }, // M: giallo acceso su blu notte
+          { bg: '#881337', fg: '#ffffff' }, // O: bianco puro su cremisi
+          { bg: '#064e3b', fg: '#fde047' }, // B: giallo acceso su verde bosco
+          { bg: '#312e81', fg: '#38bdf8' }, // I: azzurro brillante su indaco
+          { bg: '#7c2d12', fg: '#fde047' }, // L: giallo acceso su ruggine scuro
+          { bg: '#4c1d95', fg: '#ffffff' }  // E: bianco puro su viola profondo
+        ];
+
+        const tilesLine2 = [
+          { bg: '#0f172a', fg: '#fb7185' }, // K: rosa corallo brillante su ardesia scura
+          { bg: '#1e3a8a', fg: '#fde047' }, // I: giallo acceso su blu reale
+          { bg: '#134e4a', fg: '#ffffff' }  // D: bianco puro su petrolio scuro
+        ];
+
+        const cardGeo = createSoftPillGeometry(1.02, 1.02, 0.28, 0.2);
+
+        // Riga 1: MOBILE con maggiore spaziatura per separare bene i contorni neri
+        const spacing1 = 1.54;
+        const startX1 = -((line1.length - 1) * spacing1) / 2;
+        for (let i = 0; i < line1.length; i++) {
+          const ch = line1[i];
+          const paletteItem = tilesLine1[i % tilesLine1.length];
+          const cardMat = new THREE.MeshToonMaterial({ color: paletteItem.bg });
+
+          const mesh = new THREE.Mesh(cardGeo, cardMat);
+          mesh.position.set(startX1 + i * spacing1, -0.95, 1.2);
+          mesh.castShadow = true;
+          addCartoonOutline(mesh, 1.09);
+
+          // Aggiunge la placca frontale con la lettera ad alto contrasto ben visibile
+          const frontBadge = createLetterFaceBadge(
+            ch,
+            paletteItem.bg,
+            paletteItem.fg,
+            0.9,
+            0.9,
+            0.165
+          );
+          mesh.add(frontBadge);
+
+          textGroup.add(mesh);
+          letterMeshes.push({
+            mesh,
+            baseX: mesh.position.x,
+            baseY: mesh.position.y,
+            baseZ: mesh.position.z,
+            phase: i * 0.55
+          });
+        }
+
+        // Riga 2: KID ben leggibile e staccata sotto MOBILE
+        const spacing2 = 1.68;
+        const startX2 = -((line2.length - 1) * spacing2) / 2;
+        for (let j = 0; j < line2.length; j++) {
+          const ch = line2[j];
+          const paletteItem = tilesLine2[j % tilesLine2.length];
+          const cardMat = new THREE.MeshToonMaterial({ color: paletteItem.bg });
+
+          const mesh = new THREE.Mesh(cardGeo, cardMat);
+          mesh.scale.set(1.14, 1.14, 1.14);
+          mesh.position.set(startX2 + j * spacing2, -2.42, 1.3);
+          mesh.castShadow = true;
+          addCartoonOutline(mesh, 1.1);
+
+          // Aggiunge la placca frontale con la lettera ad alto contrasto ben visibile
+          const frontBadge = createLetterFaceBadge(
+            ch,
+            paletteItem.bg,
+            paletteItem.fg,
+            0.92,
+            0.92,
+            0.165
+          );
+          mesh.add(frontBadge);
+
+          textGroup.add(mesh);
+          letterMeshes.push({
+            mesh,
+            baseX: mesh.position.x,
+            baseY: mesh.position.y,
+            baseZ: mesh.position.z,
+            phase: (line1.length + j) * 0.65
+          });
+        }
+
+        heroGroup.add(textGroup);
+      }
+
+      // Costruisce oggettini morbidi e colorati in orbita senza spigoli vivi
+      function buildOrbitingToys() {
+        orbitToysGroup = new THREE.Group();
+        orbitItems = [];
+
+        const toyConfigs = [
+          {
+            radius: 4.55,
+            yOffset: 1.5,
+            speed: 0.75,
+            phase: 0,
+            build: () => {
+              const g = new THREE.Group();
+              const cyl = new THREE.Mesh(
+                createCapsuleGeometry(0.24, 0.72, 12, 18),
+                new THREE.MeshToonMaterial({ color: 0xf59e0b })
+              );
+              addCartoonOutline(cyl, 1.09);
+              const tip = new THREE.Mesh(
+                new THREE.SphereGeometry(0.24, 20, 20),
+                new THREE.MeshToonMaterial({ color: 0xe11d48 })
+              );
+              tip.position.y = 0.56;
+              addCartoonOutline(tip, 1.09);
+              g.add(cyl, tip);
+              g.rotation.z = 0.45;
+              return g;
+            }
+          },
+          {
+            radius: 4.35,
+            yOffset: 0.35,
+            speed: -0.62,
+            phase: 1.8,
+            build: () => {
+              const m = new THREE.Mesh(
+                createSoftPillGeometry(0.84, 0.84, 0.84, 0.24),
+                new THREE.MeshToonMaterial({ color: 0x059669 })
+              );
+              addCartoonOutline(m, 1.08);
+              return m;
+            }
+          },
+          {
+            radius: 4.0,
+            yOffset: 2.3,
+            speed: 0.55,
+            phase: 3.5,
+            build: () => {
+              const m = new THREE.Mesh(
+                new THREE.SphereGeometry(0.56, 24, 24),
+                new THREE.MeshToonMaterial({ color: 0xdb2777 })
+              );
+              addCartoonOutline(m, 1.09);
+              return m;
+            }
+          },
+          {
+            radius: 4.25,
+            yOffset: -0.4,
+            speed: -0.82,
+            phase: 5.0,
+            build: () => {
+              const m = new THREE.Mesh(
+                new THREE.TorusGeometry(0.45, 0.2, 18, 28),
+                new THREE.MeshToonMaterial({ color: 0x2563eb })
+              );
+              addCartoonOutline(m, 1.1);
+              return m;
+            }
+          }
+        ];
+
+        toyConfigs.forEach((cfg) => {
+          const item = cfg.build();
+          item.castShadow = true;
+          orbitToysGroup.add(item);
+          orbitItems.push({
+            mesh: item,
+            radius: cfg.radius,
+            yOffset: cfg.yOffset,
+            speed: cfg.speed,
+            phase: cfg.phase
+          });
+        });
+
+        heroGroup.add(orbitToysGroup);
+      }
+
+      // Aggiunge coriandoli morbidi e stelline/bolle fluttuanti intorno al logo
+      function buildConfettiAndStars() {
+        confettiGroup = new THREE.Group();
+        starsGroup = new THREE.Group();
+        confettiPieces = [];
+        starSprites = [];
+
+        const confettiColors = [0xe11d48, 0xfacc15, 0x16a34a, 0x2563eb, 0xea580c, 0xdb2777];
+        const pieceGeo = new THREE.SphereGeometry(0.13, 14, 14);
+        pieceGeo.scale(1.4, 0.75, 0.55);
+
+        for (let i = 0; i < 34; i++) {
+          const mat = new THREE.MeshToonMaterial({
+            color: confettiColors[i % confettiColors.length]
+          });
+          const mesh = new THREE.Mesh(pieceGeo, mat);
+          const angle = (i / 34) * Math.PI * 2;
+          const dist = 3.2 + (i % 5) * 0.95;
+          const y = -2.2 + ((i * 1.37) % 6.2);
+
+          mesh.position.set(Math.cos(angle) * dist, y, Math.sin(angle) * dist);
+          mesh.rotation.set(i * 0.5, i * 0.8, i * 0.3);
+          confettiGroup.add(mesh);
+
+          confettiPieces.push({
+            mesh,
+            baseY: y,
+            angle,
+            dist,
+            speedY: 0.7 + (i % 4) * 0.25,
+            rotSpeed: 1.5 + (i % 3) * 0.7,
+            phase: i * 0.4
+          });
+        }
+
+        const starGeo = new THREE.SphereGeometry(0.16, 18, 18);
+        const starMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+
+        for (let s = 0; s < 16; s++) {
+          const star = new THREE.Mesh(starGeo, starMat);
+          const theta = (s / 16) * Math.PI * 2;
+          const rad = 4.9 + (s % 3) * 0.75;
+          const sy = -1.5 + ((s * 1.9) % 5.6);
+          star.position.set(Math.cos(theta) * rad, sy, Math.sin(theta) * rad);
+          starsGroup.add(star);
+          starSprites.push({
+            mesh: star,
+            baseY: sy,
+            phase: s * 0.7
+          });
+        }
+
+        heroGroup.add(confettiGroup, starsGroup);
+      }
+
+      // Pedana morbida alla base con forte contrasto
+      function buildGroundPedestal() {
+        const discGeo = new THREE.CylinderGeometry(4.8, 5.15, 0.34, 48);
+        const discMat = new THREE.MeshToonMaterial({ color: 0xf8fafc });
+        const disc = new THREE.Mesh(discGeo, discMat);
+        disc.position.set(0, -3.75, 0);
+        disc.receiveShadow = true;
+        addCartoonOutline(disc, 1.03);
+        scene.add(disc);
+      }
+
+      // Aggiorna la posizione della telecamera in base allo zoom
+      function updateCameraPosition() {
+        if (!camera) return;
+        camera.position.set(0, 0.35, cameraDistance);
+        camera.lookAt(0, -0.65, 0);
+      }
+
+      // Collega pulsanti, trascinamento mouse/touch e ridimensionamento finestra
+      function attachEvents() {
+        window.addEventListener('resize', handleResize);
+
+        const container = document.getElementById('canvas-container');
+        if (container) {
+          container.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            prevPointer = { x: e.clientX, y: e.clientY };
+            pointerDownPos = { x: e.clientX, y: e.clientY };
+          });
+
+          window.addEventListener('pointermove', (e) => {
+            if (!isDragging) return;
+            const dx = e.clientX - prevPointer.x;
+            const dy = e.clientY - prevPointer.y;
+            prevPointer = { x: e.clientX, y: e.clientY };
+
+            targetRotY += dx * 0.01;
+            targetRotX = Math.max(-0.55, Math.min(0.65, targetRotX + dy * 0.008));
+          });
+
+          window.addEventListener('pointerup', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+            const movedDist = Math.hypot(
+              e.clientX - pointerDownPos.x,
+              e.clientY - pointerDownPos.y
+            );
+            // Se l'utente ha toccato/cliccato senza trascinare, fa saltare la mascotte
+            if (movedDist < 8) {
+              jumpBoost = 1.0;
+              showToast('Boing! Salto super!', '#facc15');
+            }
+          });
+        }
+
+        const setMode = (mode, label, color) => {
+          currentMode = mode;
+          ['party', 'dance', 'bounce'].forEach((m) => {
+            const btn = document.getElementById(`mode-${m}`);
+            if (btn) {
+              btn.classList.toggle('active-mode', m === mode);
+            }
+          });
+          showToast(`Modalità: ${label}`, color);
+        };
+
+        document.getElementById('mode-party')?.addEventListener('click', () => {
+          setMode('party', 'Festa 🎉', '#facc15');
+        });
+        document.getElementById('mode-dance')?.addEventListener('click', () => {
+          setMode('dance', 'Ballo 💃', '#f472b6');
+        });
+        document.getElementById('mode-bounce')?.addEventListener('click', () => {
+          setMode('bounce', 'Rimbalzo 🏀', '#34d399');
+        });
+
+        document.getElementById('btn-bg')?.addEventListener('click', () => {
+          currentPaletteIndex = (currentPaletteIndex + 1) % palettes.length;
+          const pal = palettes[currentPaletteIndex];
+          document.body.style.background = pal.bg;
+          showToast(`Sfondo: ${pal.label}`, pal.dot);
+        });
+
+        document.getElementById('btn-zoom-in')?.addEventListener('click', () => {
+          cameraDistance = Math.max(7.5, cameraDistance - 1.4);
+          updateCameraPosition();
+        });
+
+        document.getElementById('btn-zoom-out')?.addEventListener('click', () => {
+          cameraDistance = Math.min(20, cameraDistance + 1.4);
+          updateCameraPosition();
+        });
+
+        document.getElementById('btn-pause')?.addEventListener('click', (e) => {
+          isPaused = !isPaused;
+          const btn = e.currentTarget;
+          if (btn) {
+            btn.textContent = isPaused ? '▶ Riprendi' : '⏸ Pausa';
+          }
+          showToast(isPaused ? 'Animazione in pausa' : 'Animazione attiva', '#a78bfa');
+        });
+
+        document.getElementById('btn-reset-view')?.addEventListener('click', () => {
+          targetRotY = 0;
+          targetRotX = 0.08;
+          cameraDistance = defaultCameraDistance;
+          jumpBoost = 0.45;
+          updateCameraPosition();
+          showToast('Visuale centrata!', '#38bdf8');
+        });
+      }
+
+      // Ridimensiona renderer e camera al cambio dimensione dello schermo
+      function handleResize() {
+        if (!renderer || !camera) return;
+        const width = window.innerWidth || 800;
+        const height = window.innerHeight || 600;
+        camera.aspect = width / height;
+        camera.updateProjectionMatrix();
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      }
+
+      // Ciclo principale di animazione 3D
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (!renderer || !scene || !camera) return;
+
+        const currentTime = now || performance.now();
+        const delta = lastFrameTime ? Math.min(0.05, (currentTime - lastFrameTime) / 1000) : 0.016;
+        lastFrameTime = currentTime;
+
+        if (!isPaused) {
+          simTime += delta;
+        }
+
+        // Decadimento morbido dell'impulso di salto
+        jumpBoost = Math.max(0, jumpBoost - delta * 1.9);
+
+        // Rotazione dolce verso l'angolo impostato dall'utente + leggera oscillazione automatica
+        const autoSway = !isPaused && !isDragging ? Math.sin(simTime * 0.9) * 0.22 : 0;
+        if (heroGroup) {
+          heroGroup.rotation.y += (targetRotY + autoSway - heroGroup.rotation.y) * 0.1;
+          heroGroup.rotation.x += (targetRotX - heroGroup.rotation.x) * 0.1;
+        }
+
+        // Animazione mascotte smartphone in base alla modalità scelta
+        if (phoneMascot) {
+          let bounceY = 0;
+          let tiltZ = 0;
+          let squash = 1;
+
+          if (currentMode === 'party') {
+            bounceY = Math.abs(Math.sin(simTime * 3.4)) * 0.55;
+            tiltZ = Math.sin(simTime * 2.6) * 0.09;
+            squash = 1 + Math.sin(simTime * 6.8) * 0.04;
+          } else if (currentMode === 'dance') {
+            bounceY = Math.abs(Math.sin(simTime * 4.5)) * 0.42;
+            tiltZ = Math.sin(simTime * 4.5) * 0.22;
+            squash = 1 + Math.cos(simTime * 9.0) * 0.05;
+          } else if (currentMode === 'bounce') {
+            bounceY = Math.abs(Math.sin(simTime * 5.2)) * 1.05;
+            tiltZ = Math.cos(simTime * 2.6) * 0.06;
+            squash = 1 - Math.abs(Math.sin(simTime * 5.2)) * 0.05;
+          }
+
+          const extraJump = Math.sin(jumpBoost * Math.PI) * 1.35;
+          phoneMascot.position.y = 1.65 + bounceY + extraJump;
+          phoneMascot.rotation.z = tiltZ;
+          phoneMascot.scale.set((2 - squash) * 0.86, squash * 0.86, (2 - squash) * 0.86);
+        }
+
+        // Movimento ritmico degli speaker laterali e dell'antenna
+        const beat = Math.abs(Math.sin(simTime * 6.0));
+        if (speakerLeft && speakerRight) {
+          speakerLeft.position.x = -1.38 - beat * 0.14;
+          speakerRight.position.x = 1.38 + beat * 0.14;
+          speakerLeft.scale.setScalar(1 + beat * 0.12);
+          speakerRight.scale.setScalar(1 + beat * 0.12);
+        }
+
+        if (antennaTip) {
+          antennaTip.position.y = 2.62 + Math.sin(simTime * 5.5) * 0.14;
+          antennaTip.scale.setScalar(1 + beat * 0.15);
+        }
+
+        // Animazione delle lettere MOBILE KID
+        for (let i = 0; i < letterMeshes.length; i++) {
+          const item = letterMeshes[i];
+          const wave = Math.sin(simTime * 4.2 + item.phase);
+          item.mesh.position.y = item.baseY + wave * 0.18 + Math.sin(jumpBoost * Math.PI) * 0.45;
+          item.mesh.rotation.z = wave * 0.08;
+        }
+
+        // Oggettini in orbita
+        for (let j = 0; j < orbitItems.length; j++) {
+          const toy = orbitItems[j];
+          const ang = toy.phase + simTime * toy.speed;
+          toy.mesh.position.x = Math.cos(ang) * toy.radius;
+          toy.mesh.position.z = Math.sin(ang) * toy.radius;
+          toy.mesh.position.y = toy.yOffset + Math.sin(simTime * 2.5 + toy.phase) * 0.35;
+          toy.mesh.rotation.y += delta * 1.6;
+          toy.mesh.rotation.x += delta * 1.1;
+        }
+
+        // Coriandoli fluttuanti
+        for (let k = 0; k < confettiPieces.length; k++) {
+          const c = confettiPieces[k];
+          c.mesh.position.y = c.baseY + Math.sin(simTime * c.speedY + c.phase) * 0.65;
+          c.mesh.rotation.x += delta * c.rotSpeed;
+          c.mesh.rotation.y += delta * c.rotSpeed * 0.8;
+        }
+
+        // Stelline/bolle scintillanti
+        for (let s = 0; s < starSprites.length; s++) {
+          const st = starSprites[s];
+          const pulse = 0.75 + 0.45 * Math.sin(simTime * 4.0 + st.phase);
+          st.mesh.scale.setScalar(pulse);
+          st.mesh.position.y = st.baseY + Math.cos(simTime * 2.0 + st.phase) * 0.25;
+        }
+
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('load', () => {
+        try {
+          initScene();
+          requestAnimationFrame(animate);
+        } catch (err) {
+          console.error('Avvio animazione 3D fallito:', err);
+          showToast('Errore di avvio del canvas 3D.', '#f87171');
+        }
+      });
+    </script>
+  </body>
+</html>

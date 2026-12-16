@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Rubrica Contatti</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow::after, .cartoon-shadow-lg::after {
+      content: ''; position: absolute; inset: -3px; border-radius: inherit; padding: 3px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 225deg, rgba(126, 34, 206, 0.65) 280deg, rgba(168, 85, 247, 0.85) 320deg, rgba(233, 213, 255, 0.9) 342deg, rgba(126, 34, 206, 0.65) 356deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.42)); z-index: 2;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; animation: none; }
+    @keyframes container-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.008); } }
+    @media (prefers-reduced-motion: reduce) {
+      .cartoon-shadow, .cartoon-shadow-lg { animation: none; }
+      .cartoon-shadow::after, .cartoon-shadow-lg::after { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- CONTEXTUAL HEADER -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Torna indietro" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight" data-design-text-token="headline-md">Rubrica &amp; Social 8+</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Passo 1 di 3 · Contatti approvati</p>
+        </div>
+      </div>
+
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">
+        4 Attivi
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- SAFE PHONEBOOK BANNER -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="min-w-0 flex flex-col gap-gutter-xs">
+          <span class="inline-flex self-start px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm" data-design-text-token="label-sm">
+            Numeri sconosciuti bloccati
+          </span>
+          <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Cerchia Sicura di Leo</h2>
+          <p class="font-body text-body-sm text-pretty" data-design-text-token="body-sm">Solo i numeri e i contatti approvati dal genitore possono chiamare o chattare.</p>
+        </div>
+        <span class="w-12 h-12 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-on-sunny text-headline-md" aria-hidden="true">verified_user</span>
+        </span>
+      </section>
+
+      <!-- APPROVED CONTACTS LIST -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-background" data-design-text-token="headline-md">Contatti Approvati</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tocca per permessi</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <!-- Contact 1: Mamma -->
+          <article class="cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-12 h-12 shrink-0 rounded-lg bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center font-headline text-headline-md">M</span>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Mamma (Elena)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Famiglia · Chiamate + Chat + Social</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Chiama Mamma" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+                </button>
+                <button type="button" aria-label="Chat con Mamma" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+                </button>
+                <button type="button" aria-label="Profilo Social Mamma" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">alternate_email</span>
+                </button>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t-2 border-ink/15 flex flex-wrap items-center gap-gutter-sm text-label-sm">
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-mono tabular-nums">
+                <span class="material-symbols-outlined text-emerald-pop text-body-sm" aria-hidden="true">call</span>
+                +39 340 555 0199
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label">
+                <span class="material-symbols-outlined text-cobalt-pop text-body-sm" aria-hidden="true">forum</span>
+                Chat + GIF
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border border-ink font-mono">
+                <span class="material-symbols-outlined text-on-sunny text-body-sm" aria-hidden="true">alternate_email</span>
+                @elena.rossi
+              </span>
+            </div>
+          </article>
+
+          <!-- Contact 2: Papà -->
+          <article class="cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-12 h-12 shrink-0 rounded-lg bg-light-primary text-light-on-primary border-2 border-ink inline-flex items-center justify-center font-headline text-headline-md">P</span>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Papà (Marco)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Famiglia · Chiamate + Chat + Social</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Chiama Papà" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+                </button>
+                <button type="button" aria-label="Chat con Papà" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+                </button>
+                <button type="button" aria-label="Profilo Social Papà" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">alternate_email</span>
+                </button>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t-2 border-ink/15 flex flex-wrap items-center gap-gutter-sm text-label-sm">
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-mono tabular-nums">
+                <span class="material-symbols-outlined text-emerald-pop text-body-sm" aria-hidden="true">call</span>
+                +39 347 882 1140
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label">
+                <span class="material-symbols-outlined text-cobalt-pop text-body-sm" aria-hidden="true">forum</span>
+                Chat + GIF
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border border-ink font-mono">
+                <span class="material-symbols-outlined text-on-sunny text-body-sm" aria-hidden="true">alternate_email</span>
+                @marco.rossi
+              </span>
+            </div>
+          </article>
+
+          <!-- Contact 3: Nonna Lucia -->
+          <article class="cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-12 h-12 shrink-0 rounded-lg bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center font-headline text-headline-md">N</span>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Nonna Lucia</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Famiglia · Chiamate e Profilo</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Chiama Nonna Lucia" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">call</span>
+                </button>
+                <button type="button" aria-label="Profilo Social Nonna Lucia" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-light-surface-container text-light-on-surface-variant border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">alternate_email</span>
+                </button>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t-2 border-ink/15 flex flex-wrap items-center gap-gutter-sm text-label-sm">
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-mono tabular-nums">
+                <span class="material-symbols-outlined text-emerald-pop text-body-sm" aria-hidden="true">call</span>
+                +39 333 901 4421
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>
+                Chat disattivata
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-mono">
+                <span class="material-symbols-outlined text-violet-pop text-body-sm" aria-hidden="true">alternate_email</span>
+                @nonna.lucia
+              </span>
+            </div>
+          </article>
+
+          <!-- Contact 4: Marco (8+) -->
+          <article class="cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md min-w-0">
+                <span class="w-12 h-12 shrink-0 rounded-lg bg-violet-pop text-on-violet-pop border-2 border-ink inline-flex items-center justify-center font-headline text-headline-md">M</span>
+                <div class="min-w-0">
+                  <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Marco (8+)</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Amico · Chat Social 8+</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" aria-label="Chat con Marco" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">forum</span>
+                </button>
+                <button type="button" aria-label="Profilo Social Marco" class="cartoon-shadow cartoon-press w-9 h-9 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">alternate_email</span>
+                </button>
+              </div>
+            </div>
+            <div class="pt-gutter-sm border-t-2 border-ink/15 flex flex-wrap items-center gap-gutter-sm text-label-sm">
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-body-sm" aria-hidden="true">call_end</span>
+                Tel disattivato
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-light-surface-container border border-ink font-label">
+                <span class="material-symbols-outlined text-cobalt-pop text-body-sm" aria-hidden="true">forum</span>
+                Chat Social 8+
+              </span>
+              <span class="inline-flex items-center gap-1 px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border border-ink font-mono">
+                <span class="material-symbols-outlined text-on-sunny text-body-sm" aria-hidden="true">alternate_email</span>
+                @marco_kid8
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRIMARY ADD CONTACT CTA -->
+      <div class="pt-gutter-sm">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="cartoon-shadow cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg">Aggiungi Nuovo Contatto</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const rayNodes = Array.from(document.querySelectorAll('.cartoon-shadow, .cartoon-shadow-lg')).map((el, idx) => ({
+        el, angle: (idx * 47) % 360, dir: Math.random() > 0.5 ? 1 : -1, speed: 22 + (idx % 4) * 5, nextFlip: performance.now() + 5000 + Math.random() * 6000
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000); lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          if (now >= item.nextFlip) { item.dir *= -1; item.nextFlip = now + 5000 + Math.random() * 6000; }
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tickNeonRays);
+    })();
+  </script>
+
+
+</body></html>

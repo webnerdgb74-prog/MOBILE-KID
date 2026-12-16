@@ -1,0 +1,17 @@
+# Key folders - Regola 7 comando PDF: cartelle cifrate, nascoste dal codice visibile
+key_folders/*/
+key_folders/**/*.env
+key_folders/**/*.json
+!key_folders/**/.env.example
+!key_folders/**/endpoint.json
+
+# Build artifacts
+dist/
+node_modules/
+.vercel/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.log

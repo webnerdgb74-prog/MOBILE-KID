@@ -1,0 +1,726 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Impostazioni Profilo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; animation: container-pulse 2.6s ease-in-out infinite; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; animation: container-pulse 2.6s ease-in-out infinite; }
+    .cartoon-shadow::after, .cartoon-shadow-lg::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      padding: 3px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 235deg, #7E22CE 285deg, #A855F7 320deg, #E9D5FF 342deg, #7E22CE 356deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(168, 85, 247, 0.8));
+      z-index: 2;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; animation: none; }
+    @keyframes container-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.018); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cartoon-shadow, .cartoon-shadow-lg { animation: none; }
+      .cartoon-shadow::after, .cartoon-shadow-lg::after { display: none; }
+    }
+    .btn-3d-dome {
+      position: relative;
+      background-image:
+        radial-gradient(85% 55% at 32% 10%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.16) 45%, transparent 72%),
+        linear-gradient(175deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.10) 55%, rgba(255, 255, 255, 0.04) 100%);
+      box-shadow:
+        0 8px 0 #090D16,
+        0 16px 24px -4px rgba(9, 13, 22, 0.48),
+        inset 0 4px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -6px 0 rgba(9, 13, 22, 0.24);
+      transform: translateY(-3px);
+      transition: transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 160ms ease;
+    }
+    .btn-3d-dome.text-on-cobalt-pop,
+    .btn-3d-dome.text-light-on-primary,
+    .btn-3d-dome.text-on-violet-pop,
+    .btn-3d-dome.text-light-on-error {
+      background-image:
+        radial-gradient(75% 45% at 50% 6%, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 45%, transparent 72%),
+        linear-gradient(175deg, rgba(255, 255, 255, 0.12) 0%, rgba(9, 13, 22, 0.06) 55%, rgba(9, 13, 22, 0.22) 100%);
+    }
+    .btn-3d-dome.bg-light-surface,
+    .btn-3d-dome.bg-light-surface-container {
+      background-color: #E0F2FE;
+      background-image:
+        radial-gradient(90% 65% at 32% 14%, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.35) 48%, transparent 75%),
+        linear-gradient(165deg, #FFFFFF 0%, #E0F2FE 52%, #BAE6FD 100%);
+    }
+    .btn-3d-dome::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 10%;
+      right: 10%;
+      height: 28%;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .btn-3d-dome:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 10px 0 #090D16,
+        0 20px 28px -4px rgba(9, 13, 22, 0.55),
+        inset 0 4px 0 rgba(255, 255, 255, 0.8),
+        inset 0 -6px 0 rgba(9, 13, 22, 0.26);
+    }
+    .btn-3d-dome:active {
+      transform: translateY(4px) !important;
+      box-shadow:
+        0 1px 0 #090D16,
+        0 4px 8px -2px rgba(9, 13, 22, 0.32),
+        inset 0 2px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -2px 0 rgba(9, 13, 22, 0.18);
+    }
+    .btn-3d-dome.is-selected {
+      outline: 3px solid #FACC15;
+      outline-offset: 2px;
+      transform: translateY(-5px) scale(1.02);
+      box-shadow:
+        0 8px 0 #090D16,
+        0 0 24px 6px rgba(250, 204, 21, 0.85),
+        0 0 40px 10px rgba(56, 189, 248, 0.55),
+        inset 0 4px 0 rgba(255, 255, 255, 0.9),
+        inset 0 -5px 0 rgba(9, 13, 22, 0.22);
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- CONTEXTUAL HEADER -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Torna indietro" class="btn-3d-dome cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight" data-design-text-token="headline-md">Profilo &amp; Preferenze</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Controllo Genitori · PIN attivo</p>
+        </div>
+      </div>
+
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">
+        Protetto
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-section">
+
+      <!-- TOP OPTION: CONTATTI (Adult Management Quick Access) -->
+      <section aria-label="Gestione Contatti">
+        <button type="button" class="btn-3d-dome cartoon-shadow-lg cartoon-press w-full rounded-xl bg-cobalt-pop text-on-cobalt-pop border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-12 h-12 shrink-0 rounded-lg bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">contacts</span>
+            </span>
+            <div class="min-w-0">
+              <h2 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Contatti Approvati</h2>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Autorizza numeri di telefono e chat 8+</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined shrink-0" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- CHILD IDENTITY BLOCK -->
+      <section class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <div class="w-14 h-14 shrink-0 rounded-lg bg-sky-pop border-2 border-ink flex items-center justify-center">
+            <span class="font-headline text-headline-lg text-on-sky-pop" data-design-text-token="headline-lg">L</span>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Leo Rossi</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Profilo attivo · 9 anni</p>
+          </div>
+        </div>
+        <button type="button" class="btn-3d-dome cartoon-shadow cartoon-press px-gutter-md py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer">
+          <span data-design-text-token="label-sm">Modifica</span>
+        </button>
+      </section>
+
+      <!-- MASCOT NAME & BANDANA COLOR CUSTOMIZATION -->
+      <section id="mascot-customization-section" class="flex flex-col gap-gutter-sm" aria-label="Personalizza Mascotte">
+        <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Personalizza Mascotte</h2>
+        <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="mascot-name-input" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Dai il nome alla tua mascotte</label>
+            <input id="mascot-name-input" type="text" value="Leo" placeholder="Es. Leo, Turbo, Spark..." class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-headline text-headline-sm focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Colore Bandana</span>
+              <span id="bandana-selected-label" class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Arancio</span>
+            </div>
+            <div class="grid grid-cols-5 gap-gutter-xs" role="group" aria-label="Seleziona colore bandana">
+              <button type="button" data-bandana-color="Arancio" aria-pressed="true" class="bandana-color-btn btn-3d-dome is-selected cartoon-shadow cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">
+                Arancio
+              </button>
+              <button type="button" data-bandana-color="Giallo" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-shadow cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-[11px] text-center cursor-pointer">
+                Giallo
+              </button>
+              <button type="button" data-bandana-color="Blu" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-shadow cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-cobalt-pop text-on-cobalt-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">
+                Blu
+              </button>
+              <button type="button" data-bandana-color="Verde" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-shadow cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">
+                Verde
+              </button>
+              <button type="button" data-bandana-color="Viola" aria-pressed="false" class="bandana-color-btn btn-3d-dome cartoon-shadow cartoon-press py-gutter-sm px-1 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink font-label text-[11px] text-center cursor-pointer">
+                Viola
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEDICATED CONTACTS APPROVAL CONFIGURATION: TELEPHONE & SOCIAL -->
+      <section id="contacts-approval-section" class="flex flex-col gap-gutter-sm" aria-label="Configurazione Contatti Telefono e Social">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Approvazione Contatti · Telefono &amp; Social</h2>
+          <span id="approved-contacts-count" class="px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-mono text-label-sm tabular-nums">4 attivi</span>
+        </div>
+
+        <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Scegli per ogni contatto se autorizzare le chiamate telefoniche, la chat Social 8+ o entrambe.
+          </p>
+
+          <div id="approved-contacts-list" class="flex flex-col gap-gutter-sm">
+            <!-- Contact 1: Mamma -->
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border-2 border-ink p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-10 h-10 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">M</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Mamma (Elena)</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">+39 340 555 0199</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">call</span>
+                  <span>Tel</span>
+                </button>
+                <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-cobalt-pop text-on-cobalt-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>
+                  <span>Social</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contact 2: Papà -->
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border-2 border-ink p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-10 h-10 shrink-0 rounded-DEFAULT bg-sky-pop text-on-sky-pop border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">P</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Papà (Marco)</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">+39 347 882 1140</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">call</span>
+                  <span>Tel</span>
+                </button>
+                <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-cobalt-pop text-on-cobalt-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>
+                  <span>Social</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contact 3: Nonna Lucia -->
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border-2 border-ink p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-10 h-10 shrink-0 rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">N</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Nonna Lucia</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">+39 333 901 4421</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">call</span>
+                  <span>Tel</span>
+                </button>
+                <button type="button" data-perm="social" aria-pressed="false" class="perm-toggle btn-3d-dome cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface text-light-on-surface-variant border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>
+                  <span>Social</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Contact 4: Samuele (Amico) -->
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border-2 border-ink p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-10 h-10 shrink-0 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">S</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-sm text-light-on-surface truncate" data-design-text-token="title-sm">Samuele (Scuola)</p>
+                  <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums">@samu_kid8</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-gutter-xs shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="false" class="perm-toggle btn-3d-dome cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-light-surface text-light-on-surface-variant border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">call</span>
+                  <span>Tel</span>
+                </button>
+                <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-cobalt-pop text-on-cobalt-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+                  <span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>
+                  <span>Social</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inline Quick Add Approved Contact -->
+          <div class="pt-gutter-sm border-t-2 border-ink flex flex-col gap-gutter-xs">
+            <label for="new-contact-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Aggiungi Contatto Approvato</label>
+            <div class="flex gap-gutter-xs">
+              <input id="new-contact-name" type="text" placeholder="Nome (es. Zio Luca)" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-sm focus:ring-0">
+              <input id="new-contact-info" type="text" placeholder="Tel o @utente" class="flex-1 min-w-0 px-gutter-sm py-gutter-xs rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-mono text-label-sm focus:ring-0">
+            </div>
+            <button id="btn-add-approved-contact" type="button" class="btn-3d-dome cartoon-shadow cartoon-press mt-gutter-xs w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">person_add</span>
+              <span>Approva e Aggiungi Contatto</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ADMINISTRATOR PERSONAL DATA -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Dati Amministratore (Genitore)</h2>
+        <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-name" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nome e Cognome Tutore</label>
+            <input id="admin-name" type="text" value="Elena Rossi" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-email" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Email di Recupero PIN</label>
+            <input id="admin-email" type="email" value="elena.rossi@famiglia.it" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0">
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="admin-phone" class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Telefono Emergenza</label>
+            <input id="admin-phone" type="tel" value="+39 340 555 0199" class="w-full px-gutter-md py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-mono text-mono-md tabular-nums focus:ring-0">
+          </div>
+        </div>
+      </section>
+
+      <!-- AGE BAND SELECTION (Section 3 of PDF) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Fascia d&#39;Età</h2>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" data-age="under8" class="age-card btn-3d-dome cartoon-shadow cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs text-left cursor-pointer">
+            <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">Sotto gli 8 anni</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Niente telefono né social. Libri illustrati.</span>
+          </button>
+
+          <button type="button" data-age="plus8" class="age-card btn-3d-dome is-selected cartoon-shadow cartoon-press rounded-lg bg-sunny text-on-sunny border-2 border-ink p-gutter-md flex flex-col gap-gutter-xs text-left cursor-pointer">
+            <span class="font-headline text-headline-sm" data-design-text-token="headline-sm">Da 8 anni in su</span>
+            <span class="font-body text-body-sm text-on-sunny" data-design-text-token="body-sm">Rubrica approvata, social chiuso e manga.</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DAILY TIME LIMIT (Section 2 & 12 of PDF) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Limite Tempo Giornaliero</h2>
+          <span id="time-selected-label" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">60 min</span>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <button type="button" data-mins="30 min" class="time-opt btn-3d-dome cartoon-shadow cartoon-press rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">
+            <span data-design-text-token="mono-md">30m</span>
+          </button>
+          <button type="button" data-mins="45 min" class="time-opt btn-3d-dome cartoon-shadow cartoon-press rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">
+            <span data-design-text-token="mono-md">45m</span>
+          </button>
+          <button type="button" data-mins="60 min" class="time-opt btn-3d-dome is-selected cartoon-shadow cartoon-press rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">
+            <span data-design-text-token="mono-md">60m</span>
+          </button>
+          <button type="button" data-mins="90 min" class="time-opt btn-3d-dome cartoon-shadow cartoon-press rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink py-gutter-sm font-mono text-mono-md cursor-pointer">
+            <span data-design-text-token="mono-md">90m</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- APPROVED SECTIONS TOGGLES (S1 Configurazione Genitore) -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Sezioni Visibili a Leo</h2>
+        <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink divide-y-2 divide-ink overflow-hidden">
+          <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-amber-pop" aria-hidden="true">tv</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Canali TV e Siti Sicuri</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">YouTube Kids, RaiPlay Yoyo, Scratch</p>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+          </label>
+
+          <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-emerald-pop" aria-hidden="true">brush</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Quaderno, Lavagna e GIF</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Salvataggio locale sul telefono</p>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+          </label>
+
+          <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-violet-pop" aria-hidden="true">center_focus_strong</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Scopri il Mondo (Lens)</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Riconoscimento locale offline</p>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+          </label>
+
+          <label class="flex items-center justify-between p-gutter-md cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">forum</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rubrica e Social 8+</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Solo contatti approvati dal genitore</p>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- SECURITY & PIN RESET AT BOTTOM -->
+      <section class="flex flex-col gap-gutter-sm pt-gutter-sm">
+        <button id="btn-save-settings" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="btn-3d-dome cartoon-shadow cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">save</span>
+          <span id="save-settings-text" data-design-text-token="label-lg">Salva Preferenze</span>
+        </button>
+
+        <button type="button" class="btn-3d-dome cartoon-shadow cartoon-press w-full py-gutter-sm rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">
+          <span data-design-text-token="label-sm">Cambia PIN Genitore</span>
+        </button>
+
+        <div class="pt-gutter-md border-t-2 border-ink mt-gutter-xs flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant text-center" data-design-text-token="label-sm">
+            Azione riservata all&#39;Area Genitori (PIN richiesto)
+          </span>
+          <button id="btn-uninstall-app" type="button" class="btn-3d-dome cartoon-shadow cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-error text-light-on-error border-2 border-ink font-label text-label-lg cursor-pointer">
+            <span class="material-symbols-outlined" aria-hidden="true">delete_forever</span>
+            <span data-design-text-token="label-lg">Disinstalla Applicazione</span>
+          </button>
+        </div>
+
+        <!-- COPYRIGHT & DEVELOPER ATTRIBUTION -->
+        <div class="cartoon-shadow rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center gap-gutter-md mt-gutter-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwn3VXblkwhzymExifyXfR0pgOGERIup4vFEJO8fo8CVA5IcUw0xvqsupuWNXxTGYSvUBOJfVln_mnOo-5bL9Xy6sN_YJGdNbJoEmonvYr0tMyax48na40nX58aFLS27ZVceeFRntCCJr-kpTt2b5H3ACWGuo8opSD1ON6tLS82Io9Siti-hDPYmTb-m6iIXTvC5-L4xVpUn1knUhbWZDLrXFdnYrVdvNMaqZdk57WOx30-LXlhlUsfRTt" alt="Giovanni Burdi — WebMaster &amp; Developer" class="w-12 h-12 shrink-0 rounded-DEFAULT border-2 border-ink object-cover">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Contatto Ufficiale · © 2026</p>
+            <p class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Giovanni Burdi · Web Developer</p>
+            <p class="font-body text-body-sm text-light-primary" data-design-text-token="body-sm">giovanni.burdi@gmail.com · The ROI Architect™</p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const bandanaLabel = document.getElementById('bandana-selected-label');
+      document.querySelectorAll('.bandana-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bandana-color-btn').forEach((b) => {
+            b.classList.remove('is-selected');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-selected');
+          btn.setAttribute('aria-pressed', 'true');
+          if (bandanaLabel) bandanaLabel.textContent = btn.getAttribute('data-bandana-color') || 'Arancio';
+        });
+      });
+
+      document.querySelectorAll('.age-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.age-card').forEach((c) => {
+            c.classList.remove('bg-sunny', 'text-on-sunny', 'is-selected');
+            c.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          card.classList.remove('bg-light-surface', 'text-light-on-surface');
+          card.classList.add('bg-sunny', 'text-on-sunny', 'is-selected');
+        });
+      });
+
+      const timeLabel = document.getElementById('time-selected-label');
+      document.querySelectorAll('.time-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-opt').forEach((b) => {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary', 'is-selected');
+            b.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface', 'text-light-on-surface');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary', 'is-selected');
+          if (timeLabel) timeLabel.textContent = btn.getAttribute('data-mins') || '60 min';
+        });
+      });
+
+      document.getElementById('btn-save-settings')?.addEventListener('click', () => {
+        const txt = document.getElementById('save-settings-text');
+        if (txt) {
+          txt.textContent = 'Preferenze Salvate!';
+          setTimeout(() => { txt.textContent = 'Salva Preferenze'; }, 1600);
+        }
+      });
+
+      // Approved Contacts: Phone & Social Permission Toggles + Inline Add
+      const contactsList = document.getElementById('approved-contacts-list');
+      const contactsCount = document.getElementById('approved-contacts-count');
+      function updateContactsCount() {
+        if (!contactsList || !contactsCount) return;
+        const rows = contactsList.querySelectorAll('.contact-perm-row');
+        let active = 0;
+        rows.forEach((row) => {
+          if (row.querySelector('.perm-toggle[aria-pressed="true"]')) active++;
+        });
+        contactsCount.textContent = `${active} attivi`;
+      }
+      function bindPermToggle(btn) {
+        btn.addEventListener('click', () => {
+          const isPhone = btn.getAttribute('data-perm') === 'phone';
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          const activeBg = isPhone ? 'bg-emerald-pop' : 'bg-cobalt-pop';
+          const activeTxt = isPhone ? 'text-on-emerald-pop' : 'text-on-cobalt-pop';
+          btn.classList.toggle(activeBg, next);
+          btn.classList.toggle(activeTxt, next);
+          btn.classList.toggle('is-selected', next);
+          btn.classList.toggle('bg-light-surface', !next);
+          btn.classList.toggle('text-light-on-surface-variant', !next);
+          updateContactsCount();
+        });
+      }
+      document.querySelectorAll('.perm-toggle').forEach(bindPermToggle);
+
+      document.getElementById('btn-add-approved-contact')?.addEventListener('click', () => {
+        const nameInput = document.getElementById('new-contact-name');
+        const infoInput = document.getElementById('new-contact-info');
+        const name = (nameInput?.value || '').trim() || 'Zio Luca';
+        const info = (infoInput?.value || '').trim() || '+39 339 120 4455';
+        if (!contactsList) return;
+        const row = document.createElement('div');
+        row.className = 'contact-perm-row rounded-lg bg-light-surface-container border-2 border-ink p-gutter-sm flex items-center justify-between gap-gutter-sm';
+        row.innerHTML = `
+          <div class="flex items-center gap-gutter-sm min-w-0">
+            <span class="w-10 h-10 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center font-headline text-headline-sm">${name.charAt(0).toUpperCase()}</span>
+            <div class="min-w-0">
+              <p class="font-title text-title-sm text-light-on-surface truncate"></p>
+              <p class="font-mono text-label-sm text-light-on-surface-variant tabular-nums"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">call</span>
+              <span>Tel</span>
+            </button>
+            <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle btn-3d-dome is-selected cartoon-press inline-flex items-center gap-1 px-gutter-sm py-1 rounded-full bg-cobalt-pop text-on-cobalt-pop border-2 border-ink font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">forum</span>
+              <span>Social</span>
+            </button>
+          </div>`;
+        row.querySelector('.font-title').textContent = name;
+        row.querySelector('.font-mono').textContent = info;
+        row.querySelectorAll('.perm-toggle').forEach(bindPermToggle);
+        contactsList.appendChild(row);
+        if (nameInput) nameInput.value = '';
+        if (infoInput) infoInput.value = '';
+        updateContactsCount();
+      });
+
+      // Raggio di luce neon viola 360° continuo con inversione casuale
+      const rayNodes = Array.from(document.querySelectorAll('.cartoon-shadow, .cartoon-shadow-lg')).map((el, idx) => ({
+        el,
+        angle: (idx * 47) % 360,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        speed: 130 + (idx % 4) * 28,
+        nextFlip: performance.now() + 1400 + Math.random() * 2800
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000);
+        lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          if (now >= item.nextFlip) {
+            item.dir *= -1;
+            item.nextFlip = now + 1400 + Math.random() * 3200;
+          }
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        requestAnimationFrame(tickNeonRays);
+      }
+    })();
+  </script>
+
+
+</body></html>

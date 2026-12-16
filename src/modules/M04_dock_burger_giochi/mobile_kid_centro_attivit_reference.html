@@ -1,0 +1,741 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Centro Attività</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow::after, .cartoon-shadow-lg::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: inherit;
+      padding: 3px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 225deg, rgba(126, 34, 206, 0.65) 280deg, rgba(168, 85, 247, 0.85) 320deg, rgba(233, 213, 255, 0.9) 342deg, rgba(126, 34, 206, 0.65) 356deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.42));
+      z-index: 2;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; animation: none; }
+    @keyframes container-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.008); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cartoon-shadow, .cartoon-shadow-lg { animation: none; }
+      .cartoon-shadow::after, .cartoon-shadow-lg::after { display: none; }
+    }
+    .dock-item { transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: bottom center; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .fan-blade {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      transform-origin: bottom right;
+      transition: transform 280ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 220ms ease-out;
+    }
+    .fan-stage:not(.fan-open) .fan-blade {
+      transform: rotate(0deg) translate(0px, 0px) scale(0.75);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .fan-stage.fan-open .fan-blade-1 { transform: rotate(0deg) translate(-138px, 0px); opacity: 1; }
+    .fan-stage.fan-open .fan-blade-2 { transform: rotate(18deg) translate(-134px, -16px); opacity: 1; }
+    .fan-stage.fan-open .fan-blade-3 { transform: rotate(36deg) translate(-124px, -32px); opacity: 1; }
+    .fan-stage.fan-open .fan-blade-4 { transform: rotate(54deg) translate(-108px, -46px); opacity: 1; }
+    .fan-stage.fan-open .fan-blade-5 { transform: rotate(72deg) translate(-88px, -58px); opacity: 1; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- SHARED APP SHELL TOP BAR -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Apri menu sezioni" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+        <div class="min-w-0">
+          <span class="font-headline text-headline-sm text-light-on-background leading-tight block" data-design-text-token="headline-sm">Attività di Leo</span>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Fascia 8+ anni</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="cartoon-shadow inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-amber-pop text-body-md" aria-hidden="true">schedule</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">42m</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Area Genitori con PIN" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- FILTER CHIPS -->
+      <section aria-label="Filtra attività" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button type="button" data-filter="all" class="filter-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Tutte</span>
+        </button>
+        <button type="button" data-filter="games" class="filter-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Giochi</span>
+        </button>
+        <button type="button" data-filter="create" class="filter-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Creatività</span>
+        </button>
+        <button type="button" data-filter="explore" class="filter-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Esplora</span>
+        </button>
+        <button type="button" data-filter="rewards" class="filter-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Premi</span>
+        </button>
+      </section>
+
+      <!-- TROPHY CASE & VISUAL REWARD SYSTEM -->
+      <section id="trophy-case-section" data-cat="rewards" class="activity-section flex flex-col gap-gutter-md" aria-label="Bacheca dei Trofei">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs min-w-0">
+            <span class="material-symbols-outlined text-amber-pop text-headline-md" aria-hidden="true">emoji_events</span>
+            <h2 class="font-headline text-headline-md text-light-on-background truncate" data-design-text-token="headline-md">Bacheca Trofei</h2>
+          </div>
+          <span id="trophy-stats-pill" class="px-gutter-sm py-0.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-mono text-label-sm tabular-nums shrink-0">4/6 · 320★</span>
+        </div>
+
+        <div class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Level & XP Bar -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between text-label-sm">
+              <span class="font-headline text-light-on-surface">Livello 4 · Piccolo Artista</span>
+              <span id="trophy-xp-label" class="font-mono text-light-primary tabular-nums">320 / 400★</span>
+            </div>
+            <div class="w-full h-3.5 rounded-full bg-light-surface-container border-2 border-ink overflow-hidden">
+              <div id="trophy-xp-bar" class="h-full bg-sunny border-r-2 border-ink transition-all duration-300" style="width: 80%"></div>
+            </div>
+          </div>
+
+          <!-- Celebration Toast (shown when earning a new medal/stars) -->
+          <div id="trophy-toast" hidden class="rounded-lg bg-emerald-pop text-on-emerald-pop border-2 border-ink px-gutter-md py-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span id="trophy-toast-text" class="font-label text-label-sm">+20 Stelle guadagnate!</span>
+            <span class="material-symbols-outlined text-body-md" aria-hidden="true">celebration</span>
+          </div>
+
+          <!-- Trophy Shelf Grid (Medals & Badges) -->
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <!-- Badge 1: Painter -->
+            <button type="button" data-badge-id="painter" class="trophy-badge cartoon-press rounded-lg bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer">
+              <span class="w-11 h-11 rounded-full bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">palette</span>
+              </span>
+              <span class="font-headline text-label-sm leading-tight">Pittore</span>
+              <span class="font-body text-label-sm opacity-90">3 disegni</span>
+            </button>
+
+            <!-- Badge 2: Sudoku Champion -->
+            <button type="button" data-badge-id="sudoku" class="trophy-badge cartoon-press rounded-lg bg-sunny text-on-sunny border-2 border-ink p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer">
+              <span class="w-11 h-11 rounded-full bg-light-surface text-amber-pop border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">military_tech</span>
+              </span>
+              <span class="font-headline text-label-sm leading-tight">Genio</span>
+              <span class="font-body text-label-sm opacity-90">480 pt</span>
+            </button>
+
+            <!-- Badge 3: Explorer -->
+            <button type="button" data-badge-id="explorer" class="trophy-badge cartoon-press rounded-lg bg-emerald-pop text-on-emerald-pop border-2 border-ink p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer">
+              <span class="w-11 h-11 rounded-full bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">explore</span>
+              </span>
+              <span class="font-headline text-label-sm leading-tight">Esploratore</span>
+              <span class="font-body text-label-sm opacity-90">5 scoperte</span>
+            </button>
+
+            <!-- Badge 4: Puzzle Master -->
+            <button type="button" data-badge-id="puzzle" class="trophy-badge cartoon-press rounded-lg bg-amber-pop text-on-amber-pop border-2 border-ink p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer">
+              <span class="w-11 h-11 rounded-full bg-light-surface text-light-primary border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">workspace_premium</span>
+              </span>
+              <span class="font-headline text-label-sm leading-tight">Puzzle Pro</span>
+              <span class="font-body text-label-sm opacity-90">12 tessere</span>
+            </button>
+
+            <!-- Badge 5: GIF Director (Unlockable) -->
+            <button type="button" id="badge-gif" data-badge-id="gif" data-locked="true" class="trophy-badge cartoon-press rounded-lg bg-light-surface-container text-light-on-surface-variant border-2 border-dashed border-ink p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer">
+              <span class="w-11 h-11 rounded-full bg-light-surface text-light-on-surface-variant border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+              </span>
+              <span class="font-headline text-label-sm leading-tight">Regista GIF</span>
+              <span class="font-body text-label-sm">Crea 1 GIF</span>
+            </button>
+
+            <!-- Badge 6: Super Friend (Unlockable) -->
+            <button type="button" id="badge-social" data-badge-id="social" data-locked="true" class="trophy-badge cartoon-press rounded-lg bg-light-surface-container text-light-on-surface-variant border-2 border-dashed border-ink p-gutter-sm flex flex-col items-center text-center gap-gutter-xs cursor-pointer">
+              <span class="w-11 h-11 rounded-full bg-light-surface text-light-on-surface-variant border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+              </span>
+              <span class="font-headline text-label-sm leading-tight">Super Amico</span>
+              <span class="font-body text-label-sm">Invia 1 foto</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURED CREATIVE ACTIVITY: LAVAGNA DI DISEGNO -->
+      <section data-cat="create" class="activity-section flex flex-col gap-gutter-md">
+        <article class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">
+                Lavagna Interattiva
+              </span>
+              <h1 class="font-headline text-headline-lg text-on-sky-pop" data-design-text-token="headline-lg">Disegna &amp; Crea</h1>
+              <p class="font-body text-body-sm text-on-sky-pop text-pretty" data-design-text-token="body-sm">Pennelli, cornici e libreria di timbri divisi per tema.</p>
+            </div>
+            <span class="w-12 h-12 shrink-0 rounded-lg bg-light-surface border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-pop text-headline-md" aria-hidden="true">palette</span>
+            </span>
+          </div>
+
+          <!-- Sticker Library Theme Chips (Section 7 of PDF) -->
+          <div class="flex flex-wrap gap-gutter-xs">
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm" data-design-text-token="label-sm">Animali</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm" data-design-text-token="label-sm">Spazio</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm" data-design-text-token="label-sm">Sport</span>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm" data-design-text-token="label-sm">Natura</span>
+          </div>
+
+          <button type="button" class="cartoon-shadow cartoon-press w-full py-gutter-sm rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+            <span data-design-text-token="label-lg">Apri Lavagna</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- GIOCHI FORMATIVI (Section 5 of PDF) -->
+      <section data-cat="games" class="activity-section flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-background" data-design-text-token="headline-md">Giochi Formativi</h2>
+          <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Punteggio locale</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-md">
+          <button type="button" class="cartoon-shadow cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-12 h-12 shrink-0 rounded-DEFAULT bg-sunny border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-sunny" aria-hidden="true">grid_4x4</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Sudoku Kids</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Record: 480 pt · Livello 3</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">play_arrow</span>
+          </button>
+
+          <button type="button" class="cartoon-shadow cartoon-press rounded-lg bg-light-surface text-light-on-surface border-2 border-ink p-gutter-md flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-12 h-12 shrink-0 rounded-DEFAULT bg-emerald-pop border-2 border-ink inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-emerald-pop" aria-hidden="true">extension</span>
+              </span>
+              <div class="min-w-0">
+                <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Puzzle Animali</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Record: 650 pt · 12 tessere</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">play_arrow</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ESPLORA, GIF & BIBLIOTECA (Sections 6, 8, 9, 13 of PDF) -->
+      <section data-cat="explore" class="activity-section flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-light-on-background" data-design-text-token="headline-md">Esplora &amp; Scopri</h2>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-stretch">
+          <button type="button" class="cartoon-shadow cartoon-press h-full rounded-lg bg-violet-pop text-on-violet-pop border-2 border-ink p-gutter-md flex flex-col justify-between gap-gutter-sm text-left cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">center_focus_strong</span>
+            <div class="min-w-0">
+              <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Scopri il Mondo</h3>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Inquadra oggetti</p>
+            </div>
+          </button>
+
+          <button type="button" class="cartoon-shadow cartoon-press h-full rounded-lg bg-amber-pop text-on-amber-pop border-2 border-ink p-gutter-md flex flex-col justify-between gap-gutter-sm text-left cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">gif_box</span>
+            <div class="min-w-0">
+              <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Crea GIF</h3>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Da foto scattate</p>
+            </div>
+          </button>
+
+          <button type="button" class="cartoon-shadow cartoon-press h-full rounded-lg bg-light-primary text-light-on-primary border-2 border-ink p-gutter-md flex flex-col justify-between gap-gutter-sm text-left cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_stories</span>
+            <div class="min-w-0">
+              <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Biblioteca</h3>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Manga e libri 8+</p>
+            </div>
+          </button>
+
+          <button type="button" class="cartoon-shadow cartoon-press h-full rounded-lg bg-emerald-pop text-on-emerald-pop border-2 border-ink p-gutter-md flex flex-col justify-between gap-gutter-sm text-left cursor-pointer">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            <div class="min-w-0">
+              <h3 class="font-headline text-headline-sm" data-design-text-token="headline-sm">Quaderno</h3>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Archivio locale</p>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SHARED MAC-STYLE ANIMATED BOTTOM DOCK -->
+    <nav aria-label="Dock principale" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-page-margin">
+      <div id="mac-dock" class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink px-gutter-md py-gutter-sm flex items-end justify-between gap-gutter-sm overflow-x-auto no-scrollbar">
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Canali">
+          <span class="w-12 h-12 rounded-md bg-amber-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-amber-pop" aria-hidden="true">tv</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Canali</span>
+        </button>
+
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Giochi">
+          <span class="w-12 h-12 rounded-md bg-emerald-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-emerald-pop" aria-hidden="true">sports_esports</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Giochi</span>
+        </button>
+
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Disegno">
+          <span class="w-12 h-12 rounded-md bg-sunny border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-sunny" aria-hidden="true">palette</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Disegno</span>
+        </button>
+
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Quaderno">
+          <span class="w-12 h-12 rounded-md bg-sky-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-sky-pop" aria-hidden="true">book_2</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Quaderno</span>
+        </button>
+
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Musica">
+          <span class="w-12 h-12 rounded-md bg-violet-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-violet-pop" aria-hidden="true">music_note</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Musica</span>
+        </button>
+
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Biblioteca">
+          <span class="w-12 h-12 rounded-md bg-light-primary border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-on-primary" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Libri</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- HIDDEN RIGHT-HAND MENU BUTTON (visible only when drawer is open) -->
+    <button id="btn-right-drawer" type="button" hidden aria-label="Chiudi strumenti rapidi" class="cartoon-shadow cartoon-press fixed right-0 top-1/2 -translate-y-1/2 z-40 w-9 py-gutter-md rounded-l-xl bg-sunny text-on-sunny border-2 border-r-0 border-ink flex flex-col items-center justify-center gap-gutter-xs cursor-pointer">
+      <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">chevron_right</span>
+    </button>
+  </div>
+
+  <!-- RIGHT-HAND SWIPE DRAWER WITH FOLDING FAN ('A VENTAGLIO') FAVORITES -->
+  <dialog id="dialog-quick-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="quick-drawer-title" class="cartoon-shadow-lg rounded-xl bg-light-surface text-light-on-surface border-4 border-ink p-gutter-lg max-w-xs w-full ml-auto mr-gutter-sm overflow-visible">
+    <header class="flex items-center justify-between mb-gutter-md">
+      <div class="min-w-0">
+        <h2 id="quick-drawer-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Preferiti</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Menu a ventaglio · Scorri a destra per chiudere</p>
+      </div>
+      <button type="button" id="close-right-drawer" aria-label="Chiudi strumenti rapidi" class="w-9 h-9 rounded-full bg-light-surface-container border-2 border-ink inline-flex items-center justify-center cursor-pointer shrink-0">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <!-- FOLDING FAN ('A VENTAGLIO') FAVORITE MENU AREA -->
+    <div id="fan-stage" class="fan-stage relative h-56 w-full mb-gutter-md" aria-label="Preferiti a ventaglio">
+      <button type="button" class="fan-blade fan-blade-1 quick-tool-btn cartoon-shadow rounded-full bg-amber-pop text-on-amber-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">tv</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Canali TV</span>
+      </button>
+      <button type="button" class="fan-blade fan-blade-2 quick-tool-btn cartoon-shadow rounded-full bg-emerald-pop text-on-emerald-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">sports_esports</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Giochi</span>
+      </button>
+      <button type="button" class="fan-blade fan-blade-3 quick-tool-btn cartoon-shadow rounded-full bg-sunny text-on-sunny border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">brush</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lavagna</span>
+      </button>
+      <button type="button" class="fan-blade fan-blade-4 quick-tool-btn cartoon-shadow rounded-full bg-sky-pop text-on-sky-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">menu_book</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Quaderno</span>
+      </button>
+      <button type="button" class="fan-blade fan-blade-5 quick-tool-btn cartoon-shadow rounded-full bg-violet-pop text-on-violet-pop border-2 border-ink px-gutter-md py-gutter-xs inline-flex items-center gap-gutter-xs cursor-pointer">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">music_note</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Musica</span>
+      </button>
+
+      <!-- Pivot button for folding/unfolding the fan -->
+      <button type="button" id="btn-fan-pivot" class="cartoon-shadow cartoon-press absolute right-0 bottom-0 w-14 h-14 rounded-full bg-light-primary text-light-on-primary border-2 border-ink inline-flex items-center justify-center cursor-pointer" aria-label="Apri o chiudi ventaglio preferiti">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">star</span>
+      </button>
+    </div>
+
+    <nav class="grid grid-cols-3 gap-gutter-sm" aria-label="Altre scorciatoie">
+      <button type="button" class="quick-tool-btn cartoon-shadow cartoon-press rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-sm flex items-center gap-gutter-xs text-left cursor-pointer">
+        <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </button>
+      <button type="button" class="quick-tool-btn cartoon-shadow cartoon-press rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-sm flex items-center gap-gutter-xs text-left cursor-pointer">
+        <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">contacts</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Contatti</span>
+      </button>
+      <button type="button" class="quick-tool-btn cartoon-shadow cartoon-press rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink p-gutter-sm flex items-center gap-gutter-xs text-left cursor-pointer">
+        <span class="material-symbols-outlined text-body-md shrink-0" aria-hidden="true">emoji_events</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Diario</span>
+      </button>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      // Hidden right-hand swipe drawer + folding fan ('a ventaglio') favorites
+      const dlgQuickDrawer = document.getElementById('dialog-quick-drawer');
+      const btnRightDrawer = document.getElementById('btn-right-drawer');
+      const fanStage = document.getElementById('fan-stage');
+
+      function openSwipeDrawer() {
+        btnRightDrawer?.removeAttribute('hidden');
+        if (dlgQuickDrawer && !dlgQuickDrawer.open) dlgQuickDrawer.showModal();
+        requestAnimationFrame(() => fanStage?.classList.add('fan-open'));
+      }
+
+      function closeSwipeDrawer() {
+        fanStage?.classList.remove('fan-open');
+        dlgQuickDrawer?.close();
+        btnRightDrawer?.setAttribute('hidden', '');
+      }
+
+      btnRightDrawer?.addEventListener('click', closeSwipeDrawer);
+      document.getElementById('close-right-drawer')?.addEventListener('click', closeSwipeDrawer);
+      dlgQuickDrawer?.addEventListener('close', () => {
+        fanStage?.classList.remove('fan-open');
+        btnRightDrawer?.setAttribute('hidden', '');
+      });
+      document.getElementById('btn-fan-pivot')?.addEventListener('click', () => {
+        fanStage?.classList.toggle('fan-open');
+      });
+      document.querySelectorAll('.quick-tool-btn').forEach((btn) => {
+        btn.addEventListener('click', closeSwipeDrawer);
+      });
+
+      // Right-to-left swipe to open, left-to-right swipe to close
+      let swipeStartX = null;
+      let swipeStartY = null;
+      document.addEventListener('pointerdown', (e) => {
+        swipeStartX = e.clientX;
+        swipeStartY = e.clientY;
+      });
+      document.addEventListener('pointerup', (e) => {
+        if (swipeStartX === null || swipeStartY === null) return;
+        const dx = e.clientX - swipeStartX;
+        const dy = Math.abs(e.clientY - swipeStartY);
+        swipeStartX = null;
+        swipeStartY = null;
+        if (dy > 60) return;
+        if (dx < -50 && !dlgQuickDrawer?.open) openSwipeDrawer();
+        else if (dx > 50 && dlgQuickDrawer?.open) closeSwipeDrawer();
+      });
+
+      // Interactive category filter chips
+      const chips = document.querySelectorAll('.filter-chip');
+      const sections = document.querySelectorAll('.activity-section');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+          chips.forEach((c) => {
+            c.classList.remove('bg-sunny', 'text-on-sunny');
+            c.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          chip.classList.remove('bg-light-surface', 'text-light-on-surface');
+          chip.classList.add('bg-sunny', 'text-on-sunny');
+
+          sections.forEach((sec) => {
+            const cat = sec.getAttribute('data-cat');
+            sec.toggleAttribute('hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+
+      // Visual Reward System & Trophy Case
+      let totalStars = 320;
+      let earnedBadges = 4;
+      const statsPill = document.getElementById('trophy-stats-pill');
+      const xpLabel = document.getElementById('trophy-xp-label');
+      const xpBar = document.getElementById('trophy-xp-bar');
+      const trophyToast = document.getElementById('trophy-toast');
+      const trophyToastText = document.getElementById('trophy-toast-text');
+      let toastTimer = null;
+
+      function showTrophyToast(msg) {
+        if (!trophyToast || !trophyToastText) return;
+        trophyToastText.textContent = msg;
+        trophyToast.removeAttribute('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => trophyToast.setAttribute('hidden', ''), 2200);
+      }
+
+      function updateRewardUI() {
+        if (statsPill) statsPill.textContent = `${earnedBadges}/6 · ${totalStars}★`;
+        const nextGoal = Math.ceil((totalStars + 1) / 400) * 400;
+        if (xpLabel) xpLabel.textContent = `${totalStars} / ${nextGoal}★`;
+        if (xpBar) xpBar.style.width = `${Math.min(100, Math.round((totalStars % 400) / 4)) || 100}%`;
+      }
+
+      function unlockBadge(btn, bgClass, textClass, iconName) {
+        if (!btn || btn.getAttribute('data-locked') !== 'true') return false;
+        btn.setAttribute('data-locked', 'false');
+        btn.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant', 'border-dashed');
+        btn.classList.add(bgClass, textClass);
+        const iconSpan = btn.querySelector('.material-symbols-outlined');
+        const circleSpan = iconSpan?.parentElement;
+        if (iconSpan) iconSpan.textContent = iconName;
+        if (circleSpan) {
+          circleSpan.classList.remove('bg-light-surface', 'text-light-on-surface-variant');
+          circleSpan.classList.add('bg-sunny', 'text-on-sunny');
+        }
+        earnedBadges = Math.min(6, earnedBadges + 1);
+        updateRewardUI();
+        return true;
+      }
+
+      document.querySelectorAll('.trophy-badge').forEach((badge) => {
+        badge.addEventListener('click', () => {
+          const id = badge.getAttribute('data-badge-id');
+          if (badge.getAttribute('data-locked') === 'true') {
+            const unlocked = id === 'gif'
+              ? unlockBadge(badge, 'bg-violet-pop', 'text-on-violet-pop', 'auto_awesome')
+              : unlockBadge(badge, 'bg-cobalt-pop', 'text-on-cobalt-pop', 'stars');
+            if (unlocked) {
+              totalStars += 40;
+              updateRewardUI();
+              showTrophyToast('Nuova Medaglia Sbloccata! +40★');
+            }
+          } else {
+            const title = badge.querySelector('.font-headline')?.textContent || 'Medaglia';
+            showTrophyToast(`Medaglia "${title}" conquistata!`);
+          }
+        });
+      });
+
+      document.querySelectorAll('.activity-section:not(#trophy-case-section) button').forEach((actBtn) => {
+        actBtn.addEventListener('click', () => {
+          totalStars += 20;
+          const gifBadge = document.getElementById('badge-gif');
+          if (gifBadge?.getAttribute('data-locked') === 'true') {
+            unlockBadge(gifBadge, 'bg-violet-pop', 'text-on-violet-pop', 'auto_awesome');
+            showTrophyToast('+20★ & Medaglia Regista GIF sbloccata!');
+          } else {
+            updateRewardUI();
+            showTrophyToast('+20★ guadagnate con questa attività!');
+          }
+        });
+      });
+
+      // Mac-style dock magnification
+      const dock = document.getElementById('mac-dock');
+      const items = Array.from(document.querySelectorAll('.dock-item'));
+      if (dock) {
+        dock.addEventListener('pointermove', (e) => {
+          items.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            const center = rect.left + rect.width / 2;
+            const dist = Math.abs(e.clientX - center);
+            const scale = Math.max(1, 1.32 - dist / 150);
+            const lift = (scale - 1) * -28;
+            item.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(2)})`;
+          });
+        });
+        dock.addEventListener('pointerleave', () => {
+          items.forEach((item) => { item.style.transform = 'translateY(0px) scale(1)'; });
+        });
+      }
+
+      // Raggio di luce neon viola 360° lento e fluido con inversione casuale
+      const rayNodes = Array.from(document.querySelectorAll('.cartoon-shadow, .cartoon-shadow-lg')).map((el, idx) => ({
+        el,
+        angle: (idx * 47) % 360,
+        dir: Math.random() > 0.5 ? 1 : -1,
+        speed: 22 + (idx % 4) * 5,
+        nextFlip: performance.now() + 5000 + Math.random() * 6000
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000);
+        lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          if (now >= item.nextFlip) {
+            item.dir *= -1;
+            item.nextFlip = now + 5000 + Math.random() * 6000;
+          }
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        requestAnimationFrame(tickNeonRays);
+      }
+    })();
+  </script>
+
+
+</body></html>

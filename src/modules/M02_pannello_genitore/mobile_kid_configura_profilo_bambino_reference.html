@@ -1,0 +1,348 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Configura Profilo Bambino</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow::after, .cartoon-shadow-lg::after {
+      content: ''; position: absolute; inset: -3px; border-radius: inherit; padding: 3px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 225deg, rgba(126, 34, 206, 0.65) 280deg, rgba(168, 85, 247, 0.85) 320deg, rgba(233, 213, 255, 0.9) 342deg, rgba(126, 34, 206, 0.65) 356deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.42)); z-index: 2;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; animation: none; }
+    @keyframes container-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.008); } }
+    @media (prefers-reduced-motion: reduce) {
+      .cartoon-shadow, .cartoon-shadow-lg { animation: none; }
+      .cartoon-shadow::after, .cartoon-shadow-lg::after { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- CONTEXTUAL HEADER (Settings Sub-page) -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Torna alle impostazioni" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-background leading-tight" data-design-text-token="headline-md">Profilo Bambino</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Personalizza nome, età e interessi</p>
+        </div>
+      </div>
+
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">
+        Protetto
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- LIVE PROFILE BADGE PREVIEW -->
+      <section class="cartoon-shadow-lg rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center gap-gutter-md">
+        <span id="profile-avatar-badge" class="w-16 h-16 shrink-0 rounded-xl bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center font-headline text-display-lg-mobile">
+          L
+        </span>
+        <div class="min-w-0">
+          <h2 id="profile-preview-name" class="font-headline text-headline-md text-on-sky-pop" data-design-text-token="headline-md">Leo</h2>
+          <p id="profile-preview-meta" class="font-body text-body-sm text-on-sky-pop" data-design-text-token="body-sm">9 anni · Fascia 8+ anni</p>
+        </div>
+      </section>
+
+      <!-- CHILD DETAILS FORM -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="child-name-input" class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Nome o Soprannome</label>
+          <input id="child-name-input" type="text" value="Leo" placeholder="Es. Leo, Giulia..." class="cartoon-shadow w-full px-gutter-md py-gutter-md rounded-lg bg-light-surface text-light-on-surface border-2 border-ink font-body text-body-md focus:ring-0 focus:border-light-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="child-age-input" class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Età</label>
+            <input id="child-age-input" type="number" min="3" max="14" value="9" class="cartoon-shadow w-full px-gutter-md py-gutter-md rounded-lg bg-light-surface text-light-on-surface border-2 border-ink font-mono text-mono-md tabular-nums focus:ring-0 focus:border-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Colore Badge</span>
+            <div class="flex items-center gap-gutter-xs pt-gutter-xs">
+              <button type="button" data-badge-bg="bg-amber-pop text-on-amber-pop" aria-label="Arancione" class="badge-color-opt w-10 h-10 rounded-full bg-amber-pop border-2 border-ink cursor-pointer"></button>
+              <button type="button" data-badge-bg="bg-emerald-pop text-on-emerald-pop" aria-label="Verde" class="badge-color-opt w-10 h-10 rounded-full bg-emerald-pop border-2 border-ink cursor-pointer"></button>
+              <button type="button" data-badge-bg="bg-cobalt-pop text-on-cobalt-pop" aria-label="Blu" class="badge-color-opt w-10 h-10 rounded-full bg-cobalt-pop border-2 border-ink cursor-pointer"></button>
+              <button type="button" data-badge-bg="bg-violet-pop text-on-violet-pop" aria-label="Viola" class="badge-color-opt w-10 h-10 rounded-full bg-violet-pop border-2 border-ink cursor-pointer"></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERSONALIZED INTERESTS -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Passioni Preferite</h2>
+        <div class="flex flex-wrap gap-gutter-sm">
+          <button type="button" class="interest-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Spazio &amp; Pianeti</span>
+          </button>
+          <button type="button" class="interest-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Dinosauri</span>
+          </button>
+          <button type="button" class="interest-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Disegno</span>
+          </button>
+          <button type="button" class="interest-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Musica</span>
+          </button>
+          <button type="button" class="interest-chip cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer">
+            <span data-design-text-token="label-sm">Calcio</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- DAILY SAFETY & LANGUAGE -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Sicurezza &amp; Limiti</h2>
+        <div class="cartoon-shadow rounded-xl bg-light-surface border-2 border-ink overflow-hidden">
+          <div class="flex items-center justify-between p-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-amber-pop" aria-hidden="true">timer</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Limite Giornaliero</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Tempo massimo di schermo al giorno</p>
+              </div>
+            </div>
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border-2 border-ink font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">60m</span>
+          </div>
+          <label class="flex items-center justify-between p-gutter-md border-t-2 border-ink cursor-pointer">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="material-symbols-outlined text-emerald-pop" aria-hidden="true">bedtime</span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pausa Notturna</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Blocca app dalle 21:00 alle 07:30</p>
+              </div>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- SAVE PROFILE CTA -->
+      <div class="pt-gutter-sm">
+        <button id="btn-save-child-profile" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="cartoon-shadow cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-sunny text-on-sunny border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">save</span>
+          <span id="save-profile-label" data-design-text-token="label-lg">Salva Profilo Bambino</span>
+        </button>
+      </div>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const nameInput = document.getElementById('child-name-input');
+      const ageInput = document.getElementById('child-age-input');
+      const badge = document.getElementById('profile-avatar-badge');
+      const previewName = document.getElementById('profile-preview-name');
+      const previewMeta = document.getElementById('profile-preview-meta');
+
+      function updatePreview() {
+        const name = (nameInput?.value || 'Leo').trim() || 'Leo';
+        const age = Math.max(3, Math.min(14, parseInt(ageInput?.value || '9', 10) || 9));
+        const band = age >= 8 ? 'Fascia 8+ anni' : 'Fascia < 8 anni';
+        if (previewName) previewName.textContent = name;
+        if (badge) badge.textContent = name.charAt(0).toUpperCase();
+        if (previewMeta) previewMeta.textContent = `${age} anni · ${band}`;
+      }
+
+      nameInput?.addEventListener('input', updatePreview);
+      ageInput?.addEventListener('input', updatePreview);
+
+      document.querySelectorAll('.badge-color-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const classes = btn.getAttribute('data-badge-bg') || 'bg-amber-pop text-on-amber-pop';
+          if (badge) {
+            badge.className = `w-16 h-16 shrink-0 rounded-xl ${classes} border-2 border-ink inline-flex items-center justify-center font-headline text-display-lg-mobile`;
+          }
+        });
+      });
+
+      document.querySelectorAll('.interest-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const active = chip.classList.contains('bg-sunny');
+          chip.classList.toggle('bg-sunny', !active);
+          chip.classList.toggle('text-on-sunny', !active);
+          chip.classList.toggle('bg-light-surface', active);
+          chip.classList.toggle('text-light-on-surface', active);
+        });
+      });
+
+      document.getElementById('btn-save-child-profile')?.addEventListener('click', () => {
+        const lbl = document.getElementById('save-profile-label');
+        if (lbl) {
+          lbl.textContent = 'Profilo Salvato!';
+          setTimeout(() => { lbl.textContent = 'Salva Profilo Bambino'; }, 1600);
+        }
+      });
+
+      const rayNodes = Array.from(document.querySelectorAll('.cartoon-shadow, .cartoon-shadow-lg')).map((el, idx) => ({
+        el, angle: (idx * 47) % 360, dir: Math.random() > 0.5 ? 1 : -1, speed: 22 + (idx % 4) * 5, nextFlip: performance.now() + 5000 + Math.random() * 6000
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000); lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          if (now >= item.nextFlip) { item.dir *= -1; item.nextFlip = now + 5000 + Math.random() * 6000; }
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tickNeonRays);
+    })();
+  </script>
+
+
+</body></html>
