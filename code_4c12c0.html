@@ -1,0 +1,1219 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Sfida Pit Stop F1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @view-transition { navigation: auto; }
+    .leo-avatar-transit {
+      view-transition-name: leo-avatar;
+      animation: avatar-spring-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes avatar-spring-in {
+      0% { transform: scale(0.65) translateY(-10px) rotate(-6deg); opacity: 0.4; }
+      70% { transform: scale(1.08) translateY(2px) rotate(2deg); opacity: 1; }
+      100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+    }
+    .btn-3d-dome {
+      position: relative;
+      background-image:
+        radial-gradient(85% 55% at 32% 12%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.12) 48%, transparent 74%),
+        linear-gradient(175deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.02) 100%);
+      box-shadow: 0 6px 0 #090D16, 0 12px 18px -4px rgba(9, 13, 22, 0.36), inset 0 3px 0 rgba(255, 255, 255, 0.68);
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .btn-3d-dome:active, .btn-3d-dome.is-pressed {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #090D16, 0 4px 8px -2px rgba(9, 13, 22, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+    }
+    .well-3d-recessed {
+      box-shadow: inset 0 5px 12px rgba(9, 13, 22, 0.28), inset 0 -3px 0 rgba(255, 255, 255, 0.18);
+    }
+    .arcade-pit-bg {
+      background-color: #0F172A;
+      background-image:
+        radial-gradient(circle at 50% 8%, rgba(239, 68, 68, 0.28) 0%, transparent 48%),
+        radial-gradient(circle at 18% 25%, rgba(250, 204, 21, 0.2) 0%, transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(56, 189, 248, 0.24) 0%, transparent 52%);
+    }
+    @keyframes win-pop-in {
+      0% { transform: scale(0.85) translateY(10px); opacity: 0; }
+      70% { transform: scale(1.03) translateY(-2px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .win-banner-anim {
+      animation: win-pop-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    .ferrari-3d-stage {
+      perspective: 900px;
+      transform-style: preserve-3d;
+    }
+    @keyframes ferrari-3d-emerge {
+      0% {
+        transform: perspective(700px) translateY(36px) translateZ(-120px) scale(0.45) rotateX(24deg) rotateY(-14deg);
+        opacity: 0;
+      }
+      65% {
+        transform: perspective(700px) translateY(-10px) translateZ(48px) scale(1.1) rotateX(-6deg) rotateY(5deg);
+        opacity: 1;
+      }
+      100% {
+        transform: perspective(700px) translateY(-4px) translateZ(36px) scale(1.04) rotateX(-4deg) rotateY(0deg);
+        opacity: 1;
+      }
+    }
+    @keyframes ferrari-3d-float {
+      0%, 100% {
+        transform: perspective(700px) translateY(-4px) translateZ(36px) scale(1.04) rotateX(-4deg) rotateY(-4deg);
+      }
+      50% {
+        transform: perspective(700px) translateY(-11px) translateZ(52px) scale(1.08) rotateX(3deg) rotateY(4deg);
+      }
+    }
+    .ferrari-3d-popout {
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 20px 18px rgba(9, 13, 22, 0.58)) drop-shadow(0 6px 0 rgba(185, 28, 28, 0.72));
+      animation:
+        ferrari-3d-emerge 620ms cubic-bezier(0.22, 1.4, 0.36, 1) both,
+        ferrari-3d-float 3.2s ease-in-out 620ms infinite;
+      will-change: transform;
+    }
+  </style>
+</head>
+<body class="min-h-[884px] arcade-pit-bg text-dark-on-background font-body flex justify-center relative overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="relative z-10 w-full max-w-[390px] min-h-[884px] flex flex-col px-page-margin py-gutter-lg gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header with Avatar Continuity -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <a href="../home-launcher/HomeLauncher.html" data-avatar-nav="true" aria-label="Torna alla Home" class="btn-3d-dome inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface text-ink border-[2.5px] border-ink shrink-0">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="leo-avatar-transit w-11 h-11 rounded-full bg-light-primary border-[2.5px] border-sunny shadow-[0_3px_0_#090D16] flex items-center justify-center shrink-0" title="Leo Avatar">
+          <svg viewBox="0 0 48 48" class="w-8 h-8" aria-hidden="true">
+            <rect x="11" y="6" width="26" height="36" rx="7" fill="#1D4ED8" stroke="#090D16" stroke-width="2.5"></rect>
+            <rect x="15" y="13" width="18" height="16" rx="4" fill="#38BDF8" stroke="#090D16" stroke-width="2"></rect>
+            <circle cx="20" cy="20" r="2.2" fill="#090D16"></circle>
+            <circle cx="28" cy="20" r="2.2" fill="#090D16"></circle>
+            <path d="M20 25 Q24 28 28 25" fill="none" stroke="#090D16" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <span class="inline-block font-body text-label-sm text-sunny" data-design-text-token="label-sm">SFIDA SETTIMANALE · F1</span>
+          <h1 class="font-headline text-headline-md text-light-surface leading-tight" data-design-text-token="headline-md">Pit Stop Arcade</h1>
+        </div>
+      </div>
+
+      <div class="btn-3d-dome inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-sunny text-on-sunny border-[2.5px] border-ink shrink-0">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+        <span id="pit-points" class="font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">850</span>
+      </div>
+    </header>
+
+    <!-- Pit Wall Telemetry Bar -->
+    <section class="well-3d-recessed rounded-xl bg-dark-surface border-[3px] border-sunny p-gutter-sm grid grid-cols-3 gap-gutter-xs text-center">
+      <div class="flex flex-col items-center">
+        <span class="font-body text-label-sm text-sky-pop" data-design-text-token="label-sm">TEMPO PIT</span>
+        <span id="pit-timer" class="font-mono text-headline-md text-sunny tabular-nums" data-design-text-token="headline-md">0.00s</span>
+      </div>
+      <div class="flex flex-col items-center border-x-2 border-dark-outline-variant">
+        <span class="font-body text-label-sm text-sky-pop" data-design-text-token="label-sm">GOMME</span>
+        <span id="pit-tires" class="font-mono text-headline-md text-emerald-pop tabular-nums" data-design-text-token="headline-md">0/4</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <span class="font-body text-label-sm text-sky-pop" data-design-text-token="label-sm">BENZINA</span>
+        <span id="pit-fuel" class="font-mono text-headline-md text-light-surface tabular-nums" data-design-text-token="headline-md">0%</span>
+      </div>
+    </section>
+
+    <!-- Seamless Pit Lane Cabinet & Controls -->
+    <div class="flex-1 flex flex-col gap-0">
+      <main class="well-3d-recessed flex-1 rounded-t-xl rounded-b-none bg-dark-surface-container-low border-[3px] border-b-0 border-sunny p-gutter-sm flex flex-col gap-gutter-sm">
+        <!-- Gantry Light & Status Strip -->
+        <div class="flex items-center justify-between gap-2 px-gutter-xs">
+          <span id="pit-status" class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-surface truncate" data-design-text-token="label-sm">
+            <span id="gantry-led" class="w-3 h-3 rounded-full bg-amber-pop border border-ink shrink-0"></span>
+            Cambia gomme, fai benzina e dai acqua!
+          </span>
+          <span id="pit-best" class="px-2 py-0.5 rounded-full bg-ink border border-dark-outline-variant font-mono text-[11px] text-sunny tabular-nums shrink-0">
+            RECORD: 4.50s
+          </span>
+        </div>
+
+        <!-- Interactive F1 Pit Box Canvas -->
+        <div class="relative w-full flex-1 flex flex-col">
+          <canvas id="pit-canvas" width="340" height="360" class="w-full flex-1 min-h-[340px] rounded-lg border-[2.5px] border-sky-pop bg-ink block cursor-pointer"></canvas>
+        </div>
+
+        <!-- Quick Tire Status Pills -->
+        <div class="grid grid-cols-4 gap-1.5" aria-label="Stato delle 4 gomme">
+          <button type="button" data-tire-idx="0" class="tire-pill px-2 py-1 rounded-lg bg-dark-surface border-2 border-ink font-mono text-[11px] text-light-surface flex items-center justify-between cursor-pointer">
+            <span>AS</span><span class="tire-badge text-sunny">0/3</span>
+          </button>
+          <button type="button" data-tire-idx="1" class="tire-pill px-2 py-1 rounded-lg bg-dark-surface border-2 border-ink font-mono text-[11px] text-light-surface flex items-center justify-between cursor-pointer">
+            <span>AD</span><span class="tire-badge text-sunny">0/3</span>
+          </button>
+          <button type="button" data-tire-idx="2" class="tire-pill px-2 py-1 rounded-lg bg-dark-surface border-2 border-ink font-mono text-[11px] text-light-surface flex items-center justify-between cursor-pointer">
+            <span>PS</span><span class="tire-badge text-sunny">0/3</span>
+          </button>
+          <button type="button" data-tire-idx="3" class="tire-pill px-2 py-1 rounded-lg bg-dark-surface border-2 border-ink font-mono text-[11px] text-light-surface flex items-center justify-between cursor-pointer">
+            <span>PD</span><span class="tire-badge text-sunny">0/3</span>
+          </button>
+        </div>
+
+        <!-- Win Banner -->
+        <div id="pit-win-banner" hidden class="w-full rounded-lg bg-sunny text-on-sunny border-[2.5px] border-ink p-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div>
+            <p class="font-headline text-headline-sm" data-design-text-token="headline-sm">Pit Stop Lampo!</p>
+            <p id="pit-win-sub" class="font-body text-body-sm" data-design-text-token="body-sm">+150 punti aggiunti al profilo</p>
+          </div>
+          <a href="../home-launcher/HomeLauncher.html?win=pitstop" data-avatar-nav="true" class="btn-3d-dome px-4 py-2 rounded-full bg-light-primary text-light-on-primary border-2 border-ink font-label text-label-lg shrink-0">
+            <span data-design-text-token="label-lg">Ritira</span>
+          </a>
+        </div>
+      </main>
+
+      <!-- Tactile 4-Button Pit Crew Control Deck -->
+      <footer class="rounded-b-xl bg-dark-surface border-[3px] border-sunny border-t-2 p-gutter-xs grid grid-cols-4 gap-1.5 shadow-[inset_0_3px_0_rgba(255,255,255,0.16)]">
+        <button id="btn-pit-tire" type="button" class="btn-3d-dome min-h-14 rounded-lg bg-light-primary text-light-on-primary border-[2.5px] border-ink flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">tire_repair</span>
+          <span class="font-label text-[10px]">GOMMA</span>
+        </button>
+
+        <button id="btn-pit-fuel" type="button" class="btn-3d-dome min-h-14 rounded-lg bg-sunny text-on-sunny border-[2.5px] border-ink flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_gas_station</span>
+          <span class="font-label text-[10px]">BENZINA</span>
+        </button>
+
+        <button id="btn-pit-water" type="button" class="btn-3d-dome min-h-14 rounded-lg bg-sky-pop text-ink border-[2.5px] border-ink flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none">
+          <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+          <span id="btn-water-label" class="font-label text-[10px]">ACQUA</span>
+        </button>
+
+        <button id="btn-pit-go" type="button" class="btn-3d-dome min-h-14 rounded-lg bg-emerald-pop text-ink border-[2.5px] border-ink flex flex-col items-center justify-center gap-0.5 cursor-pointer select-none">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">flag</span>
+          <span id="btn-go-label" class="font-label text-[10px]">VIA!</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Celebratory Winner's Pop-Up Modal -->
+  <div id="pit-win-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pit-modal-title" class="ferrari-3d-stage fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-page-margin pt-16">
+    <div class="win-banner-anim relative w-full max-w-[340px] rounded-xl bg-light-surface border-[3.5px] border-ink shadow-[0_12px_0_#090D16] px-gutter-lg pb-gutter-lg pt-20 flex flex-col items-center text-center gap-gutter-md">
+      <!-- 3D Emerging Ferrari Emblem (Background Removed) -->
+      <div class="ferrari-3d-stage absolute -top-24 left-1/2 -translate-x-1/2 w-44 pointer-events-none select-none flex items-center justify-center">
+        <div class="absolute inset-x-4 top-6 bottom-6 rounded-full bg-sunny/40 blur-xl" aria-hidden="true"></div>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBZmOaaaouCWzV34HNKoJFBYOg1x1CxKP64PMImpu1qCGA8BqqM7HgSJ1MlbMdE2D_V6oQDaxipXdGbP0VGSRaot2K8bPes_Ov3Fl_fdqqELRymvcIH5697ihkWBUPpjTZzI5To0ulTAr3p3ra0XzifRVPFXrGAXDymP-VDMln--amevBkj3LCa9DfMa_RAwyD4JNX31WuKrhmJjUaWHWiaJqUpeQBus0gz423smeoI5xtgsGAvruiKIgOyfv39Qw" alt="Scuderia Ferrari 3D Winner Emblem" class="ferrari-3d-popout relative w-40 h-auto object-contain">
+      </div>
+      <div class="flex flex-col gap-1 mt-6">
+        <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">SCUDERIA FERRARI · VITTORIA!</span>
+        <h2 id="pit-modal-title" class="font-headline text-headline-lg text-ink leading-tight">Ferrari, you are the winner</h2>
+        <p id="pit-modal-time" class="font-mono text-headline-md text-emerald-pop tabular-nums">Tempo: 3.80s</p>
+        <p class="font-body text-body-sm text-light-on-surface-variant">Gomme, rifornimento e acqua completati! +150 punti sbloccati.</p>
+      </div>
+      <div class="w-full grid grid-cols-2 gap-gutter-sm">
+        <button id="btn-pit-replay" type="button" class="btn-3d-dome py-2.5 px-3 rounded-full bg-light-surface-container text-ink border-[2.5px] border-ink font-label text-label-lg cursor-pointer">
+          Riprova
+        </button>
+        <a href="../home-launcher/HomeLauncher.html?win=pitstop" data-avatar-nav="true" class="btn-3d-dome py-2.5 px-3 rounded-full bg-sunny text-on-sunny border-[2.5px] border-ink font-label text-label-lg inline-flex items-center justify-center">
+          Ritira +150
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('pit-canvas');
+      const ctx = canvas.getContext('2d');
+      const timerEl = document.getElementById('pit-timer');
+      const tiresEl = document.getElementById('pit-tires');
+      const fuelEl = document.getElementById('pit-fuel');
+      const statusEl = document.getElementById('pit-status');
+      const gantryLed = document.getElementById('gantry-led');
+      const winBanner = document.getElementById('pit-win-banner');
+      const winSub = document.getElementById('pit-win-sub');
+      const pointsEl = document.getElementById('pit-points');
+      const btnGoLabel = document.getElementById('btn-go-label');
+      const btnWaterLabel = document.getElementById('btn-water-label');
+      const tirePills = document.querySelectorAll('.tire-pill');
+
+      // 4 F1 Tires in 3/4 Isometric coordinates (car stops at center-right before mechanic)
+      // Isometric axis: forward-right (+0.85, -0.45), right-down (+0.85, +0.45)
+      const tires = [
+        { id: 0, label: 'AS', x: 188, y: 158, steps: 0, done: false, pulse: 0 }, // Front-Left (far)
+        { id: 1, label: 'AD', x: 244, y: 196, steps: 0, done: false, pulse: 0 }, // Front-Right (near)
+        { id: 2, label: 'PS', x: 102, y: 204, steps: 0, done: false, pulse: 0 }, // Rear-Left (far)
+        { id: 3, label: 'PD', x: 158, y: 242, steps: 0, done: false, pulse: 0 }  // Rear-Right (near)
+      ];
+
+      let fuel = 0; // 0..100
+      let waterGiven = false;
+      let waterAnim = 0; // 0..1 handoff progress
+      let fuelingHeld = false;
+      let startTime = null;
+      let elapsedMs = 0;
+      let carSlideProgress = 0; // 0 -> 1 entry slide, >1 launch exit
+      let carLaunching = false;
+      let won = false;
+      let sparks = [];
+      let callouts = [];
+
+      // Web Audio API F1 Pit Stop Synthesizer
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      let audioCtx = null;
+      function getAudio() {
+        if (!AudioCtx) return null;
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        return audioCtx;
+      }
+
+      function playPitSfx(kind) {
+        const ac = getAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        if (kind === 'gun') {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(340, now);
+          osc.frequency.exponentialRampToValueAtTime(720, now + 0.06);
+          g.gain.setValueAtTime(0.14, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.09);
+        } else if (kind === 'lock') {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(1160, now + 0.09);
+          g.gain.setValueAtTime(0.18, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.13);
+        } else if (kind === 'fuel') {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(260 + fuel * 3.5, now);
+          g.gain.setValueAtTime(0.07, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.08);
+        } else if (kind === 'water') {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
+          g.gain.setValueAtTime(0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.17);
+        } else if (kind === 'launch') {
+          const osc = ac.createOscillator();
+          const g = ac.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(920, now + 0.45);
+          g.gain.setValueAtTime(0.22, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+          osc.connect(g).connect(ac.destination);
+          osc.start(now); osc.stop(now + 0.52);
+        }
+      }
+
+      function spawnSparks(x, y, color) {
+        for (let i = 0; i < 10; i++) {
+          const a = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+          const spd = 1.8 + Math.random() * 2.8;
+          sparks.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 16, color: color || '#FACC15' });
+        }
+      }
+
+      function spawnCallout(text, x, y, color) {
+        callouts.push({ text, x, y, color: color || '#FACC15', life: 36 });
+      }
+
+      function ensureTimerStarted() {
+        if (!startTime && !won) startTime = performance.now();
+      }
+
+      function updateTirePills() {
+        let doneCount = 0;
+        tires.forEach((t, i) => {
+          if (t.done) doneCount++;
+          const pill = tirePills[i];
+          const badge = pill.querySelector('.tire-badge');
+          if (t.done) {
+            badge.textContent = 'OK!';
+            badge.className = 'tire-badge text-emerald-pop font-bold';
+            pill.classList.add('border-emerald-pop');
+          } else {
+            badge.textContent = t.steps + '/3';
+            badge.className = 'tire-badge text-sunny';
+            pill.classList.remove('border-emerald-pop');
+          }
+        });
+        tiresEl.textContent = doneCount + '/4';
+        checkReadyState();
+      }
+
+      function checkReadyState() {
+        const allTires = tires.every(t => t.done);
+        if (allTires && fuel >= 100 && waterGiven && !won && !carLaunching) {
+          gantryLed.className = 'w-3 h-3 rounded-full bg-emerald-pop border border-ink shrink-0 animate-pulse';
+          statusEl.lastChild.textContent = ' SEMAFORO VERDE! Premi VIA!';
+        }
+      }
+
+      function serviceTire(idx) {
+        if (won || carLaunching || carSlideProgress < 0.95) return;
+        const t = tires[idx];
+        if (!t || t.done) return;
+        ensureTimerStarted();
+        t.steps += 1;
+        t.pulse = 1;
+        spawnSparks(t.x, t.y, t.steps >= 3 ? '#10B981' : '#FACC15');
+        if (t.steps >= 3) {
+          t.done = true;
+          playPitSfx('lock');
+          spawnCallout('SOFT OK!', t.x, t.y - 22, '#10B981');
+        } else {
+          playPitSfx('gun');
+          spawnCallout('ZZZT!', t.x, t.y - 18, '#FACC15');
+        }
+        updateTirePills();
+      }
+
+      function serviceNextTire() {
+        const next = tires.find(t => !t.done);
+        if (next) serviceTire(next.id);
+      }
+
+      function pumpFuel(amount) {
+        if (won || carLaunching || fuel >= 100 || carSlideProgress < 0.95) return;
+        ensureTimerStarted();
+        fuel = Math.min(100, fuel + amount);
+        fuelEl.textContent = Math.floor(fuel) + '%';
+        if (Math.random() < 0.35) playPitSfx('fuel');
+        if (fuel >= 100) {
+          spawnCallout('PIENO 100%!', 172, 162, '#38BDF8');
+          playPitSfx('lock');
+          checkReadyState();
+        }
+      }
+
+      function giveWaterToDriver() {
+        if (won || carLaunching || waterGiven || carSlideProgress < 0.95) return;
+        ensureTimerStarted();
+        waterGiven = true;
+        waterAnim = 1;
+        btnWaterLabel.textContent = 'OK!';
+        playPitSfx('water');
+        spawnSparks(194, 178, '#38BDF8');
+        spawnCallout('ACQUA OK! 💧', 194, 148, '#38BDF8');
+        checkReadyState();
+      }
+
+      function triggerLaunch() {
+        if (carLaunching) return;
+        if (won) {
+          tires.forEach(t => { t.steps = 0; t.done = false; t.pulse = 0; });
+          fuel = 0;
+          waterGiven = false;
+          waterAnim = 0;
+          btnWaterLabel.textContent = 'ACQUA';
+          fuelEl.textContent = '0%';
+          startTime = null;
+          elapsedMs = 0;
+          timerEl.textContent = '0.00s';
+          carSlideProgress = 0;
+          won = false;
+          winBanner.hidden = true;
+          btnGoLabel.textContent = 'VIA!';
+          gantryLed.className = 'w-3 h-3 rounded-full bg-amber-pop border border-ink shrink-0';
+          statusEl.lastChild.textContent = ' Cambia gomme, fai benzina e dai acqua!';
+          updateTirePills();
+          return;
+        }
+        const allTires = tires.every(t => t.done);
+        if (!allTires || fuel < 100 || !waterGiven) {
+          spawnCallout('GOMME + BENZINA + ACQUA!', 170, 56, '#EF4444');
+          return;
+        }
+        carLaunching = true;
+        playPitSfx('launch');
+        spawnSparks(90, 250, '#FACC15');
+        spawnCallout('VIA!!', 170, 86, '#10B981');
+      }
+
+      function drawIsoWheel(x, y, done, steps, pulse) {
+        const sc = 1 + pulse * 0.14;
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(sc, sc);
+        // 3D Tire Shadow
+        ctx.fillStyle = 'rgba(9, 13, 22, 0.45)';
+        ctx.beginPath(); ctx.ellipse(2, 8, 16, 8, -0.35, 0, Math.PI * 2); ctx.fill();
+        // 3D Tire Cylinder Sidewall
+        ctx.fillStyle = '#0F172A';
+        ctx.strokeStyle = done ? '#10B981' : '#FACC15';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 15, 11, -0.42, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        // Pirelli Soft Red Ring when swapped
+        ctx.strokeStyle = done ? '#DC0000' : '#64748B';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 10, 7, -0.42, 0, Math.PI * 2);
+        ctx.stroke();
+        // Wheel Hub & Golden Nut
+        ctx.fillStyle = done ? '#10B981' : '#FACC15';
+        ctx.beginPath(); ctx.arc(0, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+        if (!done) {
+          ctx.fillStyle = '#FACC15';
+          ctx.font = 'bold 8px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(steps + '/3', 0, -14);
+        }
+        ctx.restore();
+      }
+
+      function drawPitScene() {
+        const w = canvas.width, h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Three-Quarters Isometric Landscape Pit Lane & Ferrari Garage Backdrop
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 120);
+        skyGrad.addColorStop(0, '#0F172A');
+        skyGrad.addColorStop(1, '#1E293B');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Ferrari Pit Garage Wall (Upper-Left Isometric Perspective)
+        ctx.fillStyle = '#7F1D1D';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 72);
+        ctx.lineTo(w, 18);
+        ctx.lineTo(w, 96);
+        ctx.lineTo(0, 162);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Garage Bay Door & Scuderia Ferrari Signboard
+        ctx.fillStyle = '#1E293B';
+        ctx.beginPath();
+        ctx.moveTo(32, 92);
+        ctx.lineTo(192, 62);
+        ctx.lineTo(192, 124);
+        ctx.lineTo(32, 154);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        ctx.save();
+        ctx.translate(114, 72);
+        ctx.rotate(-0.18);
+        ctx.fillStyle = '#DC0000';
+        ctx.fillRect(-52, -10, 104, 18);
+        ctx.strokeRect(-52, -10, 104, 18);
+        ctx.fillStyle = '#FACC15';
+        ctx.font = 'bold 9px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SCUDERIA FERRARI', 0, 2);
+        ctx.restore();
+
+        // Overhead Pit Gantry Light Rig
+        const allDone = tires.every(t => t.done) && fuel >= 100 && waterGiven;
+        ctx.fillStyle = '#0F172A';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(212, 14, 114, 24, 7); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = allDone ? '#10B981' : '#EF4444';
+        ctx.beginPath(); ctx.arc(236, 26, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = allDone ? '#10B981' : '#FACC15';
+        ctx.beginPath(); ctx.arc(269, 26, 6, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = allDone ? '#10B981' : '#EF4444';
+        ctx.beginPath(); ctx.arc(302, 26, 6, 0, Math.PI * 2); ctx.fill();
+
+        // Isometric Asphalt Pit Lane Floor
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.moveTo(0, 162);
+        ctx.lineTo(w, 96);
+        ctx.lineTo(w, h);
+        ctx.lineTo(0, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Isometric Red & White FIA Kerb Strip along Pit Wall
+        for (let k = 0; k < 10; k++) {
+          const kx0 = k * 36;
+          const ky0 = 162 - k * 6.5;
+          ctx.fillStyle = k % 2 === 0 ? '#DC0000' : '#FFFFFF';
+          ctx.beginPath();
+          ctx.moveTo(kx0, ky0);
+          ctx.lineTo(kx0 + 36, ky0 - 6.5);
+          ctx.lineTo(kx0 + 36, ky0 + 3.5);
+          ctx.lineTo(kx0, ky0 + 10);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Isometric Yellow Pit Box Markings
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(58, 224);
+        ctx.lineTo(254, 152);
+        ctx.lineTo(316, 198);
+        ctx.lineTo(120, 276);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Car Entry & Launch Motion along Isometric Pit Axis (+0.88, -0.34)
+        if (!carLaunching && carSlideProgress < 1) {
+          carSlideProgress = Math.min(1, carSlideProgress + 0.045);
+        }
+        if (carLaunching) {
+          carSlideProgress += 0.065;
+          if (carSlideProgress > 2.4) {
+            carLaunching = false;
+            won = true;
+            const sec = (elapsedMs / 1000).toFixed(2);
+            winSub.textContent = 'Tempo Pit: ' + sec + 's · +150 punti!';
+            pointsEl.textContent = '1000';
+            btnGoLabel.textContent = 'NUOVO';
+            winBanner.hidden = false;
+            winBanner.classList.add('win-banner-anim');
+            const winModal = document.getElementById('pit-win-modal');
+            const modalTime = document.getElementById('pit-modal-time');
+            if (modalTime) modalTime.textContent = 'Tempo: ' + sec + 's';
+            if (winModal) winModal.hidden = false;
+            try { localStorage.setItem('mobile_kid_pitstop_win', '1'); } catch (e) {}
+          }
+        }
+
+        const slideDelta = (carSlideProgress - 1);
+        const carShiftX = slideDelta * 260;
+        const carShiftY = slideDelta * -102;
+
+        // Update live stopwatch
+        if (startTime && !carLaunching && !won) {
+          elapsedMs = performance.now() - startTime;
+          timerEl.textContent = (elapsedMs / 1000).toFixed(2) + 's';
+        }
+        if (fuelingHeld && !won && !carLaunching) {
+          pumpFuel(1.8);
+        }
+        if (waterAnim > 0) {
+          waterAnim = Math.max(0, waterAnim - 0.025);
+        }
+
+        // 2. 3D Isometric Scuderia Ferrari F1 Car (Sculpted Aero Curves, Carbon Texture & Metallic Rosso Corsa)
+        ctx.save();
+        ctx.translate(carShiftX, carShiftY);
+
+        // Multi-layered Soft Ground Drop Shadow under F1 Chassis & Aero Wings
+        ctx.fillStyle = 'rgba(9, 13, 22, 0.52)';
+        ctx.beginPath();
+        ctx.moveTo(74, 232);
+        ctx.quadraticCurveTo(165, 194, 258, 164);
+        ctx.lineTo(298, 184);
+        ctx.quadraticCurveTo(212, 234, 114, 268);
+        ctx.closePath();
+        ctx.fill();
+
+        // Far-side wheels (AS & PS) rendered behind chassis with yellow Brembo calipers
+        drawIsoWheel(tires[0].x, tires[0].y, tires[0].done, tires[0].steps, tires[0].pulse);
+        drawIsoWheel(tires[2].x, tires[2].y, tires[2].done, tires[2].steps, tires[2].pulse);
+
+        // Carbon-Fiber Underfloor, Venturi Tunnels & Bargeboards
+        const carbonGrad = ctx.createLinearGradient(92, 212, 254, 186);
+        carbonGrad.addColorStop(0, '#090D16');
+        carbonGrad.addColorStop(0.5, '#1E293B');
+        carbonGrad.addColorStop(1, '#0F172A');
+        ctx.fillStyle = carbonGrad;
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(90, 212);
+        ctx.quadraticCurveTo(162, 180, 236, 158);
+        ctx.lineTo(256, 184);
+        ctx.quadraticCurveTo(186, 218, 114, 240);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Subtle Carbon-Weave Diagonal Texture Lines on Floor Edge
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+        ctx.lineWidth = 1;
+        for (let cw = 0; cw < 12; cw++) {
+          const cx0 = 114 + cw * 11;
+          const cy0 = 236 - cw * 4.2;
+          ctx.beginPath(); ctx.moveTo(cx0, cy0); ctx.lineTo(cx0 + 6, cy0 - 6); ctx.stroke();
+        }
+
+        // Curved DRS Rear Wing with Swan-Neck Pylon & FERRARI Yellow Branding
+        ctx.fillStyle = '#0F172A';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2;
+        // Endplates
+        ctx.beginPath();
+        ctx.moveTo(74, 184);
+        ctx.quadraticCurveTo(94, 174, 114, 170);
+        ctx.lineTo(124, 198);
+        ctx.quadraticCurveTo(104, 206, 84, 212);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Glossy Rosso Corsa Upper DRS Flap
+        const rearWingGrad = ctx.createLinearGradient(78, 178, 122, 176);
+        rearWingGrad.addColorStop(0, '#991B1B');
+        rearWingGrad.addColorStop(0.5, '#DC0000');
+        rearWingGrad.addColorStop(1, '#EF4444');
+        ctx.fillStyle = rearWingGrad;
+        ctx.beginPath();
+        ctx.moveTo(76, 179);
+        ctx.quadraticCurveTo(96, 169, 116, 164);
+        ctx.lineTo(122, 177);
+        ctx.quadraticCurveTo(102, 184, 82, 191);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.save();
+        ctx.translate(99, 182);
+        ctx.rotate(-0.34);
+        ctx.fillStyle = '#FACC15';
+        ctx.font = 'bold 7.5px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('FERRARI', 0, 2);
+        ctx.restore();
+
+        // Sculpted Aerodynamic Monocoque, Coke-Bottle Rear, Undercut Sidepods & Tapered Nosecone
+        const bodyGrad = ctx.createLinearGradient(104, 166, 266, 224);
+        bodyGrad.addColorStop(0, '#991B1B');
+        bodyGrad.addColorStop(0.28, '#DC0000');
+        bodyGrad.addColorStop(0.55, '#EF4444');
+        bodyGrad.addColorStop(0.78, '#DC0000');
+        bodyGrad.addColorStop(1, '#7F1D1D');
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(104, 206); // Rear engine cover tail
+        ctx.bezierCurveTo(130, 188, 152, 174, 174, 170); // Shark-fin engine spine
+        ctx.bezierCurveTo(196, 166, 214, 166, 232, 164); // Cockpit cowl
+        ctx.bezierCurveTo(254, 160, 272, 158, 282, 162); // Tapered F1 nosecone tip
+        ctx.quadraticCurveTo(288, 168, 282, 175); // Rounded nose tip
+        ctx.bezierCurveTo(264, 184, 246, 192, 232, 198); // Right sidepod undercut inlet
+        ctx.bezierCurveTo(204, 212, 178, 224, 156, 226); // Sculpted sidepod waist
+        ctx.quadraticCurveTo(132, 228, 114, 226); // Coke-bottle rear taper
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Glossy Clearcoat Specular Highlight Ribbon along Upper Spine & Sidepod Shoulder
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(148, 182);
+        ctx.bezierCurveTo(188, 170, 232, 166, 274, 164);
+        ctx.stroke();
+
+        // Sidepod Cooling Louvers & Dark Undercut Intake Shadow
+        ctx.fillStyle = '#090D16';
+        ctx.beginPath();
+        ctx.ellipse(222, 194, 9, 4.5, -0.42, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(9, 13, 22, 0.45)';
+        ctx.lineWidth = 1.3;
+        for (let lv = 0; lv < 4; lv++) {
+          const lx = 158 + lv * 10;
+          const ly = 200 - lv * 3.8;
+          ctx.beginPath(); ctx.moveTo(lx, ly); ctx.lineTo(lx + 5, ly + 4); ctx.stroke();
+        }
+
+        // Authentic White & Modena Yellow Sidepod Livery Curves
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(134, 214);
+        ctx.bezierCurveTo(166, 204, 196, 192, 224, 180);
+        ctx.stroke();
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(138, 218);
+        ctx.bezierCurveTo(170, 208, 200, 196, 228, 184);
+        ctx.stroke();
+
+        // Multi-Element Curved Front Wing (3 Stacked Aero Flaps + Endplates)
+        const fwGrad = ctx.createLinearGradient(252, 142, 298, 184);
+        fwGrad.addColorStop(0, '#B91C1C');
+        fwGrad.addColorStop(0.5, '#DC0000');
+        fwGrad.addColorStop(1, '#EF4444');
+        ctx.fillStyle = fwGrad;
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(256, 140);
+        ctx.quadraticCurveTo(280, 148, 300, 160);
+        ctx.lineTo(293, 185);
+        ctx.quadraticCurveTo(270, 178, 248, 166);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Stacked aero flap seams + Modena yellow leading stripe
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(254, 149); ctx.quadraticCurveTo(276, 157, 296, 168); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(251, 157); ctx.quadraticCurveTo(273, 165, 294, 176); ctx.stroke();
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.moveTo(258, 144); ctx.quadraticCurveTo(278, 151, 296, 161); ctx.lineTo(293, 166); ctx.quadraticCurveTo(274, 156, 255, 149); ctx.closePath();
+        ctx.fill();
+
+        // Scuderia Ferrari Yellow Shield & #16 on Sculpted Nosecone
+        ctx.fillStyle = '#FACC15';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(244, 164); ctx.lineTo(253, 164); ctx.lineTo(252, 171); ctx.lineTo(248.5, 174); ctx.lineTo(245, 171); ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 8.5px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('16', 266, 169);
+
+        // Airbox / T-Cam, Carbon Mirrors & Open Cockpit with Halo + Leo Ferrari Helmet
+        ctx.fillStyle = '#0F172A';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 1.8;
+        // T-Cam above airbox
+        ctx.fillRect(178, 156, 2.5, 12);
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(173, 154, 12, 3.5);
+        // Cockpit tub
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.ellipse(188, 182, 15.5, 9, -0.36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Leo Driver Helmet inside Cockpit
+        ctx.fillStyle = '#DC0000';
+        ctx.beginPath(); ctx.arc(190, 177, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(188, 169, 4, 14);
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath(); ctx.roundRect(187, 173, 10, 5, 2); ctx.fill(); ctx.stroke();
+        // Carbon Halo safety hoop with specular edge
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 3.4;
+        ctx.beginPath(); ctx.moveTo(176, 181); ctx.quadraticCurveTo(194, 162, 208, 177); ctx.stroke();
+        ctx.strokeStyle = '#475569';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(178, 180); ctx.quadraticCurveTo(194, 163, 206, 176); ctx.stroke();
+
+        // Near-side wheels (AD & PD) rendered in front of chassis
+        tires.forEach(t => { if (t.pulse > 0) t.pulse = Math.max(0, t.pulse - 0.08); });
+        drawIsoWheel(tires[1].x, tires[1].y, tires[1].done, tires[1].steps, tires[1].pulse);
+        drawIsoWheel(tires[3].x, tires[3].y, tires[3].done, tires[3].steps, tires[3].pulse);
+
+        ctx.restore();
+
+        // 3. 3D Mechanic Avatar standing beside the Pit Box (in front of Ferrari cockpit)
+        const mechX = 216, mechY = 266;
+        ctx.save();
+        ctx.translate(mechX, mechY);
+        // Mechanic shadow
+        ctx.fillStyle = 'rgba(9, 13, 22, 0.45)';
+        ctx.beginPath(); ctx.ellipse(0, 26, 16, 6, 0, 0, Math.PI * 2); ctx.fill();
+        // Mechanic Ferrari-Red Pit Suit
+        ctx.fillStyle = '#DC0000';
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2.2;
+        ctx.beginPath(); ctx.roundRect(-12, -8, 24, 32, 6); ctx.fill(); ctx.stroke();
+        // Yellow pit crew belt & stripe
+        ctx.fillStyle = '#FACC15';
+        ctx.fillRect(-11, 8, 22, 4);
+        // Mechanic arm reaching toward driver with Water Bottle or Wrench
+        ctx.strokeStyle = '#DC0000';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-10, -2);
+        ctx.lineTo(waterGiven ? -24 : -20, waterGiven ? -24 : -10);
+        ctx.stroke();
+        // Water Bottle in hand (glowing cyan when handing water to driver)
+        if (waterAnim > 0 || !waterGiven) {
+          ctx.fillStyle = '#38BDF8';
+          ctx.strokeStyle = '#090D16';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.roundRect(waterGiven ? -30 : -26, waterGiven ? -34 : -18, 8, 13, 3);
+          ctx.fill(); ctx.stroke();
+        }
+        // Mechanic Pit Helmet
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath(); ctx.arc(0, -18, 11, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#0F172A';
+        ctx.beginPath(); ctx.roundRect(-8, -21, 14, 6, 2); ctx.fill();
+        ctx.restore();
+
+        // 4. Fuel Rig & Animated Hose connecting to Ferrari Sidepod when fueling
+        ctx.fillStyle = '#0F172A';
+        ctx.strokeStyle = '#38BDF8';
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(14, 188, 24, 116, 6); ctx.fill(); ctx.stroke();
+        const fillH = Math.round((fuel / 100) * 104);
+        ctx.fillStyle = fuel >= 100 ? '#10B981' : '#FACC15';
+        ctx.beginPath(); ctx.roundRect(18, 298 - fillH, 16, fillH, 3); ctx.fill();
+        if (fuelingHeld && !won && !carLaunching) {
+          ctx.strokeStyle = '#FACC15';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(38, 224);
+          ctx.quadraticCurveTo(96, 250, 168, 206);
+          ctx.stroke();
+        }
+
+        // Sparks & Callouts
+        sparks = sparks.filter(s => s.life > 0);
+        sparks.forEach(s => {
+          s.x += s.vx; s.y += s.vy; s.life -= 1;
+          ctx.fillStyle = s.color;
+          ctx.beginPath(); ctx.arc(s.x, s.y, 2.5, 0, Math.PI * 2); ctx.fill();
+        });
+        callouts = callouts.filter(c => c.life > 0);
+        callouts.forEach(c => {
+          c.y -= 0.7; c.life -= 1;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, c.life / 12);
+          ctx.font = 'bold 12px Fredoka, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.strokeStyle = '#090D16';
+          ctx.lineWidth = 3;
+          ctx.strokeText(c.text, c.x, c.y);
+          ctx.fillStyle = c.color;
+          ctx.fillText(c.text, c.x, c.y);
+          ctx.restore();
+        });
+
+        requestAnimationFrame(drawPitScene);
+      }
+
+      // Direct Canvas Tap on Isometric 3D Wheels, Mechanic/Driver (Water), or Fuel Rig
+      canvas.addEventListener('pointerdown', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const cx = ((e.clientX - rect.left) / rect.width) * canvas.width;
+        const cy = ((e.clientY - rect.top) / rect.height) * canvas.height;
+        let hitTire = false;
+        tires.forEach(t => {
+          if (Math.hypot(cx - t.x, cy - t.y) < 26) {
+            serviceTire(t.id);
+            hitTire = true;
+          }
+        });
+        if (!hitTire) {
+          if (cx > 180 && cy > 225) {
+            giveWaterToDriver();
+          } else if (cx < 80 && cy > 170) {
+            fuelingHeld = true;
+            pumpFuel(14);
+          }
+        }
+      });
+      window.addEventListener('pointerup', () => { fuelingHeld = false; });
+
+      // Quick Tire Pills
+      tirePills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          serviceTire(parseInt(pill.getAttribute('data-tire-idx'), 10));
+        });
+      });
+
+      // Footer Arcade Buttons
+      document.getElementById('btn-pit-tire').addEventListener('click', serviceNextTire);
+      const btnFuel = document.getElementById('btn-pit-fuel');
+      btnFuel.addEventListener('pointerdown', () => { fuelingHeld = true; pumpFuel(14); });
+      btnFuel.addEventListener('pointerup', () => { fuelingHeld = false; });
+      btnFuel.addEventListener('pointerleave', () => { fuelingHeld = false; });
+      document.getElementById('btn-pit-water').addEventListener('click', giveWaterToDriver);
+      document.getElementById('btn-pit-go').addEventListener('click', triggerLaunch);
+      document.getElementById('btn-pit-replay').addEventListener('click', () => {
+        document.getElementById('pit-win-modal').hidden = true;
+        triggerLaunch();
+      });
+
+      updateTirePills();
+      drawPitScene();
+    })();
+  </script>
+
+
+
+<!-- GLOBAL THIN NAVIGATOR BAR WITH 80S RETRO MICROPHONE -->
+<aside id="global-navigator-shell" aria-label="Navigator globale" class="fixed right-0 top-[460px] z-30 flex items-center">
+  <button id="btn-global-navigator" type="button" aria-label="Navigator — Attiva comandi vocali" aria-expanded="false" title="Tocca per espandere i comandi vocali" class="cartoon-shadow relative overflow-hidden px-2 py-1.5 rounded-l-full bg-sunny text-on-sunny border-2 border-r-0 border-ink inline-flex items-center justify-center gap-1 cursor-pointer select-none">
+    <span id="global-nav-chevron" class="material-symbols-outlined text-body-sm relative z-10 transition-transform duration-200" aria-hidden="true">chevron_left</span>
+    <svg viewBox="0 0 24 24" class="w-4 h-4 relative z-10 shrink-0" aria-hidden="true">
+      <rect x="8" y="2" width="8" height="11" rx="4" fill="#E2E8F0" stroke="#090D16" stroke-width="1.8"></rect>
+      <line x1="8.5" y1="5.5" x2="15.5" y2="5.5" stroke="#090D16" stroke-width="1.3"></line>
+      <line x1="8.5" y1="8.5" x2="15.5" y2="8.5" stroke="#090D16" stroke-width="1.3"></line>
+      <rect x="7" y="12.5" width="10" height="2.4" rx="1" fill="#EA580C" stroke="#090D16" stroke-width="1.4"></rect>
+      <path d="M5.5 11.5 C5.5 15.8 8.4 18 12 18 C15.6 18 18.5 15.8 18.5 11.5" fill="none" stroke="#090D16" stroke-width="1.8" stroke-linecap="round"></path>
+      <line x1="12" y1="18" x2="12" y2="21.5" stroke="#090D16" stroke-width="2" stroke-linecap="round"></line>
+      <line x1="8.5" y1="21.5" x2="15.5" y2="21.5" stroke="#090D16" stroke-width="2" stroke-linecap="round"></line>
+    </svg>
+    <span class="font-label text-label-sm leading-none relative z-10">Navigator</span>
+  </button>
+  <div id="global-navigator-panel" hidden class="w-64 rounded-bl-xl bg-light-surface text-light-on-surface border-2 border-r-0 border-ink p-gutter-sm flex flex-col gap-gutter-xs shadow-xl">
+    <div class="flex items-center justify-between gap-1 pb-1 border-b border-ink/20">
+      <span class="font-headline text-label-sm">Navigator</span>
+      <span id="global-voice-status" class="font-label text-[10px] text-light-primary">Pronto</span>
+    </div>
+    <div class="grid grid-cols-3 gap-1.5">
+      <a href="../home-launcher/HomeLauncher.html#stereo" class="cartoon-press rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink p-1.5 flex flex-col items-center gap-0.5 btn-3d-dome">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">music_note</span>
+        <span class="font-label text-[10px]">Stereo</span>
+      </a>
+      <a href="../home-launcher/HomeLauncher.html#bolla" class="cartoon-press rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink p-1.5 flex flex-col items-center gap-0.5 btn-3d-dome">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">bubble_chart</span>
+        <span class="font-label text-[10px]">Bolla</span>
+      </a>
+      <a href="../home-launcher/HomeLauncher.html" class="cartoon-press rounded-DEFAULT bg-sky-pop text-on-sky-pop border-2 border-ink p-1.5 flex flex-col items-center gap-0.5 btn-3d-dome">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+        <span class="font-label text-[10px]">Tutte</span>
+      </a>
+    </div>
+    <div class="pt-1.5 mt-0.5 border-t-2 border-ink/15 flex flex-col gap-1.5">
+      <select id="global-voice-target" aria-label="App da avviare con la voce" class="w-full rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink px-2 py-1 font-label text-label-sm">
+        <option value="Home">Home Launcher</option>
+        <option value="Canali TV">Canali TV</option>
+        <option value="Giochi">Giochi Hub</option>
+        <option value="Diario">Diario Attività</option>
+        <option value="Contatti">I Miei Contatti</option>
+        <option value="Impostazioni">Impostazioni Profilo</option>
+        <option value="Profilo">Personalizza Profilo</option>
+        <option value="Stereo">Stereo</option>
+      </select>
+      <input id="global-voice-phrase" type="text" placeholder="Es. &#34;Apri Giochi&#34;" aria-label="Comando vocale" class="w-full rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink px-2 py-1 font-body text-[11px]">
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="btn-global-voice-rec" type="button" class="cartoon-press px-2 py-1 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center gap-0.5 font-label text-[10px] cursor-pointer btn-3d-dome">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">mic</span>
+          <span>Registra</span>
+        </button>
+        <button id="btn-global-voice-exec" type="button" class="cartoon-press px-2 py-1 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center gap-0.5 font-label text-[10px] cursor-pointer btn-3d-dome">
+          <span class="material-symbols-outlined text-body-sm" aria-hidden="true">play_arrow</span>
+          <span>Esegui</span>
+        </button>
+      </div>
+      <div id="global-voice-list" class="flex flex-col gap-1 max-h-24 overflow-y-auto"></div>
+    </div>
+  </div>
+</aside>
+<script>
+(function(){
+  const btn = document.getElementById('btn-global-navigator');
+  const panel = document.getElementById('global-navigator-panel');
+  const chev = document.getElementById('global-nav-chevron');
+  const statusEl = document.getElementById('global-voice-status');
+  const targetEl = document.getElementById('global-voice-target');
+  const phraseEl = document.getElementById('global-voice-phrase');
+  const listEl = document.getElementById('global-voice-list');
+  let open = false;
+  btn?.addEventListener('click', () => {
+    open = !open;
+    panel?.toggleAttribute('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    if (chev) chev.style.transform = open ? 'rotate(180deg)' : 'rotate(0deg)';
+  });
+  function execCmd(text) {
+    const q = (text || '').toLowerCase();
+    const routes = [
+      { keys: ['canali', 'tv'], url: '../canali-tv/CanaliTv.html' },
+      { keys: ['giochi', 'gioco', 'hub'], url: '../giochi-hub/GiochiHub.html' },
+      { keys: ['diario', 'attività'], url: '../diario-attivit/DiarioAttivit.html' },
+      { keys: ['contatti', 'rubrica', 'chiama'], url: '../i-miei-contatti/IMieiContatti.html' },
+      { keys: ['impostazioni', 'genitori'], url: '../impostazioni-profilo/ImpostazioniProfilo.html' },
+      { keys: ['profilo', 'personalizza'], url: '../personalizza-profilo/PersonalizzaProfilo.html' },
+      { keys: ['stereo', 'musica'], url: '../home-launcher/HomeLauncher.html#stereo' },
+      { keys: ['home', 'tutte'], url: '../home-launcher/HomeLauncher.html' }
+    ];
+    const match = routes.find(r => r.keys.some(k => q.includes(k)));
+    if (match) window.location.href = match.url;
+  }
+  let cmds = [];
+  try { cmds = JSON.parse(localStorage.getItem('mobile_kid_voice_commands') || '[]'); } catch (e) {}
+  function render() {
+    if (!listEl) return;
+    listEl.innerHTML = '';
+    cmds.slice(0, 4).forEach(c => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'w-full text-left rounded-DEFAULT bg-light-surface-container border border-ink px-2 py-1 font-label text-[10px] truncate cursor-pointer';
+      b.textContent = '"' + c.phrase + '" → ' + c.app;
+      b.addEventListener('click', () => execCmd(c.app || c.phrase));
+      listEl.appendChild(b);
+    });
+  }
+  render();
+  document.getElementById('btn-global-voice-rec')?.addEventListener('click', () => {
+    const app = targetEl?.value || 'Home';
+    const phrase = (phraseEl?.value || '').trim() || ('Apri ' + app);
+    if (statusEl) statusEl.textContent = 'Salvato!';
+    cmds.unshift({ phrase, app });
+    try { localStorage.setItem('mobile_kid_voice_commands', JSON.stringify(cmds)); } catch (e) {}
+    if (phraseEl) phraseEl.value = '';
+    render();
+    setTimeout(() => { if (statusEl) statusEl.textContent = 'Pronto'; }, 1400);
+  });
+  document.getElementById('btn-global-voice-exec')?.addEventListener('click', () => {
+    const q = (phraseEl?.value || '').trim() || targetEl?.value || 'Home';
+    if (statusEl) statusEl.textContent = 'Eseguito!';
+    execCmd(q);
+  });
+})();
+</script>
+
+</body></html>

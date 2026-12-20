@@ -1,0 +1,875 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Studio Arte Digitale</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .cartoon-shadow {
+      box-shadow: 0 4px 0 #090D16;
+    }
+    .cartoon-shadow:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #090D16;
+    }
+    .cartoon-card-shadow {
+      box-shadow: 0 6px 0 #090D16;
+    }
+    .tool-active {
+      transform: translateY(-2px) scale(1.04);
+      outline: 3px solid #38BDF8;
+      outline-offset: 2px;
+      box-shadow: 0 5px 0 #090D16;
+    }
+    .swatch-active {
+      transform: translateY(-3px) scale(1.1);
+      outline: 3px solid #090D16;
+      outline-offset: 2px;
+      box-shadow: 0 5px 0 #090D16;
+    }
+    #drawing-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    @keyframes ms-float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+    @keyframes ms-spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes ms-bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.1); }
+    }
+    .ms-anim-float { animation: ms-float 2.6s ease-in-out infinite; }
+    .ms-anim-spin { animation: ms-spin 4.2s linear infinite; }
+    .ms-anim-bounce { animation: ms-bounce 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto flex flex-col px-page-margin py-gutter-md gap-gutter-md" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- PERSISTENT HEADER: Title + Rounded Home + Undo & Clear -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <div class="min-w-0">
+        <h1 class="font-headline text-headline-md text-light-on-background dark:text-dark-on-background leading-tight">
+          <span data-design-text-token="headline-md">Studio Arte</span>
+        </h1>
+        <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-tight">
+          <span data-design-text-token="label-sm">Disegno, MotionSense &amp; Avatar</span>
+        </p>
+      </div>
+
+      <!-- Rounded Home + Undo & Clear Screen Actions -->
+      <div class="flex items-center gap-gutter-xs shrink-0">
+        <a href="../mobile-kid-home/MobileKidHome.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Torna alla Home" title="Home" class="cartoon-shadow inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        </a>
+
+        <button id="btn-undo" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Annulla ultimo tratto" title="Annulla" class="cartoon-shadow inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-surface text-ink border-2 border-ink transition-transform duration-press ease-press cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed" disabled>
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">undo</span>
+        </button>
+
+        <button id="btn-clear-trigger" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Pulisci tutto lo schermo" title="Pulisci" class="cartoon-shadow inline-flex items-center justify-center gap-1 px-gutter-sm h-11 rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-label-sm transition-transform duration-press ease-press cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">delete_sweep</span>
+          <span data-design-text-token="label-sm">Pulisci</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- PERSISTENT AI MASCOT & HOMEWORK INPUT (Blue Reference Box) -->
+    <section id="header-ai-mobi-box" aria-label="Mascotte AI Mobi e Aiuto Compiti">
+      <div class="rounded-xl bg-light-primary text-light-on-primary border-2 border-ink shadow-[0_3px_0_#090D16] p-2 flex items-center gap-2">
+        <button id="btn-header-mobi-hint" type="button" aria-label="Tocca Mobi AI per un indizio sui compiti" title="Tocca Mobi per un indizio!" class="w-11 h-11 shrink-0 rounded-lg bg-sky-pop border-2 border-ink flex items-center justify-center cursor-pointer transition-transform duration-150 active:translate-y-0.5">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true">
+            <rect x="16" y="10" width="32" height="6" rx="3" fill="#EA580C" stroke="#090D16" stroke-width="2.5"></rect>
+            <rect x="16" y="14" width="32" height="38" rx="9" fill="#1D4ED8" stroke="#090D16" stroke-width="2.8"></rect>
+            <rect x="21" y="20" width="22" height="22" rx="5" fill="#E0F2FE" stroke="#090D16" stroke-width="2"></rect>
+            <rect x="22.5" y="24" width="8.5" height="6" rx="2" fill="#090D16"></rect>
+            <rect x="33" y="24" width="8.5" height="6" rx="2" fill="#090D16"></rect>
+            <line x1="31" y1="26.5" x2="33" y2="26.5" stroke="#090D16" stroke-width="2"></line>
+            <path d="M27 35 Q32 39 37 35" fill="none" stroke="#090D16" stroke-width="2.2" stroke-linecap="round"></path>
+            <rect x="19" y="52" width="10" height="6" rx="3" fill="#059669" stroke="#090D16" stroke-width="2"></rect>
+            <rect x="35" y="52" width="10" height="6" rx="3" fill="#059669" stroke="#090D16" stroke-width="2"></rect>
+          </svg>
+        </button>
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <p id="header-mobi-hint-text" class="font-label text-[11px] leading-tight text-light-on-primary truncate">Mobi AI: Chiedimi un indizio sui compiti!</p>
+          <form id="header-hw-form" class="flex items-center gap-1">
+            <input id="header-hw-input" type="text" placeholder="Scrivi compito o risposta..." aria-label="Scrivi domanda o risposta per i compiti" class="flex-1 min-w-0 h-8 rounded-DEFAULT border-2 border-ink bg-light-surface text-ink px-2 font-body text-[12px] focus:ring-0">
+            <button type="submit" aria-label="Invia a Mobi AI" class="w-8 h-8 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- STUDIO MODE TABS (Tela / MotionSense / Mockup / Avatar) -->
+    <nav aria-label="Modalità Studio Arte" class="grid grid-cols-4 gap-gutter-xs">
+      <button type="button" data-studio-tab="canvas" aria-pressed="true" class="studio-tab-btn tool-active h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">brush</span>
+        <span data-design-text-token="label-sm">Tela</span>
+      </button>
+      <button type="button" data-studio-tab="motionsense" aria-pressed="false" class="studio-tab-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+        <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">animation</span>
+        <span data-design-text-token="label-sm">Motion</span>
+      </button>
+      <button type="button" data-studio-tab="mockups" aria-pressed="false" class="studio-tab-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+        <span class="material-symbols-outlined text-title-md text-emerald-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">checkroom</span>
+        <span data-design-text-token="label-sm">Mockup</span>
+      </button>
+      <button type="button" data-studio-tab="avatar" aria-pressed="false" class="studio-tab-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+        <span class="material-symbols-outlined text-title-md text-violet-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">face</span>
+        <span data-design-text-token="label-sm">Avatar</span>
+      </button>
+    </nav>
+
+    <!-- CENTRAL STAGE -->
+    <main class="flex-1 flex flex-col gap-gutter-md">
+
+      <!-- PANEL 1: CENTRAL DRAWING CANVAS + DRAWING TOOLS (Graphite, Markers, Sketch Brushes, Stamps) -->
+      <section id="panel-canvas" class="flex-1 flex flex-col gap-gutter-md">
+        <div class="cartoon-card-shadow relative min-h-[300px] rounded-lg bg-light-surface border-[3px] border-ink overflow-hidden flex flex-col">
+          <!-- Active Tool Indicator -->
+          <div class="pointer-events-none absolute top-2 left-2 z-10 flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface-container border border-ink/20">
+            <span id="active-mode-dot" class="w-2.5 h-2.5 rounded-full bg-cobalt-pop border border-ink"></span>
+            <span id="active-mode-label" class="font-label text-label-sm text-ink" data-design-text-token="label-sm">Pennarello</span>
+          </div>
+
+          <!-- MotionSense Animated Overlay Layer (Objects dropped onto canvas) -->
+          <div id="motionsense-stage-layer" class="pointer-events-none absolute inset-0 z-10 overflow-hidden"></div>
+
+          <!-- Blank Drawing Canvas -->
+          <canvas id="drawing-canvas" class="w-full h-[300px] block bg-light-surface"></canvas>
+
+          <!-- Empty Hint -->
+          <div id="canvas-empty-hint" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-gutter-xs px-gutter-xl text-center transition-opacity duration-200">
+            <div class="w-12 h-12 rounded-full bg-light-surface-container border-2 border-ink flex items-center justify-center">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">draw</span>
+            </div>
+            <p class="font-headline text-headline-sm text-ink">
+              <span data-design-text-token="headline-sm">Disegna qui!</span>
+            </p>
+            <p class="font-body text-body-sm text-light-on-surface-variant text-pretty max-w-[230px]">
+              <span data-design-text-token="body-sm">Usa matite grafite, pennarelli, pennelli o timbri.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Floating Toolbar: Colors + Graphite/Marker/Sketch Brushes + Stamps -->
+        <aside aria-label="Strumenti di disegno" class="cartoon-card-shadow rounded-xl bg-light-surface dark:bg-dark-surface border-[3px] border-ink p-gutter-md flex flex-col gap-gutter-sm">
+          <!-- Color Swatches -->
+          <div class="flex items-center justify-between gap-gutter-xs" role="group" aria-label="Colori">
+            <button type="button" data-color="#0037B0" aria-label="Blu Reale" aria-pressed="true" class="swatch-btn swatch-active w-10 h-10 rounded-full bg-light-primary border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-light-on-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+            <button type="button" data-color="#FACC15" aria-label="Giallo Sole" aria-pressed="false" class="swatch-btn cartoon-shadow w-10 h-10 rounded-full bg-sunny border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-on-sunny text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+            <button type="button" data-color="#38BDF8" aria-label="Azzurro Cielo" aria-pressed="false" class="swatch-btn cartoon-shadow w-10 h-10 rounded-full bg-sky-pop border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-on-sky-pop text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+            <button type="button" data-color="#059669" aria-label="Verde Smeraldo" aria-pressed="false" class="swatch-btn cartoon-shadow w-10 h-10 rounded-full bg-emerald-pop border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-ink text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+            <button type="button" data-color="#7E22CE" aria-label="Viola" aria-pressed="false" class="swatch-btn cartoon-shadow w-10 h-10 rounded-full bg-violet-pop border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-on-violet-pop text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+            <button type="button" data-color="#EA580C" aria-label="Arancio" aria-pressed="false" class="swatch-btn cartoon-shadow w-10 h-10 rounded-full bg-amber-pop border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-on-amber-pop text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+            <button type="button" data-color="#090D16" aria-label="Nero" aria-pressed="false" class="swatch-btn cartoon-shadow w-10 h-10 rounded-full bg-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-light-on-primary text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">palette</span>
+            </button>
+          </div>
+
+          <!-- Graphite Pencil, Colored Marker, Sketch Brush, Eraser -->
+          <div class="grid grid-cols-4 gap-gutter-xs" role="group" aria-label="Strumenti tratto">
+            <button type="button" data-tool="graphite" data-size="3" data-label="Matita Grafite" aria-pressed="false" class="tool-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface-container-low text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+              <span data-design-text-token="label-sm">Grafite</span>
+            </button>
+            <button type="button" data-tool="marker" data-size="10" data-label="Pennarello" aria-pressed="true" class="tool-btn tool-active h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">ink_pen</span>
+              <span data-design-text-token="label-sm">Marker</span>
+            </button>
+            <button type="button" data-tool="sketch" data-size="18" data-label="Pennello Sketch" aria-pressed="false" class="tool-btn cartoon-shadow h-11 rounded-DEFAULT bg-sky-pop text-on-sky-pop border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">brush</span>
+              <span data-design-text-token="label-sm">Sketch</span>
+            </button>
+            <button type="button" data-tool="eraser" data-size="22" data-label="Gomma" aria-pressed="false" class="tool-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface-container text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">ink_eraser</span>
+              <span data-design-text-token="label-sm">Gomma</span>
+            </button>
+          </div>
+
+          <!-- Stamp Palette -->
+          <div class="grid grid-cols-6 gap-gutter-xs" role="group" aria-label="Timbri">
+            <button type="button" data-tool="stamp" data-stamp="star" data-label="Timbro Stella" aria-label="Timbro Stella" aria-pressed="false" class="tool-btn cartoon-shadow h-10 rounded-sm bg-light-surface-container-high text-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-amber-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </button>
+            <button type="button" data-tool="stamp" data-stamp="bolt" data-label="Timbro Fulmine" aria-label="Timbro Fulmine" aria-pressed="false" class="tool-btn cartoon-shadow h-10 rounded-sm bg-light-surface-container-high text-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            </button>
+            <button type="button" data-tool="stamp" data-stamp="rocket" data-label="Timbro Razzo" aria-label="Timbro Razzo" aria-pressed="false" class="tool-btn cartoon-shadow h-10 rounded-sm bg-light-surface-container-high text-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-violet-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">rocket_launch</span>
+            </button>
+            <button type="button" data-tool="stamp" data-stamp="pets" data-label="Timbro Zampa" aria-label="Timbro Zampa" aria-pressed="false" class="tool-btn cartoon-shadow h-10 rounded-sm bg-light-surface-container-high text-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-emerald-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">pets</span>
+            </button>
+            <button type="button" data-tool="stamp" data-stamp="sun" data-label="Timbro Sole" aria-label="Timbro Sole" aria-pressed="false" class="tool-btn cartoon-shadow h-10 rounded-sm bg-light-surface-container-high text-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-amber-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">wb_sunny</span>
+            </button>
+            <button type="button" data-tool="stamp" data-stamp="music" data-label="Timbro Nota" aria-label="Timbro Nota" aria-pressed="false" class="tool-btn cartoon-shadow h-10 rounded-sm bg-light-surface-container-high text-ink border-2 border-ink flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-title-md text-cobalt-pop" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">music_note</span>
+            </button>
+          </div>
+        </aside>
+      </section>
+
+      <!-- PANEL 2: MOTIONSENSE ANIMATED OBJECT LIBRARY -->
+      <section id="panel-motionsense" hidden class="flex-1 flex flex-col gap-gutter-md">
+        <div class="cartoon-card-shadow rounded-xl bg-light-surface border-[3px] border-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-sm text-ink">
+                <span data-design-text-token="headline-sm">Libreria MotionSense</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                <span data-design-text-token="body-sm">Tocca un oggetto animato per aggiungerlo alla tela.</span>
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sky-pop text-on-sky-pop border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">Live</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" data-ms-obj="rocket" data-ms-icon="rocket_launch" data-ms-anim="ms-anim-float" class="ms-add-btn cartoon-shadow p-gutter-md rounded-DEFAULT bg-light-surface-container border-2 border-ink flex items-center gap-gutter-sm cursor-pointer">
+              <span class="ms-anim-float w-10 h-10 rounded-full bg-violet-pop text-on-violet-pop border-2 border-ink flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">rocket_launch</span>
+              </span>
+              <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Razzo</span>
+            </button>
+
+            <button type="button" data-ms-obj="star" data-ms-icon="star" data-ms-anim="ms-anim-spin" class="ms-add-btn cartoon-shadow p-gutter-md rounded-DEFAULT bg-light-surface-container-high border-2 border-ink flex items-center gap-gutter-sm cursor-pointer">
+              <span class="ms-anim-spin w-10 h-10 rounded-full bg-sunny text-on-sunny border-2 border-ink flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </span>
+              <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Stella</span>
+            </button>
+
+            <button type="button" data-ms-obj="planet" data-ms-icon="public" data-ms-anim="ms-anim-bounce" class="ms-add-btn cartoon-shadow p-gutter-md rounded-DEFAULT bg-light-surface-container border-2 border-ink flex items-center gap-gutter-sm cursor-pointer">
+              <span class="ms-anim-bounce w-10 h-10 rounded-full bg-emerald-pop text-ink border-2 border-ink flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">public</span>
+              </span>
+              <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Pianeta</span>
+            </button>
+
+            <button type="button" data-ms-obj="music" data-ms-icon="music_note" data-ms-anim="ms-anim-float" class="ms-add-btn cartoon-shadow p-gutter-md rounded-DEFAULT bg-light-surface-container-low border-2 border-ink flex items-center gap-gutter-sm cursor-pointer">
+              <span class="ms-anim-float w-10 h-10 rounded-full bg-amber-pop text-on-amber-pop border-2 border-ink flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">music_note</span>
+              </span>
+              <span class="font-label text-label-lg text-ink" data-design-text-token="label-lg">Nota</span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant">
+            <span id="ms-count-label" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">0 oggetti attivi sulla tela</span>
+            <button id="btn-clear-ms" type="button" class="cartoon-shadow px-gutter-md py-1.5 rounded-full bg-light-surface-container text-ink border-2 border-ink font-label text-label-sm cursor-pointer">
+              <span data-design-text-token="label-sm">Rimuovi animati</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 3: INTERACTIVE MOCKUPS (Computer, Mug, T-Shirt, Jacket) -->
+      <section id="panel-mockups" hidden class="flex-1 flex flex-col gap-gutter-md">
+        <div class="cartoon-card-shadow rounded-xl bg-light-surface border-[3px] border-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-sm text-ink">
+              <span data-design-text-token="headline-sm">Mockup Interattivi</span>
+            </h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              <span data-design-text-token="body-sm">Guarda il tuo disegno stampato su oggetti reali!</span>
+            </p>
+          </div>
+
+          <!-- Mockup Selector -->
+          <div class="grid grid-cols-4 gap-gutter-xs">
+            <button type="button" data-mockup="computer" class="mockup-btn tool-active h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">computer</span>
+              <span data-design-text-token="label-sm">PC</span>
+            </button>
+            <button type="button" data-mockup="mug" class="mockup-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface-container text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_cafe</span>
+              <span data-design-text-token="label-sm">Tazza</span>
+            </button>
+            <button type="button" data-mockup="tshirt" class="mockup-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface-container text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span>
+              <span data-design-text-token="label-sm">Maglia</span>
+            </button>
+            <button type="button" data-mockup="jacket" class="mockup-btn cartoon-shadow h-11 rounded-DEFAULT bg-light-surface-container text-ink border-2 border-ink flex flex-col items-center justify-center leading-none gap-0.5 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">apparel</span>
+              <span data-design-text-token="label-sm">Giacca</span>
+            </button>
+          </div>
+
+          <!-- Mockup Stage -->
+          <div class="rounded-lg bg-light-surface-container border-2 border-ink p-gutter-lg flex flex-col items-center justify-center min-h-[240px] gap-gutter-sm">
+            <div id="mockup-preview-frame" class="relative w-52 h-44 rounded-lg bg-light-surface border-[3px] border-ink cartoon-shadow flex flex-col items-center justify-center p-gutter-sm overflow-hidden">
+              <span id="mockup-badge" class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm" data-design-text-token="label-sm">Computer</span>
+              <img id="mockup-art-img" alt="Anteprima disegno su mockup" class="w-32 h-24 object-contain rounded-sm border border-ink/20 bg-light-surface">
+              <span id="mockup-caption" class="mt-1 font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Stampa ad alta definizione</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: CUSTOMIZABLE AVATAR CREATOR WITH DRESS-UP -->
+      <section id="panel-avatar" hidden class="flex-1 flex flex-col gap-gutter-md">
+        <div class="cartoon-card-shadow rounded-xl bg-light-surface border-[3px] border-ink p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-headline text-headline-sm text-ink">
+                <span data-design-text-token="headline-sm">Creatore Avatar</span>
+              </h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant">
+                <span data-design-text-token="body-sm">Vesti il tuo personaggio con accessori unici.</span>
+              </p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-violet-pop text-on-violet-pop border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">Dress-Up</span>
+          </div>
+
+          <!-- Interactive Avatar Preview -->
+          <div class="rounded-lg bg-sky-pop/25 border-2 border-ink p-gutter-md flex flex-col items-center justify-center">
+            <svg viewBox="0 0 120 130" class="w-32 h-36" aria-label="Anteprima Avatar">
+              <!-- Hat / Cap -->
+              <g id="av-hat-cap">
+                <path d="M35 30 C35 14 85 14 85 30 Z" fill="#FACC15" stroke="#090D16" stroke-width="3"></path>
+                <rect x="30" y="27" width="60" height="7" rx="3.5" fill="#EA580C" stroke="#090D16" stroke-width="2.5"></rect>
+              </g>
+              <g id="av-hat-crown" hidden>
+                <polygon points="36,30 42,14 54,24 60,11 66,24 78,14 84,30" fill="#FACC15" stroke="#090D16" stroke-width="3" stroke-linejoin="round"></polygon>
+              </g>
+              <!-- Head -->
+              <rect x="34" y="28" width="52" height="50" rx="18" fill="#1D4ED8" stroke="#090D16" stroke-width="3"></rect>
+              <!-- Face Screen -->
+              <rect x="41" y="36" width="38" height="32" rx="10" fill="#E0F2FE" stroke="#090D16" stroke-width="2.5"></rect>
+              <!-- Eyes / Sunglasses -->
+              <g id="av-glasses-on">
+                <rect x="43" y="42" width="15" height="10" rx="3" fill="#090D16"></rect>
+                <rect x="62" y="42" width="15" height="10" rx="3" fill="#090D16"></rect>
+                <line x1="58" y1="46" x2="62" y2="46" stroke="#090D16" stroke-width="2.5"></line>
+              </g>
+              <!-- Smile -->
+              <path d="M52 57 Q60 64 68 57" fill="none" stroke="#090D16" stroke-width="2.8" stroke-linecap="round"></path>
+              <!-- Jacket / Outfit -->
+              <rect id="av-outfit-body" x="30" y="80" width="60" height="34" rx="12" fill="#059669" stroke="#090D16" stroke-width="3"></rect>
+              <line x1="60" y1="82" x2="60" y2="112" stroke="#090D16" stroke-width="2.5"></line>
+              <!-- Shoes -->
+              <rect id="av-shoe-l" x="34" y="114" width="20" height="10" rx="5" fill="#FACC15" stroke="#090D16" stroke-width="2.5"></rect>
+              <rect id="av-shoe-r" x="66" y="114" width="20" height="10" rx="5" fill="#FACC15" stroke="#090D16" stroke-width="2.5"></rect>
+            </svg>
+          </div>
+
+          <!-- Dress-up Controls -->
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" id="btn-av-hat" class="cartoon-shadow h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm flex items-center justify-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">workspace_premium</span>
+              <span data-design-text-token="label-sm">Cambia Cappello</span>
+            </button>
+            <button type="button" id="btn-av-glasses" class="cartoon-shadow h-11 rounded-DEFAULT bg-sky-pop text-on-sky-pop border-2 border-ink font-label text-label-sm flex items-center justify-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-sm">Occhiali On/Off</span>
+            </button>
+            <button type="button" id="btn-av-outfit" class="cartoon-shadow h-11 rounded-DEFAULT bg-emerald-pop text-ink border-2 border-ink font-label text-label-sm flex items-center justify-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">checkroom</span>
+              <span data-design-text-token="label-sm">Colore Giacca</span>
+            </button>
+            <button type="button" id="btn-av-shoes" class="cartoon-shadow h-11 rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink font-label text-label-sm flex items-center justify-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">footprint</span>
+              <span data-design-text-token="label-sm">Colore Scarpe</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- CLEAR SCREEN CONFIRMATION MODAL -->
+  <div id="modal-clear-confirm" hidden class="fixed inset-0 z-50 bg-ink/55 flex items-center justify-center p-page-margin">
+    <div role="dialog" aria-modal="true" aria-labelledby="clear-modal-title" class="cartoon-card-shadow w-full max-w-[330px] rounded-xl bg-light-surface border-[3px] border-ink p-gutter-lg flex flex-col gap-gutter-md text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-sunny border-2 border-ink flex items-center justify-center">
+        <span class="material-symbols-outlined text-headline-md text-on-sunny" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">delete_sweep</span>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <h2 id="clear-modal-title" class="font-headline text-headline-md text-ink">
+          <span data-design-text-token="headline-md">Pulire la tela?</span>
+        </h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">
+          <span data-design-text-token="body-sm">Puoi sempre tornare indietro con Annulla se cambi idea.</span>
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <button id="btn-clear-cancel" type="button" class="cartoon-shadow h-11 rounded-md bg-light-surface-container text-ink border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Annulla</span>
+        </button>
+        <button id="btn-clear-confirm" type="button" class="cartoon-shadow h-11 rounded-md bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Pulisci</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('drawing-canvas');
+      const ctx = canvas.getContext('2d');
+      const emptyHint = document.getElementById('canvas-empty-hint');
+      const btnUndo = document.getElementById('btn-undo');
+      const btnClearTrigger = document.getElementById('btn-clear-trigger');
+      const modalClear = document.getElementById('modal-clear-confirm');
+      const btnClearCancel = document.getElementById('btn-clear-cancel');
+      const btnClearConfirm = document.getElementById('btn-clear-confirm');
+      const activeModeLabel = document.getElementById('active-mode-label');
+      const activeModeDot = document.getElementById('active-mode-dot');
+      const msStageLayer = document.getElementById('motionsense-stage-layer');
+      const msCountLabel = document.getElementById('ms-count-label');
+      const mockupArtImg = document.getElementById('mockup-art-img');
+      const mockupBadge = document.getElementById('mockup-badge');
+
+      let activeColor = '#0037B0';
+      let activeTool = 'marker'; // 'graphite' | 'marker' | 'sketch' | 'eraser' | 'stamp'
+      let activeSize = 10;
+      let activeStamp = 'star';
+      let isDrawing = false;
+      let lastX = 0;
+      let lastY = 0;
+      const historyStack = [];
+      let msCount = 0;
+
+      function resizeCanvas() {
+        const rect = canvas.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const snapshot = canvas.width > 0 && canvas.height > 0 ? canvas.toDataURL() : null;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(rect.width * dpr);
+        canvas.height = Math.round(rect.height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, rect.width, rect.height);
+        if (snapshot && historyStack.length > 0) {
+          const img = new Image();
+          img.onload = function () { ctx.drawImage(img, 0, 0, rect.width, rect.height); };
+          img.src = snapshot;
+        }
+      }
+
+      function saveSnapshot() {
+        if (historyStack.length >= 25) historyStack.shift();
+        historyStack.push(canvas.toDataURL());
+        btnUndo.disabled = historyStack.length === 0;
+      }
+
+      function hideEmptyHint() {
+        if (emptyHint) emptyHint.style.opacity = '0';
+      }
+
+      function getCoords(e) {
+        const rect = canvas.getBoundingClientRect();
+        return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      }
+
+      function placeStamp(x, y) {
+        ctx.save();
+        ctx.fillStyle = activeColor;
+        ctx.strokeStyle = '#090D16';
+        ctx.lineWidth = 2.4;
+        const r = 18;
+        ctx.beginPath();
+        if (activeStamp === 'star') {
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            const a = (Math.PI / 5) * i - Math.PI / 2;
+            const px = x + Math.cos(a) * rad, py = y + Math.sin(a) * rad;
+            if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+        } else {
+          ctx.arc(x, y, r * 0.72, 0, Math.PI * 2);
+        }
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      canvas.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        saveSnapshot();
+        hideEmptyHint();
+        const pt = getCoords(e);
+        if (activeTool === 'stamp') { placeStamp(pt.x, pt.y); return; }
+        isDrawing = true;
+        lastX = pt.x; lastY = pt.y;
+        ctx.save();
+        ctx.globalAlpha = activeTool === 'graphite' ? 0.55 : activeTool === 'sketch' ? 0.75 : 1;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, activeSize / 2, 0, Math.PI * 2);
+        ctx.fillStyle = activeTool === 'eraser' ? '#FFFFFF' : activeTool === 'graphite' ? '#334155' : activeColor;
+        ctx.fill();
+        ctx.restore();
+      });
+
+      canvas.addEventListener('pointermove', function (e) {
+        if (!isDrawing) return;
+        const pt = getCoords(e);
+        ctx.save();
+        ctx.globalAlpha = activeTool === 'graphite' ? 0.55 : activeTool === 'sketch' ? 0.75 : 1;
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
+        ctx.lineTo(pt.x, pt.y);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = activeSize;
+        ctx.strokeStyle = activeTool === 'eraser' ? '#FFFFFF' : activeTool === 'graphite' ? '#334155' : activeColor;
+        ctx.stroke();
+        ctx.restore();
+        lastX = pt.x; lastY = pt.y;
+      });
+
+      function stopDrawing() { isDrawing = false; }
+      canvas.addEventListener('pointerup', stopDrawing);
+      canvas.addEventListener('pointercancel', stopDrawing);
+      canvas.addEventListener('pointerleave', stopDrawing);
+
+      // Swatches
+      document.querySelectorAll('.swatch-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.swatch-btn').forEach(function (b) {
+            b.classList.remove('swatch-active');
+            b.classList.add('cartoon-shadow');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('swatch-active');
+          btn.classList.remove('cartoon-shadow');
+          btn.setAttribute('aria-pressed', 'true');
+          activeColor = btn.dataset.color;
+          activeModeDot.style.backgroundColor = activeColor;
+        });
+      });
+
+      // Tools & Stamps
+      document.querySelectorAll('.tool-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.tool-btn').forEach(function (b) {
+            b.classList.remove('tool-active');
+            b.classList.add('cartoon-shadow');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('tool-active');
+          btn.classList.remove('cartoon-shadow');
+          btn.setAttribute('aria-pressed', 'true');
+          activeTool = btn.dataset.tool;
+          if (btn.dataset.size) activeSize = parseInt(btn.dataset.size, 10);
+          if (btn.dataset.stamp) activeStamp = btn.dataset.stamp;
+          if (btn.dataset.label) activeModeLabel.textContent = btn.dataset.label;
+        });
+      });
+
+      // Undo & Clear
+      btnUndo.addEventListener('click', function () {
+        if (historyStack.length === 0) return;
+        const prev = historyStack.pop();
+        btnUndo.disabled = historyStack.length === 0;
+        const rect = canvas.getBoundingClientRect();
+        const img = new Image();
+        img.onload = function () {
+          ctx.clearRect(0, 0, rect.width, rect.height);
+          ctx.drawImage(img, 0, 0, rect.width, rect.height);
+        };
+        img.src = prev;
+        if (historyStack.length === 0 && emptyHint) emptyHint.style.opacity = '1';
+      });
+      btnClearTrigger.addEventListener('click', function () { modalClear.hidden = false; });
+      btnClearCancel.addEventListener('click', function () { modalClear.hidden = true; });
+      btnClearConfirm.addEventListener('click', function () {
+        saveSnapshot();
+        const rect = canvas.getBoundingClientRect();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, rect.width, rect.height);
+        if (emptyHint) emptyHint.style.opacity = '1';
+        modalClear.hidden = true;
+      });
+
+      // Studio Tabs
+      const panels = {
+        canvas: document.getElementById('panel-canvas'),
+        motionsense: document.getElementById('panel-motionsense'),
+        mockups: document.getElementById('panel-mockups'),
+        avatar: document.getElementById('panel-avatar')
+      };
+      document.querySelectorAll('.studio-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const target = btn.dataset.studioTab;
+          document.querySelectorAll('.studio-tab-btn').forEach(function (b) {
+            b.classList.remove('tool-active', 'bg-sunny', 'text-on-sunny');
+            b.classList.add('cartoon-shadow', 'bg-light-surface', 'text-ink');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('tool-active', 'bg-sunny', 'text-on-sunny');
+          btn.classList.remove('cartoon-shadow', 'bg-light-surface', 'text-ink');
+          btn.setAttribute('aria-pressed', 'true');
+          Object.keys(panels).forEach(function (k) { panels[k].hidden = k !== target; });
+          if (target === 'mockups' && mockupArtImg) {
+            mockupArtImg.src = canvas.toDataURL();
+          }
+        });
+      });
+
+      // MotionSense Objects
+      document.querySelectorAll('.ms-add-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          hideEmptyHint();
+          msCount += 1;
+          msCountLabel.textContent = msCount + ' oggetti attivi sulla tela';
+          const badge = document.createElement('div');
+          badge.className = btn.dataset.msAnim + ' absolute w-10 h-10 rounded-full bg-sunny text-on-sunny border-2 border-ink flex items-center justify-center';
+          badge.style.left = (15 + ((msCount * 23) % 68)) + '%';
+          badge.style.top = (20 + ((msCount * 19) % 58)) + '%';
+          badge.innerHTML = '<span class="material-symbols-outlined" style="font-variation-settings:\'FILL\' 1;">' + btn.dataset.msIcon + '</span>';
+          msStageLayer.appendChild(badge);
+          document.querySelector('[data-studio-tab="canvas"]')?.click();
+        });
+      });
+      document.getElementById('btn-clear-ms')?.addEventListener('click', function () {
+        msStageLayer.innerHTML = '';
+        msCount = 0;
+        msCountLabel.textContent = '0 oggetti attivi sulla tela';
+      });
+
+      // Mockups
+      const mockupNames = { computer: 'Computer', mug: 'Tazza', tshirt: 'Maglietta', jacket: 'Giacca' };
+      document.querySelectorAll('.mockup-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.mockup-btn').forEach(function (b) {
+            b.classList.remove('tool-active', 'bg-sunny', 'text-on-sunny');
+            b.classList.add('cartoon-shadow', 'bg-light-surface-container', 'text-ink');
+          });
+          btn.classList.add('tool-active', 'bg-sunny', 'text-on-sunny');
+          btn.classList.remove('cartoon-shadow', 'bg-light-surface-container', 'text-ink');
+          mockupBadge.textContent = mockupNames[btn.dataset.mockup] || 'Mockup';
+          mockupArtImg.src = canvas.toDataURL();
+        });
+      });
+
+      // Avatar Dress-up
+      let crownOn = false;
+      let glassesOn = true;
+      const outfitColors = ['#059669', '#EA580C', '#7E22CE', '#2563EB'];
+      let outfitIdx = 0;
+      const shoeColors = ['#FACC15', '#38BDF8', '#059669', '#EA580C'];
+      let shoeIdx = 0;
+
+      document.getElementById('btn-av-hat')?.addEventListener('click', function () {
+        crownOn = !crownOn;
+        document.getElementById('av-hat-cap').hidden = crownOn;
+        document.getElementById('av-hat-crown').hidden = !crownOn;
+      });
+      document.getElementById('btn-av-glasses')?.addEventListener('click', function () {
+        glassesOn = !glassesOn;
+        document.getElementById('av-glasses-on').hidden = !glassesOn;
+      });
+      document.getElementById('btn-av-outfit')?.addEventListener('click', function () {
+        outfitIdx = (outfitIdx + 1) % outfitColors.length;
+        document.getElementById('av-outfit-body').setAttribute('fill', outfitColors[outfitIdx]);
+      });
+      document.getElementById('btn-av-shoes')?.addEventListener('click', function () {
+        shoeIdx = (shoeIdx + 1) % shoeColors.length;
+        document.getElementById('av-shoe-l').setAttribute('fill', shoeColors[shoeIdx]);
+        document.getElementById('av-shoe-r').setAttribute('fill', shoeColors[shoeIdx]);
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+    })();
+    (function () {
+      const hints = [
+        'Mobi AI: Dividi il problema in 2 piccoli passi!',
+        'Mobi AI: Quale dato conosci già nel testo?',
+        'Mobi AI: Controlla bene le unità e le decine!',
+        'Mobi AI: Ottima idea! Prova a verificarla.'
+      ];
+      let hIdx = 0;
+      const btn = document.getElementById('btn-header-mobi-hint');
+      const txt = document.getElementById('header-mobi-hint-text');
+      const form = document.getElementById('header-hw-form');
+      const inp = document.getElementById('header-hw-input');
+      btn?.addEventListener('click', () => {
+        hIdx = (hIdx + 1) % hints.length;
+        if (txt) txt.textContent = hints[hIdx];
+        btn.style.transform = 'translateY(-3px) scale(1.06)';
+        setTimeout(() => { btn.style.transform = ''; }, 200);
+      });
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = inp?.value.trim();
+        if (!v) return;
+        if (txt) txt.textContent = 'Mobi AI: Bravo! Controlla il passaggio per "' + v + '".';
+        inp.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

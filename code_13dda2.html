@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Privacy &amp; Consenso</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow::after, .cartoon-shadow-lg::after {
+      content: ''; position: absolute; inset: -3px; border-radius: inherit; padding: 3px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 225deg, rgba(126, 34, 206, 0.65) 280deg, rgba(168, 85, 247, 0.85) 320deg, rgba(233, 213, 255, 0.9) 342deg, rgba(126, 34, 206, 0.65) 356deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.42)); z-index: 2;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; animation: none; }
+    @keyframes container-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.008); } }
+    @media (prefers-reduced-motion: reduce) {
+      .cartoon-shadow, .cartoon-shadow-lg { animation: none; }
+      .cartoon-shadow::after, .cartoon-shadow-lg::after { display: none; }
+    }
+  
+    @keyframes music-speaker-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    @keyframes eq-wave-dance {
+      0%, 100% { transform: scaleY(0.32); }
+      40% { transform: scaleY(1); }
+      70% { transform: scaleY(0.55); }
+    }
+    #global-music-drawer.is-playing .music-speaker-icon {
+      animation: music-speaker-pulse 0.7s ease-in-out infinite;
+    }
+    #global-music-drawer .eq-wave-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.35);
+    }
+    #global-music-drawer.is-playing .eq-wave-bar {
+      animation: eq-wave-dance 0.68s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background px-page-margin py-gutter-lg justify-between gap-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- ONBOARDING HEADER & STEP DOTS -->
+    <header class="flex items-center justify-between gap-gutter-sm">
+      <span class="px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm" data-design-text-token="label-sm">
+        Benvenuto su Mobile Kid
+      </span>
+      <div class="flex items-center gap-gutter-xs" aria-label="Progresso consenso">
+        <span data-step-dot="0" class="step-dot w-7 h-3 rounded-full bg-light-primary border-2 border-ink"></span>
+        <span data-step-dot="1" class="step-dot w-3 h-3 rounded-full bg-light-surface border-2 border-ink"></span>
+        <span data-step-dot="2" class="step-dot w-3 h-3 rounded-full bg-light-surface border-2 border-ink"></span>
+      </div>
+    </header>
+
+    <!-- GLOBALLY ACCESSIBLE MINIMIZABLE MUSIC DRAWER -->
+    <section id="global-music-drawer" aria-label="Lettore Musicale Rapido" class="is-playing px-4 pt-2.5">
+      <div class="rounded-xl bg-light-surface dark:bg-dark-surface border-2 border-ink shadow-[0_3px_0_#090D16] overflow-hidden">
+        <div id="music-drawer-tab" role="button" tabindex="0" aria-expanded="false" aria-controls="music-drawer-expanded" class="px-3 py-1.5 bg-sunny/95 flex items-center justify-between gap-2 cursor-pointer select-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ink text-sunny shrink-0">
+              <span class="music-speaker-icon material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+            </span>
+            <div class="flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
+              <span class="eq-wave-bar w-1 h-2.5 rounded-full bg-ink" style="animation-delay: 0.00s;"></span>
+              <span class="eq-wave-bar w-1 h-3.5 rounded-full bg-light-primary" style="animation-delay: 0.14s;"></span>
+              <span class="eq-wave-bar w-1 h-2 rounded-full bg-emerald-pop" style="animation-delay: 0.28s;"></span>
+              <span class="eq-wave-bar w-1 h-3 rounded-full bg-ink" style="animation-delay: 0.10s;"></span>
+            </div>
+            <div class="min-w-0">
+              <p id="music-drawer-tab-title" class="font-headline text-[11px] leading-tight text-ink truncate">Razzo di Leo</p>
+              <p id="music-drawer-tab-sub" class="text-[9px] font-bold text-ink/75 truncate">MobiHiFi · In riproduzione</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="music-drawer-mini-play" aria-label="Riproduci o metti in pausa" class="w-6 h-6 rounded-full bg-ink text-sunny inline-flex items-center justify-center cursor-pointer">
+              <span id="music-drawer-mini-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">pause</span>
+            </button>
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white text-ink border border-ink text-[10px] font-bold">
+              <span id="music-drawer-toggle-label">Apri</span>
+              <span id="music-drawer-toggle-icon" class="material-symbols-outlined text-[13px]" aria-hidden="true">expand_more</span>
+            </span>
+          </div>
+        </div>
+        <div id="music-drawer-expanded" hidden class="p-3 bg-[#0f172a] text-white border-t-2 border-ink flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span id="music-drawer-album-badge" class="text-[9px] font-bold uppercase tracking-wider text-sky-pop">Avventure Spaziali</span>
+              <p id="music-drawer-full-title" class="font-headline text-[13px] leading-tight text-white truncate">Razzo di Leo</p>
+              <p id="music-drawer-full-artist" class="text-[10px] font-semibold text-dark-on-surface-variant truncate">Mobi &amp; Friends · 02:14</p>
+            </div>
+            <button type="button" id="music-drawer-collapse-btn" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-full bg-slate-800 text-white border border-slate-600 text-[10px] font-bold cursor-pointer shrink-0">
+              <span>Riduci</span>
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">expand_less</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="music-drawer-prev" aria-label="Brano precedente" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" id="music-drawer-play" class="flex-1 h-7 rounded-lg bg-sunny text-ink border border-sunny font-headline text-[11px] inline-flex items-center justify-center gap-1 cursor-pointer">
+              <span id="music-drawer-play-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">pause_circle</span>
+              <span id="music-drawer-play-label">In Riproduzione</span>
+            </button>
+            <button type="button" id="music-drawer-next" aria-label="Brano successivo" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_next</span>
+            </button>
+            <a id="music-drawer-spotify" href="https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK" target="_blank" rel="noopener noreferrer" class="h-7 px-2 rounded-lg bg-emerald-pop text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+              <span>Spotify</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PERSISTENT CHILD PRIVACY SAFEGUARD BANNER (visible across all onboarding slides) -->
+    <aside id="persistent-privacy-banner" aria-label="Garanzia privacy bambini" class="cartoon-shadow rounded-xl bg-emerald-pop text-on-emerald-pop border-2 border-ink p-gutter-md flex items-center gap-gutter-sm">
+      <span class="w-10 h-10 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center shrink-0">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+      </span>
+      <div class="min-w-0">
+        <p class="font-headline text-title-md text-on-emerald-pop leading-tight" data-design-text-token="title-md">
+          Privacy Bambini Protetta
+        </p>
+        <p class="font-body text-body-sm text-on-emerald-pop text-pretty" data-design-text-token="body-sm">
+          Mobile Kid è progettata per salvaguardare la privacy dei bambini e non espone mai in chiaro i loro dati personali.
+        </p>
+      </div>
+    </aside>
+
+    <!-- CAROUSEL SLIDES -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-lg">
+
+      <!-- SLIDE 1: GDPR CONSENT (Mandatory Scroll-to-Read) -->
+      <section data-slide="0" class="compliance-slide cartoon-shadow-lg rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="w-12 h-12 rounded-lg bg-sky-pop text-on-sky-pop border-2 border-ink inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">shield_person</span>
+          </span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border-2 border-ink font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Slide 1 di 3 · GDPR
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Consenso Genitore (GDPR)</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Scorri fino in fondo l&#39;informativa GDPR (Art. 8) prima di procedere.
+          </p>
+        </div>
+
+        <!-- Mandatory Scroll-to-Read Policy Container -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div id="gdpr-scroll-box" tabindex="0" aria-label="Testo completo normativa GDPR" class="h-40 overflow-y-auto rounded-lg bg-light-surface-container border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm text-light-on-surface">
+            <p class="font-title text-title-md" data-design-text-token="title-md">1. Titolare e Protezione Minori (Art. 8 GDPR)</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Mobile Kid tratta i dati esclusivamente in conformità al Regolamento Europeo 2016/679 (GDPR). L&#39;accesso del minore è autorizzato solo previa verifica del genitore o tutore legale (18+).
+            </p>
+            <p class="font-title text-title-md" data-design-text-token="title-md">2. Minimizzazione e Nessuna Esposizione in Chiaro</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Nome, età, disegni, punteggi e rubrica restano cifrati e salvati localmente sul dispositivo. Nessun dato personale del bambino viene mai esposto in chiaro, indicizzato o ceduto a terzi.
+            </p>
+            <p class="font-title text-title-md" data-design-text-token="title-md">3. Diritti del Genitore</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              In qualsiasi momento puoi esportare, modificare o eliminare l&#39;intero profilo locale dall&#39;Area Genitori protetta da PIN.
+            </p>
+          </div>
+
+          <div id="gdpr-scroll-status" class="flex items-center justify-between px-gutter-sm py-1 rounded-md bg-sunny text-on-sunny border-2 border-ink">
+            <span class="inline-flex items-center gap-1 font-label text-label-sm" data-design-text-token="label-sm">
+              <span id="gdpr-status-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">vertical_align_bottom</span>
+              <span id="gdpr-status-text">Scorri fino in fondo per sbloccare</span>
+            </span>
+            <span id="gdpr-scroll-pct" class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">0%</span>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container border-2 border-ink divide-y-2 border-ink overflow-hidden">
+          <label class="flex items-center justify-between p-gutter-sm gap-gutter-sm cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Profilo Locale sul Dispositivo</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Salva nome e punteggi solo su questo telefono</p>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+          </label>
+          <label class="flex items-center justify-between p-gutter-sm gap-gutter-sm border-t-2 border-ink cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Conferma Tutore (18+)</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Autorizzo l&#39;uso sicuro per mio figlio</p>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: PRIVACY POLICY (Mandatory Scroll-to-Read) -->
+      <section data-slide="1" hidden class="compliance-slide cartoon-shadow-lg rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="w-12 h-12 rounded-lg bg-emerald-pop text-on-emerald-pop border-2 border-ink inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">policy</span>
+          </span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border-2 border-ink font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Slide 2 di 3 · Privacy
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Informativa Privacy Chiara</h2>
+          <p class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Scorri tutta l&#39;informativa sulla privacy per confermare la lettura.
+          </p>
+        </div>
+
+        <!-- Mandatory Scroll-to-Read Privacy Container -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div id="privacy-scroll-box" tabindex="0" aria-label="Testo completo informativa privacy" class="h-40 overflow-y-auto rounded-lg bg-light-surface-container border-2 border-ink p-gutter-md flex flex-col gap-gutter-sm text-light-on-surface">
+            <p class="font-title text-title-md" data-design-text-token="title-md">1. Zero Pubblicità e Zero Tracciamento</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Mobile Kid non contiene annunci pubblicitari, profilazione comportamentale né tracciamento GPS in background.
+            </p>
+            <p class="font-title text-title-md" data-design-text-token="title-md">2. Fotocamera, Audio e Dati Personali</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Fotocamera e microfono si attivano solo su comando esplicito nel Quaderno, nei Comandi Vocali o in Scopri il Mondo. I dettagli del bambino non vengono mai mostrati in chiaro all&#39;esterno.
+            </p>
+            <p class="font-title text-title-md" data-design-text-token="title-md">3. Archivio Offline Protetto</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              Tutte le creazioni, le GIF e i contatti approvati dal genitore rimangono confinati nell&#39;ambiente protetto del dispositivo.
+            </p>
+          </div>
+
+          <div id="privacy-scroll-status" class="flex items-center justify-between px-gutter-sm py-1 rounded-md bg-sunny text-on-sunny border-2 border-ink">
+            <span class="inline-flex items-center gap-1 font-label text-label-sm" data-design-text-token="label-sm">
+              <span id="privacy-status-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">vertical_align_bottom</span>
+              <span id="privacy-status-text">Scorri fino in fondo per sbloccare</span>
+            </span>
+            <span id="privacy-scroll-pct" class="font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">0%</span>
+          </div>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container border-2 border-ink overflow-hidden">
+          <label class="flex items-center justify-between p-gutter-sm gap-gutter-sm cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Diagnostica Anonima</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Aiuta a risolvere errori tecnici senza dati personali</p>
+            </div>
+            <input type="checkbox" class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+          </label>
+          <label class="flex items-center justify-between p-gutter-sm gap-gutter-sm border-t-2 border-ink cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Archivio Foto Offline</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Le GIF e i disegni restano privati sul dispositivo</p>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+          </label>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: COOKIE SETTINGS -->
+      <section data-slide="2" hidden class="compliance-slide cartoon-shadow-lg rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-xl flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <span class="w-14 h-14 rounded-lg bg-amber-pop text-on-amber-pop border-2 border-ink inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">cookie</span>
+          </span>
+          <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container border-2 border-ink font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">
+            Slide 3 di 3 · Cookie
+          </span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance" data-design-text-token="headline-lg">Impostazioni Cookie</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            I cookie essenziali servono solo a ricordare la fascia d&#39;età e i canali approvati. Quelli di analisi sono sempre disattivati di default.
+          </p>
+        </div>
+
+        <div class="rounded-lg bg-light-surface-container border-2 border-ink overflow-hidden">
+          <label class="flex items-center justify-between p-gutter-md gap-gutter-sm">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Cookie Essenziali</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Sempre attivi per sicurezza e PIN genitore</p>
+            </div>
+            <input type="checkbox" checked disabled class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary opacity-75 shrink-0">
+          </label>
+          <label class="flex items-center justify-between p-gutter-md gap-gutter-sm border-t-2 border-ink cursor-pointer">
+            <div class="min-w-0">
+              <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Preferenze App</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ricorda tema mascotte e volume stereo</p>
+            </div>
+            <input type="checkbox" checked class="w-6 h-6 rounded-sm border-2 border-ink text-light-primary focus:ring-0 shrink-0">
+          </label>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- CAROUSEL CONTROLS & ACCEPTANCE -->
+    <footer class="flex flex-col gap-gutter-sm">
+      <div class="grid grid-cols-2 gap-gutter-md">
+        <button id="btn-prev-slide" type="button" class="cartoon-shadow cartoon-press py-gutter-sm px-gutter-md rounded-md bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Indietro</span>
+        </button>
+        <button id="btn-next-slide" type="button" disabled class="cartoon-shadow py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-on-surface-variant border-2 border-ink font-label text-label-lg inline-flex items-center justify-center gap-gutter-xs opacity-60 cursor-not-allowed">
+          <span id="next-slide-label" data-design-text-token="label-lg">Scorri per continuare</span>
+          <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+        </button>
+      </div>
+
+      <button id="btn-accept-all" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" disabled class="cartoon-shadow w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-surface-container text-light-on-surface-variant border-2 border-ink font-label text-label-lg opacity-60 cursor-not-allowed">
+        <span id="accept-all-icon" class="material-symbols-outlined" aria-hidden="true">lock</span>
+        <span id="accept-all-label" data-design-text-token="label-lg">Leggi GDPR e Privacy per iniziare</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      let currentSlide = 0;
+      let gdprRead = false;
+      let privacyRead = false;
+
+      const slides = Array.from(document.querySelectorAll('.compliance-slide'));
+      const dots = Array.from(document.querySelectorAll('.step-dot'));
+      const prevBtn = document.getElementById('btn-prev-slide');
+      const nextBtn = document.getElementById('btn-next-slide');
+      const nextLabel = document.getElementById('next-slide-label');
+      const acceptBtn = document.getElementById('btn-accept-all');
+      const acceptIcon = document.getElementById('accept-all-icon');
+      const acceptLabel = document.getElementById('accept-all-label');
+
+      function updateGateButtons() {
+        const canAdvance =
+          (currentSlide === 0 && gdprRead) ||
+          (currentSlide === 1 && privacyRead) ||
+          currentSlide === 2;
+
+        if (nextBtn && nextLabel) {
+          const nextIcon = nextBtn.querySelector('.material-symbols-outlined');
+          nextBtn.disabled = !canAdvance;
+          nextBtn.classList.toggle('opacity-60', !canAdvance);
+          nextBtn.classList.toggle('cursor-not-allowed', !canAdvance);
+          nextBtn.classList.toggle('cursor-pointer', canAdvance);
+          nextBtn.classList.toggle('cartoon-press', canAdvance);
+          nextBtn.classList.toggle('bg-light-primary', canAdvance);
+          nextBtn.classList.toggle('text-light-on-primary', canAdvance);
+          nextBtn.classList.toggle('bg-light-surface-container', !canAdvance);
+          nextBtn.classList.toggle('text-light-on-surface-variant', !canAdvance);
+
+          if (currentSlide === slides.length - 1) {
+            nextLabel.textContent = 'Fine';
+            if (nextIcon) nextIcon.textContent = 'check';
+          } else if (canAdvance) {
+            nextLabel.textContent = 'Avanti';
+            if (nextIcon) nextIcon.textContent = 'arrow_forward';
+          } else {
+            nextLabel.textContent = 'Scorri per continuare';
+            if (nextIcon) nextIcon.textContent = 'lock';
+          }
+        }
+
+        const canAcceptAll = gdprRead && privacyRead;
+        if (acceptBtn && acceptLabel && acceptIcon) {
+          acceptBtn.disabled = !canAcceptAll;
+          acceptBtn.classList.toggle('opacity-60', !canAcceptAll);
+          acceptBtn.classList.toggle('cursor-not-allowed', !canAcceptAll);
+          acceptBtn.classList.toggle('cursor-pointer', canAcceptAll);
+          acceptBtn.classList.toggle('cartoon-press', canAcceptAll);
+          acceptBtn.classList.toggle('bg-sunny', canAcceptAll);
+          acceptBtn.classList.toggle('text-on-sunny', canAcceptAll);
+          acceptBtn.classList.toggle('bg-light-surface-container', !canAcceptAll);
+          acceptBtn.classList.toggle('text-light-on-surface-variant', !canAcceptAll);
+          acceptIcon.textContent = canAcceptAll ? 'verified' : 'lock';
+          acceptLabel.textContent = canAcceptAll ? 'Accetta e Inizia' : 'Leggi GDPR e Privacy per iniziare';
+        }
+      }
+
+      function bindScrollGate(boxId, statusId, iconId, textId, pctId, onUnlocked) {
+        const box = document.getElementById(boxId);
+        const statusBar = document.getElementById(statusId);
+        const iconEl = document.getElementById(iconId);
+        const textEl = document.getElementById(textId);
+        const pctEl = document.getElementById(pctId);
+        if (!box) return;
+
+        let unlocked = false;
+        function checkScroll() {
+          const maxScroll = Math.max(1, box.scrollHeight - box.clientHeight);
+          const pct = Math.min(100, Math.max(0, Math.round((box.scrollTop / maxScroll) * 100)));
+          if (pctEl) pctEl.textContent = `${pct}%`;
+
+          if (!unlocked && box.scrollTop + box.clientHeight >= box.scrollHeight - 8) {
+            unlocked = true;
+            if (pctEl) pctEl.textContent = '100%';
+            if (iconEl) iconEl.textContent = 'check_circle';
+            if (textEl) textEl.textContent = 'Letto! Puoi procedere';
+            if (statusBar) {
+              statusBar.classList.remove('bg-sunny', 'text-on-sunny');
+              statusBar.classList.add('bg-emerald-pop', 'text-on-emerald-pop');
+            }
+            onUnlocked();
+            updateGateButtons();
+          }
+        }
+        box.addEventListener('scroll', checkScroll, { passive: true });
+      }
+
+      bindScrollGate('gdpr-scroll-box', 'gdpr-scroll-status', 'gdpr-status-icon', 'gdpr-status-text', 'gdpr-scroll-pct', () => {
+        gdprRead = true;
+      });
+      bindScrollGate('privacy-scroll-box', 'privacy-scroll-status', 'privacy-status-icon', 'privacy-status-text', 'privacy-scroll-pct', () => {
+        privacyRead = true;
+      });
+
+      function renderSlide(idx) {
+        currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.toggleAttribute('hidden', i !== currentSlide));
+        dots.forEach((d, i) => {
+          d.classList.toggle('w-7', i === currentSlide);
+          d.classList.toggle('w-3', i !== currentSlide);
+          d.classList.toggle('bg-light-primary', i === currentSlide);
+          d.classList.toggle('bg-light-surface', i !== currentSlide);
+        });
+        updateGateButtons();
+      }
+
+      prevBtn?.addEventListener('click', () => renderSlide(currentSlide - 1));
+      nextBtn?.addEventListener('click', () => renderSlide(currentSlide + 1));
+
+      acceptBtn?.addEventListener('click', () => {
+        if (!gdprRead || !privacyRead) return;
+        if (acceptLabel) {
+          acceptLabel.textContent = 'Consenso Salvato!';
+          setTimeout(() => { acceptLabel.textContent = 'Accetta e Inizia'; }, 1600);
+        }
+      });
+
+      updateGateButtons();
+
+      const rayNodes = Array.from(document.querySelectorAll('.cartoon-shadow, .cartoon-shadow-lg')).map((el, idx) => ({
+        el, angle: (idx * 47) % 360, dir: Math.random() > 0.5 ? 1 : -1, speed: 22 + (idx % 4) * 5, nextFlip: performance.now() + 5000 + Math.random() * 6000
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000); lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          if (now >= item.nextFlip) { item.dir *= -1; item.nextFlip = now + 5000 + Math.random() * 6000; }
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tickNeonRays);
+    })();
+  </script>
+
+  <script>
+    (function initGlobalMusicDrawer() {
+      const drawer = document.getElementById('global-music-drawer');
+      const tab = document.getElementById('music-drawer-tab');
+      const panel = document.getElementById('music-drawer-expanded');
+      const collapseBtn = document.getElementById('music-drawer-collapse-btn');
+      const miniPlayBtn = document.getElementById('music-drawer-mini-play');
+      const miniIcon = document.getElementById('music-drawer-mini-icon');
+      const toggleLabel = document.getElementById('music-drawer-toggle-label');
+      const toggleIcon = document.getElementById('music-drawer-toggle-icon');
+      const tabTitle = document.getElementById('music-drawer-tab-title');
+      const tabSub = document.getElementById('music-drawer-tab-sub');
+      const fullAlbum = document.getElementById('music-drawer-album-badge');
+      const fullTitle = document.getElementById('music-drawer-full-title');
+      const fullArtist = document.getElementById('music-drawer-full-artist');
+      const playBtn = document.getElementById('music-drawer-play');
+      const playIcon = document.getElementById('music-drawer-play-icon');
+      const playLabel = document.getElementById('music-drawer-play-label');
+      const prevBtn = document.getElementById('music-drawer-prev');
+      const nextBtn = document.getElementById('music-drawer-next');
+      const spotifyLink = document.getElementById('music-drawer-spotify');
+      if (!drawer || !tab || !panel) return;
+      const tracks = [
+        { album: 'Avventure Spaziali', title: 'Razzo di Leo', artist: 'Mobi & Friends', time: '02:14', url: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK' },
+        { album: 'Energia & Giochi', title: 'Sprint Campione', artist: 'Team Mobile Kid', time: '02:05', url: 'https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL' },
+        { album: 'Calma della Sera', title: 'Sogni d’Oro Leo', artist: 'Ninna Nanna Kid', time: '03:10', url: 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO' },
+        { album: 'Sigle Cartoon', title: 'Sigla Mobile Kid', artist: 'Mobi All-Stars', time: '01:42', url: 'https://open.spotify.com/playlist/37i9dQZF1DX6z20IXmBjWI' }
+      ];
+      let state = { playing: true, idx: 0, expanded: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem('mobile_kid_global_music_state') || 'null');
+        if (saved && typeof saved.idx === 'number') {
+          state.playing = Boolean(saved.playing);
+          state.idx = (saved.idx + tracks.length) % tracks.length;
+        }
+      } catch (e) {}
+      function sync() {
+        const t = tracks[state.idx];
+        drawer.classList.toggle('is-playing', state.playing);
+        panel.toggleAttribute('hidden', !state.expanded);
+        tab.setAttribute('aria-expanded', String(state.expanded));
+        if (toggleLabel) toggleLabel.textContent = state.expanded ? 'Riduci' : 'Apri';
+        if (toggleIcon) toggleIcon.textContent = state.expanded ? 'expand_less' : 'expand_more';
+        if (tabTitle) tabTitle.textContent = t.title;
+        if (tabSub) tabSub.textContent = state.playing ? 'MobiHiFi · In riproduzione' : 'MobiHiFi · In pausa';
+        if (miniIcon) miniIcon.textContent = state.playing ? 'pause' : 'play_arrow';
+        if (fullAlbum) fullAlbum.textContent = t.album;
+        if (fullTitle) fullTitle.textContent = t.title;
+        if (fullArtist) fullArtist.textContent = `${t.artist} · ${t.time}`;
+        if (playIcon) playIcon.textContent = state.playing ? 'pause_circle' : 'play_circle';
+        if (playLabel) playLabel.textContent = state.playing ? 'In Riproduzione' : 'In Pausa';
+        if (spotifyLink) spotifyLink.href = t.url;
+        try { localStorage.setItem('mobile_kid_global_music_state', JSON.stringify({ playing: state.playing, idx: state.idx })); } catch (e) {}
+      }
+      tab.addEventListener('click', () => { state.expanded = !state.expanded; sync(); });
+      collapseBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.expanded = false; sync(); });
+      miniPlayBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      playBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx - 1 + tracks.length) % tracks.length; state.playing = true; sync(); });
+      nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx + 1) % tracks.length; state.playing = true; sync(); });
+      sync();
+    })();
+  </script>
+
+
+</body></html>

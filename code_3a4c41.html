@@ -1,0 +1,1965 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Impostazioni Profilo</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .safe-dial-knob {
+      transition: transform 240ms ease-out;
+    }
+    .subtle-btn-beam {
+      position: relative;
+    }
+    .subtle-btn-beam::after {
+      content: '';
+      position: absolute;
+      inset: -1.5px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 275deg, rgba(59, 130, 246, 0.22) 315deg, rgba(147, 197, 253, 0.35) 335deg, rgba(59, 130, 246, 0.18) 352deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      z-index: 2;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .subtle-btn-beam::after { display: none; }
+      .custom-cursor, .cursor-ring { transition: none !important; }
+    }
+    body.has-custom-cursor, body.has-custom-cursor * {
+      cursor: none !important;
+    }
+    .custom-cursor {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0);
+      transition: opacity 160ms ease, transform 40ms linear;
+      filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.28));
+    }
+    .custom-cursor.is-visible {
+      opacity: 1;
+    }
+    .custom-cursor.is-hovering svg {
+      transform: scale(1.12);
+    }
+    .custom-cursor.is-pressed svg {
+      transform: scale(0.9);
+    }
+    .custom-cursor svg {
+      transition: transform 120ms ease-out;
+      transform-origin: 3px 3px;
+    }
+    .cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 28px;
+      height: 28px;
+      margin-left: -14px;
+      margin-top: -14px;
+      border-radius: 9999px;
+      border: 2px solid rgba(59, 130, 246, 0.55);
+      background: rgba(59, 130, 246, 0.10);
+      pointer-events: none;
+      z-index: 9998;
+      opacity: 0;
+      transform: translate3d(-100px, -100px, 0) scale(0.4);
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease-out;
+    }
+    .cursor-ring.is-active {
+      opacity: 1;
+      transform: translate3d(var(--cx, 0px), var(--cy, 0px), 0) scale(1.15);
+    }
+  
+    @keyframes music-speaker-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    @keyframes eq-wave-dance {
+      0%, 100% { transform: scaleY(0.32); }
+      40% { transform: scaleY(1); }
+      70% { transform: scaleY(0.55); }
+    }
+    #global-music-drawer.is-playing .music-speaker-icon {
+      animation: music-speaker-pulse 0.7s ease-in-out infinite;
+    }
+    #global-music-drawer .eq-wave-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.35);
+    }
+    #global-music-drawer.is-playing .eq-wave-bar {
+      animation: eq-wave-dance 0.68s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background pb-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- CONTEXTUAL HEADER: SEPARATED PARENT BACKEND -->
+    <header class="sticky top-0 z-20 bg-ink text-white px-page-margin pt-gutter-sm pb-gutter-sm border-b border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button id="header-back-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Torna indietro" class="inline-flex items-center justify-center w-9 h-9 shrink-0 rounded-lg bg-white/10 text-white border border-white/20 cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-sky-pop shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <h1 id="header-page-title" class="font-headline text-headline-sm text-white leading-tight truncate" data-design-text-token="headline-sm">Hub Genitori</h1>
+          </div>
+          <p id="header-page-subtitle" class="font-body text-[11px] text-white/80 truncate">Backend Privato · Separato da Leo</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-pop text-on-emerald-pop font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility_off</span>
+        <span>Nascosto</span>
+      </span>
+    </header>
+
+    <!-- PERSISTENT AI MASCOT & HOMEWORK INPUT (Blue Reference Box) -->
+    <section id="header-ai-mobi-box" aria-label="Mascotte AI Mobi e Aiuto Compiti" class="px-page-margin pt-gutter-sm">
+      <div class="rounded-xl bg-light-primary text-light-on-primary border-2 border-ink shadow-[0_3px_0_#090D16] p-2 flex items-center gap-2">
+        <button id="btn-header-mobi-hint" type="button" aria-label="Tocca Mobi AI per un indizio sui compiti" title="Tocca Mobi per un indizio!" class="w-11 h-11 shrink-0 rounded-lg bg-sky-pop border-2 border-ink flex items-center justify-center cursor-pointer transition-transform duration-150 active:translate-y-0.5">
+          <svg viewBox="0 0 64 64" class="w-9 h-9" aria-hidden="true">
+            <rect x="16" y="10" width="32" height="6" rx="3" fill="#EA580C" stroke="#090D16" stroke-width="2.5"></rect>
+            <rect x="16" y="14" width="32" height="38" rx="9" fill="#1D4ED8" stroke="#090D16" stroke-width="2.8"></rect>
+            <rect x="21" y="20" width="22" height="22" rx="5" fill="#E0F2FE" stroke="#090D16" stroke-width="2"></rect>
+            <rect x="22.5" y="24" width="8.5" height="6" rx="2" fill="#090D16"></rect>
+            <rect x="33" y="24" width="8.5" height="6" rx="2" fill="#090D16"></rect>
+            <line x1="31" y1="26.5" x2="33" y2="26.5" stroke="#090D16" stroke-width="2"></line>
+            <path d="M27 35 Q32 39 37 35" fill="none" stroke="#090D16" stroke-width="2.2" stroke-linecap="round"></path>
+            <rect x="19" y="52" width="10" height="6" rx="3" fill="#059669" stroke="#090D16" stroke-width="2"></rect>
+            <rect x="35" y="52" width="10" height="6" rx="3" fill="#059669" stroke="#090D16" stroke-width="2"></rect>
+          </svg>
+        </button>
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <p id="header-mobi-hint-text" class="font-label text-[11px] leading-tight text-light-on-primary truncate">Mobi AI: Chiedimi un indizio sui compiti!</p>
+          <form id="header-hw-form" class="flex items-center gap-1">
+            <input id="header-hw-input" type="text" placeholder="Scrivi compito o risposta..." aria-label="Scrivi domanda o risposta per i compiti" class="flex-1 min-w-0 h-8 rounded-DEFAULT border-2 border-ink bg-light-surface text-ink px-2 font-body text-[12px] focus:ring-0">
+            <button type="submit" aria-label="Invia a Mobi AI" class="w-8 h-8 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOBALLY ACCESSIBLE MINIMIZABLE MUSIC DRAWER -->
+    <section id="global-music-drawer" aria-label="Lettore Musicale Rapido" class="is-playing px-4 pt-2.5">
+      <div class="rounded-xl bg-light-surface dark:bg-dark-surface border-2 border-ink shadow-[0_3px_0_#090D16] overflow-hidden">
+        <div id="music-drawer-tab" role="button" tabindex="0" aria-expanded="false" aria-controls="music-drawer-expanded" class="px-3 py-1.5 bg-sunny/95 flex items-center justify-between gap-2 cursor-pointer select-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ink text-sunny shrink-0">
+              <span class="music-speaker-icon material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+            </span>
+            <div class="flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
+              <span class="eq-wave-bar w-1 h-2.5 rounded-full bg-ink" style="animation-delay: 0.00s;"></span>
+              <span class="eq-wave-bar w-1 h-3.5 rounded-full bg-light-primary" style="animation-delay: 0.14s;"></span>
+              <span class="eq-wave-bar w-1 h-2 rounded-full bg-emerald-pop" style="animation-delay: 0.28s;"></span>
+              <span class="eq-wave-bar w-1 h-3 rounded-full bg-ink" style="animation-delay: 0.10s;"></span>
+            </div>
+            <div class="min-w-0">
+              <p id="music-drawer-tab-title" class="font-headline text-[11px] leading-tight text-ink truncate">Razzo di Leo</p>
+              <p id="music-drawer-tab-sub" class="text-[9px] font-bold text-ink/75 truncate">MobiHiFi · In riproduzione</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="music-drawer-mini-play" aria-label="Riproduci o metti in pausa" class="w-6 h-6 rounded-full bg-ink text-sunny inline-flex items-center justify-center cursor-pointer">
+              <span id="music-drawer-mini-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">pause</span>
+            </button>
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white text-ink border border-ink text-[10px] font-bold">
+              <span id="music-drawer-toggle-label">Apri</span>
+              <span id="music-drawer-toggle-icon" class="material-symbols-outlined text-[13px]" aria-hidden="true">expand_more</span>
+            </span>
+          </div>
+        </div>
+        <div id="music-drawer-expanded" hidden class="p-3 bg-[#0f172a] text-white border-t-2 border-ink flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span id="music-drawer-album-badge" class="text-[9px] font-bold uppercase tracking-wider text-sky-pop">Avventure Spaziali</span>
+              <p id="music-drawer-full-title" class="font-headline text-[13px] leading-tight text-white truncate">Razzo di Leo</p>
+              <p id="music-drawer-full-artist" class="text-[10px] font-semibold text-dark-on-surface-variant truncate">Mobi &amp; Friends · 02:14</p>
+            </div>
+            <button type="button" id="music-drawer-collapse-btn" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-full bg-slate-800 text-white border border-slate-600 text-[10px] font-bold cursor-pointer shrink-0">
+              <span>Riduci</span>
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">expand_less</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="music-drawer-prev" aria-label="Brano precedente" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" id="music-drawer-play" class="flex-1 h-7 rounded-lg bg-sunny text-ink border border-sunny font-headline text-[11px] inline-flex items-center justify-center gap-1 cursor-pointer">
+              <span id="music-drawer-play-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">pause_circle</span>
+              <span id="music-drawer-play-label">In Riproduzione</span>
+            </button>
+            <button type="button" id="music-drawer-next" aria-label="Brano successivo" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_next</span>
+            </button>
+            <a id="music-drawer-spotify" href="https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK" target="_blank" rel="noopener noreferrer" class="h-7 px-2 rounded-lg bg-emerald-pop text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+              <span>Spotify</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <main class="flex-1 px-page-margin pt-gutter-sm flex flex-col gap-gutter-sm">
+
+      <!-- ========================================================= -->
+      <!-- HUB OVERVIEW (ZERO-SCROLL LAUNCHER VIEW)                  -->
+      <!-- ========================================================= -->
+      <div id="hub-overview-page" data-page-view="overview" class="flex flex-col gap-gutter-sm">
+
+        <!-- COMPACT SECURITY & CHILD-FREEDOM NOTICE -->
+        <section aria-label="Avviso sicurezza e separazione backend" class="rounded-xl bg-light-surface text-light-on-surface border border-light-outline-variant shadow-sm p-2.5 flex items-center gap-2.5">
+          <span class="w-8 h-8 shrink-0 rounded-lg bg-ink text-white inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility_off</span>
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-light-on-surface leading-tight truncate">Area Nascosta al Bambino</h2>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-[10px] font-bold shrink-0">PIN 18+</span>
+            </div>
+            <p class="font-body text-[11px] text-light-on-surface-variant truncate mt-0.5">
+              Backend isolato per preservare libertà e divertimento di Leo.
+            </p>
+          </div>
+        </section>
+
+        <!-- PROMINENT REAL-TIME USAGE GRAPH SUMMARY (TAPPABLE -> OPENS FULL GRAPH PAGE) -->
+        <section aria-label="Grafico Attività e Log in Tempo Reale" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container border-b border-light-outline-variant px-3 py-1.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">monitoring</span>
+              <h2 class="font-headline text-title-md text-light-on-surface truncate">Attività in Tempo Reale</h2>
+            </div>
+            <button type="button" data-open-page="page-attivita" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-surface text-light-primary border border-light-outline-variant font-mono text-[10px] font-bold shrink-0 cursor-pointer">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-pop" aria-hidden="true"></span>
+              <span>42m · Apri</span>
+            </button>
+          </div>
+          <div class="p-2.5 flex items-center gap-3">
+            <svg viewBox="0 0 180 48" class="w-44 h-12 shrink-0" role="img" aria-label="Anteprima grafico attività oraria">
+              <line x1="0" y1="42" x2="180" y2="42" stroke="#CBD5E1" stroke-width="1"></line>
+              <rect x="6" y="30" width="16" height="12" rx="2" fill="#003FB4"></rect>
+              <rect x="36" y="24" width="16" height="18" rx="2" fill="#003FB4"></rect>
+              <rect x="66" y="32" width="16" height="10" rx="2" fill="#10B981"></rect>
+              <rect x="96" y="16" width="16" height="26" rx="2" fill="#003FB4"></rect>
+              <rect x="126" y="6" width="16" height="36" rx="2" fill="#10B981"></rect>
+              <rect x="156" y="28" width="16" height="14" rx="2" fill="#F59E0B"></rect>
+            </svg>
+            <div class="min-w-0 flex-1 flex flex-col gap-0.5">
+              <p class="font-mono text-[11px] font-bold text-light-on-surface truncate">Picco: 16:00 (14m)</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Top: Quaderno · TV · Lens</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- TWO PROMINENT SECURITY DEPENDENCY SECTIONS AT TOP OF DASHBOARD -->
+        <section aria-label="Dipendenze di Sicurezza Principali" class="grid grid-cols-2 gap-gutter-xs">
+          <div class="rounded-xl bg-light-surface border-2 border-light-primary/30 shadow-sm p-2.5 flex flex-col justify-between gap-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">shield</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-mono text-[10px] font-bold">Dip. 1</span>
+            </div>
+            <h2 class="font-headline text-title-md text-light-on-surface leading-tight truncate">Filtro Rete &amp; Età</h2>
+            <button type="button" data-dep-toggle="network" aria-pressed="true" class="dep-security-toggle is-active w-full py-1 px-2 rounded-lg bg-light-primary text-light-on-primary font-label text-[11px] text-center cursor-pointer">
+              Attivo
+            </button>
+          </div>
+
+          <div class="rounded-xl bg-light-surface border-2 border-light-primary/30 shadow-sm p-2.5 flex flex-col justify-between gap-1.5">
+            <div class="flex items-center justify-between gap-1">
+              <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">vpn_key</span>
+              <span class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-mono text-[10px] font-bold">Dip. 2</span>
+            </div>
+            <h2 class="font-headline text-title-md text-light-on-surface leading-tight truncate">PIN &amp; Rubrica</h2>
+            <button type="button" data-dep-toggle="pin" aria-pressed="true" class="dep-security-toggle is-active w-full py-1 px-2 rounded-lg bg-light-primary text-light-on-primary font-label text-[11px] text-center cursor-pointer">
+              Attivo
+            </button>
+          </div>
+        </section>
+
+        <!-- STRICT TWO-LEVEL HIERARCHY NAVIGATION -->
+        <nav aria-label="Gerarchia impostazioni a due livelli" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-1 grid grid-cols-2 gap-1">
+          <button type="button" data-tier-btn="tier1" aria-pressed="true" class="tier-nav-btn is-active rounded-lg bg-light-primary text-light-on-primary py-1.5 px-2 font-label text-label-sm text-center cursor-pointer">
+            1 · Controlli Rapidi
+          </button>
+          <button type="button" data-tier-btn="tier2" aria-pressed="false" class="tier-nav-btn rounded-lg bg-transparent text-light-on-surface-variant py-1.5 px-2 font-label text-label-sm text-center cursor-pointer">
+            2 · Gestione &amp; Sistema
+          </button>
+        </nav>
+
+        <!-- TIER 1 LAUNCHER CARDS (EACH OPENS A DEDICATED PAGE) -->
+        <div id="tier1-panel" class="tier-panel grid grid-cols-2 gap-gutter-xs">
+          <button type="button" data-open-page="page-bilanciato" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-light-primary/10 text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+              </span>
+              <span id="hub-bilanciato-pill" class="font-mono text-[10px] font-bold text-light-primary">60 min</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Bilanciato</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Tempo di utilizzo</p>
+            </div>
+          </button>
+
+          <button type="button" data-open-page="page-cassaforte" class="rounded-xl bg-light-surface border-2 border-ink/20 shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-ink text-white inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dialpad</span>
+              </span>
+              <span class="font-mono text-[10px] font-bold text-light-on-surface-variant">4 Funz.</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Cassaforte</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Permessi funzioni</p>
+            </div>
+          </button>
+
+          <button type="button" data-open-page="page-attivita" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-light-primary/10 text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+              </span>
+              <span class="font-mono text-[10px] font-bold text-light-primary">Live</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Log &amp; Grafico</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Attività e orari</p>
+            </div>
+          </button>
+
+          <button type="button" data-open-page="page-mappe" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-light-primary/10 text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">map</span>
+              </span>
+              <span id="hub-maps-pill" class="font-mono text-[10px] font-bold text-light-on-surface-variant">Offline</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Mappe Locali</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Download &amp; GPS</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- TIER 2 LAUNCHER CARDS (EACH OPENS A DEDICATED PAGE) -->
+        <div id="tier2-panel" hidden class="tier-panel grid grid-cols-2 gap-gutter-xs">
+          <button id="btn-open-profilo-card" type="button" data-open-page="page-profilo" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-light-primary text-light-on-primary inline-flex items-center justify-center font-headline text-title-md">L</span>
+              <span id="hub-profile-lock-badge" class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-error border border-light-outline-variant font-mono text-[10px] font-bold">
+                <span class="material-symbols-outlined text-[11px]" aria-hidden="true">lock</span>
+                <span>Bloccato</span>
+              </span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Profilo &amp; Mascotte</p>
+              <p id="hub-profile-lock-sub" class="font-body text-[11px] text-light-on-surface-variant truncate">Richiede setup completo</p>
+            </div>
+          </button>
+
+          <button type="button" data-open-page="page-contatti" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-light-primary/10 text-light-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contacts</span>
+              </span>
+              <span id="hub-contacts-pill" class="font-mono text-[10px] font-bold text-light-primary">4 attivi</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Contatti Sicuri</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Tel &amp; Social 8+</p>
+            </div>
+          </button>
+
+          <button type="button" data-open-page="page-pin" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-ink text-white inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">password</span>
+              </span>
+              <span class="font-mono text-[10px] font-bold text-light-on-surface-variant">4–6 Cifre</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">PIN Master</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Codice &amp; Tutore</p>
+            </div>
+          </button>
+
+          <button type="button" data-open-page="page-sistema" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-3 text-left flex flex-col justify-between gap-2 cursor-pointer">
+            <div class="flex items-center justify-between gap-1 w-full">
+              <span class="w-8 h-8 rounded-lg bg-light-surface-container text-light-on-surface inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+              </span>
+              <span class="font-mono text-[10px] font-bold text-light-on-surface-variant">Sistema</span>
+            </div>
+            <div>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight truncate">Sistema &amp; Info</p>
+              <p class="font-body text-[11px] text-light-on-surface-variant truncate">Account &amp; App</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- PERSISTENT PRIMARY SAVE ACTION -->
+        <button id="btn-save-settings" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="subtle-btn-beam w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-2.5 rounded-xl bg-light-primary text-light-on-primary shadow-sm font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">save</span>
+          <span id="save-settings-text" data-design-text-token="label-lg">Salva Preferenze</span>
+        </button>
+
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: BILANCIATO (USAGE TIME WITH CLOCK GRAPHIC)-->
+      <!-- ========================================================= -->
+      <div id="page-bilanciato" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section aria-label="Bilanciato — Controllo Tempo di Utilizzo" class="relative overflow-hidden rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <svg aria-hidden="true" viewBox="0 0 120 120" class="pointer-events-none absolute -right-4 -bottom-5 w-28 h-28 text-light-primary opacity-[0.07]">
+            <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="4"></circle>
+            <circle cx="60" cy="60" r="42" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 6"></circle>
+            <line x1="60" y1="60" x2="60" y2="28" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"></line>
+            <line x1="60" y1="60" x2="84" y2="72" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"></line>
+            <circle cx="60" cy="60" r="4" fill="currentColor"></circle>
+          </svg>
+
+          <div class="relative z-10 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">schedule</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Bilanciato</h2>
+            </div>
+            <span id="time-selected-label" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary border border-light-outline-variant font-mono text-[11px] font-bold tabular-nums shrink-0">60 min</span>
+          </div>
+          <p class="relative z-10 font-body text-[12px] text-light-on-surface-variant">
+            Impostazione <strong class="text-light-on-surface">Bilanciato</strong> per il controllo del tempo di utilizzo giornaliero sul dispositivo di Leo.
+          </p>
+          <div class="relative z-10 grid grid-cols-4 gap-gutter-xs">
+            <button type="button" data-mins="30 min" class="time-opt rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant py-2 font-mono text-mono-md cursor-pointer">30m</button>
+            <button type="button" data-mins="45 min" class="time-opt rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant py-2 font-mono text-mono-md cursor-pointer">45m</button>
+            <button type="button" data-mins="60 min" class="time-opt is-selected rounded-lg bg-light-primary text-light-on-primary border border-light-primary py-2 font-mono text-mono-md cursor-pointer">60m</button>
+            <button type="button" data-mins="90 min" class="time-opt rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant py-2 font-mono text-mono-md cursor-pointer">90m</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: CASSAFORTE PERMESSI                       -->
+      <!-- ========================================================= -->
+      <div id="page-cassaforte" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section id="cassaforte-permessi-section" aria-label="Cassaforte Permessi e Sicurezza per Funzione" class="rounded-xl bg-light-surface border-2 border-ink/20 shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-ink text-white px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-sky-pop shrink-0" aria-hidden="true">dialpad</span>
+              <h2 class="font-headline text-headline-sm text-white truncate" data-design-text-token="headline-sm">Cassaforte Permessi</h2>
+            </div>
+            <span id="vault-mode-badge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-white border border-white/20 font-label text-[11px] shrink-0">Impostazioni</span>
+          </div>
+
+          <div class="bg-light-surface-container border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+            <div class="relative flex items-center justify-center shrink-0">
+              <span class="absolute -top-1 z-10 w-2 h-2 rotate-45 bg-light-primary border border-white rounded-xs" aria-hidden="true"></span>
+              <div class="w-14 h-14 rounded-full bg-light-surface border border-light-outline-variant p-1 flex items-center justify-center shadow-xs">
+                <button id="safe-lock-dial-btn" type="button" aria-label="Ruota selettore cassaforte" aria-pressed="false" class="safe-dial-knob w-11 h-11 rounded-full bg-ink border-2 border-light-primary relative flex items-center justify-center cursor-pointer" style="transform: rotate(0deg);">
+                  <span class="absolute top-1 w-1 h-2 rounded-full bg-sky-pop" aria-hidden="true"></span>
+                  <span class="w-5 h-5 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+                    <span id="vault-dial-icon" class="material-symbols-outlined text-[12px] text-white" aria-hidden="true">lock_open</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <p id="vault-status-title" class="font-title text-title-md text-light-on-surface leading-tight truncate">Impostazioni Cassaforte Permessi</p>
+              <p id="vault-status-desc" class="font-body text-[11px] text-light-on-surface-variant leading-snug">Ruota la manopola per sigillare tutto o regola ogni funzione.</p>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <div class="feature-security-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex flex-col gap-1.5" data-feature="tv">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-light-on-surface truncate">Canali TV &amp; Siti</span>
+                <span class="feature-level-badge font-mono text-[11px] text-light-primary font-bold">Moderato</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-feature-level="Aperto" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Aperto</button>
+                <button type="button" data-feature-level="Moderato" aria-pressed="true" class="feature-level-btn is-selected rounded-md bg-light-primary text-light-on-primary border border-light-primary py-1 font-label text-[11px] cursor-pointer">Moderato</button>
+                <button type="button" data-feature-level="Bloccato" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Bloccato</button>
+              </div>
+            </div>
+
+            <div class="feature-security-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex flex-col gap-1.5" data-feature="quaderno">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-light-on-surface truncate">Quaderno &amp; GIF</span>
+                <span class="feature-level-badge font-mono text-[11px] text-light-primary font-bold">Aperto</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-feature-level="Aperto" aria-pressed="true" class="feature-level-btn is-selected rounded-md bg-light-primary text-light-on-primary border border-light-primary py-1 font-label text-[11px] cursor-pointer">Aperto</button>
+                <button type="button" data-feature-level="Moderato" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Moderato</button>
+                <button type="button" data-feature-level="Bloccato" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Bloccato</button>
+              </div>
+            </div>
+
+            <div class="feature-security-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex flex-col gap-1.5" data-feature="lens">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-light-on-surface truncate">Scopri (Lens)</span>
+                <span class="feature-level-badge font-mono text-[11px] text-light-primary font-bold">Moderato</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-feature-level="Aperto" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Aperto</button>
+                <button type="button" data-feature-level="Moderato" aria-pressed="true" class="feature-level-btn is-selected rounded-md bg-light-primary text-light-on-primary border border-light-primary py-1 font-label text-[11px] cursor-pointer">Moderato</button>
+                <button type="button" data-feature-level="Bloccato" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Bloccato</button>
+              </div>
+            </div>
+
+            <div class="feature-security-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex flex-col gap-1.5" data-feature="social">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-light-on-surface truncate">Social 8+</span>
+                <span class="feature-level-badge font-mono text-[11px] text-light-primary font-bold">Bloccato</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-feature-level="Aperto" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Aperto</button>
+                <button type="button" data-feature-level="Moderato" aria-pressed="false" class="feature-level-btn rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant py-1 font-label text-[11px] cursor-pointer">Moderato</button>
+                <button type="button" data-feature-level="Bloccato" aria-pressed="true" class="feature-level-btn is-selected rounded-md bg-light-primary text-light-on-primary border border-light-primary py-1 font-label text-[11px] cursor-pointer">Bloccato</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: REAL-TIME USAGE GRAPH & LOGS              -->
+      <!-- ========================================================= -->
+      <div id="page-attivita" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section aria-label="Dettaglio Grafico Attività e Log" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">monitoring</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface truncate">Attività &amp; Log Sistema</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-primary border border-light-outline-variant font-mono text-[11px] font-bold">Live</span>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="grid grid-cols-3 gap-gutter-xs">
+              <div class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2 text-center">
+                <p class="font-body text-[10px] text-light-on-surface-variant">Tempo Oggi</p>
+                <p class="font-mono text-title-md text-light-primary font-bold tabular-nums">42m</p>
+              </div>
+              <div class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2 text-center">
+                <p class="font-body text-[10px] text-light-on-surface-variant">Picco Orario</p>
+                <p class="font-mono text-title-md text-light-on-surface font-bold tabular-nums">16:00</p>
+              </div>
+              <div class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2 text-center">
+                <p class="font-body text-[10px] text-light-on-surface-variant">Top Funzione</p>
+                <p class="font-mono text-title-md text-light-on-surface font-bold truncate">Quaderno</p>
+              </div>
+            </div>
+
+            <div class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between text-[11px]">
+                <span class="font-label text-light-on-surface-variant">Timeline Sistema (min/ora)</span>
+                <span class="font-mono text-light-on-surface-variant tabular-nums">09:00 – 19:00</span>
+              </div>
+              <svg viewBox="0 0 320 96" class="w-full h-24 overflow-visible" role="img" aria-label="Grafico orario attività app di Leo">
+                <line x1="0" y1="20" x2="320" y2="20" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="48" x2="320" y2="48" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"></line>
+                <line x1="0" y1="76" x2="320" y2="76" stroke="#94A3B8" stroke-width="1"></line>
+                <rect x="14" y="64" width="22" height="12" rx="3" fill="#003FB4"></rect>
+                <rect x="66" y="56" width="22" height="20" rx="3" fill="#003FB4"></rect>
+                <rect x="118" y="66" width="22" height="10" rx="3" fill="#10B981"></rect>
+                <rect x="170" y="50" width="22" height="26" rx="3" fill="#003FB4"></rect>
+                <rect x="170" y="34" width="22" height="14" rx="3" fill="#10B981"></rect>
+                <rect x="222" y="46" width="22" height="30" rx="3" fill="#003FB4"></rect>
+                <rect x="222" y="26" width="22" height="18" rx="3" fill="#10B981"></rect>
+                <rect x="222" y="14" width="22" height="10" rx="3" fill="#F59E0B"></rect>
+                <rect x="274" y="62" width="22" height="14" rx="3" fill="#F59E0B"></rect>
+                <text x="25" y="90" text-anchor="middle" fill="#475569" font-size="10" font-family="Source Code Pro, monospace">09h</text>
+                <text x="77" y="90" text-anchor="middle" fill="#475569" font-size="10" font-family="Source Code Pro, monospace">11h</text>
+                <text x="129" y="90" text-anchor="middle" fill="#475569" font-size="10" font-family="Source Code Pro, monospace">13h</text>
+                <text x="181" y="90" text-anchor="middle" fill="#475569" font-size="10" font-family="Source Code Pro, monospace">15h</text>
+                <text x="233" y="90" text-anchor="middle" fill="#0F172A" font-weight="700" font-size="10" font-family="Source Code Pro, monospace">16h</text>
+                <text x="285" y="90" text-anchor="middle" fill="#475569" font-size="10" font-family="Source Code Pro, monospace">18h</text>
+              </svg>
+            </div>
+
+            <div class="grid grid-cols-3 gap-gutter-xs pt-0.5">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-xs bg-light-primary shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-[11px] text-light-on-surface truncate">Quaderno 18m</span>
+              </div>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-xs bg-emerald-pop shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-[11px] text-light-on-surface truncate">TV &amp; Siti 14m</span>
+              </div>
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2.5 h-2.5 rounded-xs bg-amber-pop shrink-0" aria-hidden="true"></span>
+                <span class="font-body text-[11px] text-light-on-surface truncate">Lens 10m</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: LOCAL OFFLINE MAPS                        -->
+      <!-- ========================================================= -->
+      <div id="page-mappe" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section id="offline-maps-section" aria-label="Mappe Offline e Tracciamento Locale" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">map</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface truncate">Mappe Offline &amp; Posizione</h2>
+            </div>
+            <span id="offline-maps-badge" class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-mono text-[11px] font-bold shrink-0">Da Scaricare</span>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-light-on-surface">Pacchetto Mappe Locale</span>
+                <span class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">48 MB · Area Urbana</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-light-surface border border-light-outline-variant overflow-hidden">
+                <div id="maps-download-bar" class="h-full bg-light-primary transition-all duration-300" style="width: 0%;"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button id="btn-download-maps" type="button" class="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-ink text-white font-label text-[11px] cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">download</span>
+                  <span id="btn-download-maps-label">1. Scarica Mappe</span>
+                </button>
+                <button id="btn-activate-maps" type="button" disabled aria-pressed="false" class="inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label text-[11px] opacity-55 cursor-not-allowed">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">my_location</span>
+                  <span id="btn-activate-maps-label">2. Attiva Offline</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- MANDATORY ONE-TIME OFFLINE MAP GPS CALIBRATION -->
+            <div id="maps-calibration-card" class="rounded-lg bg-light-surface-container border border-light-primary/30 p-2.5 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="material-symbols-outlined text-[15px] text-light-primary shrink-0" aria-hidden="true">gps_fixed</span>
+                  <span class="font-title text-title-md text-light-on-surface truncate">3. Calibrazione GPS Iniziale</span>
+                </div>
+                <span id="gps-calibration-badge" class="px-2 py-0.5 rounded-full bg-light-surface text-light-error border border-light-outline-variant font-mono text-[10px] font-bold shrink-0">Obbligatoria</span>
+              </div>
+              <p class="font-body text-[11px] text-light-on-surface-variant leading-snug">
+                Inizializzazione una tantum: sincronizza le coordinate GPS iniziali nella mappa locale prima di poter accedere o inserire i dati del profilo bambino.
+              </p>
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span id="gps-coords-readout" class="font-mono text-[10px] text-light-on-surface-variant tabular-nums truncate">Coordinate: In attesa di sync</span>
+                <button id="btn-calibrate-gps" type="button" class="inline-flex items-center justify-center gap-1 py-1.5 px-2.5 rounded-lg bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer shrink-0">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">satellite_alt</span>
+                  <span id="btn-calibrate-gps-label">Sincronizza GPS</span>
+                </button>
+              </div>
+              <div id="gps-location-confirm-prompt" hidden class="mt-1 rounded-lg bg-light-surface border border-light-primary/40 p-2 flex flex-col gap-1.5">
+                <p class="font-body text-[11px] text-light-on-surface leading-snug">
+                  Posizione rilevata: <strong class="font-bold">Via Roma 14, Milano</strong> (<span class="font-mono text-[10px]">45.4642° N, 9.1900° E</span>). La posizione rilevata è corretta?
+                </p>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <button id="btn-gps-retry" type="button" class="py-1.5 px-2 rounded-md bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-[11px] cursor-pointer">
+                    Rileva di nuovo
+                  </button>
+                  <button id="btn-gps-confirm-download" type="button" class="py-1.5 px-2 rounded-md bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">
+                    Sì, Scarica Mappe
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="local-maps-viewport" class="relative rounded-lg border border-light-outline-variant overflow-hidden bg-light-surface-container h-44">
+              <svg id="local-map-svg" viewBox="0 0 320 160" class="w-full h-full transition-transform duration-200 origin-center" role="img" aria-label="Mappa locale tracciamento sicuro di Leo">
+                <rect width="320" height="160" fill="#EFF6FF"></rect>
+                <rect x="18" y="16" width="84" height="52" rx="6" fill="#DCFCE7" stroke="#BBF7D0" stroke-width="1"></rect>
+                <rect x="216" y="88" width="88" height="56" rx="6" fill="#DCFCE7" stroke="#BBF7D0" stroke-width="1"></rect>
+                <path d="M0 44 H320 M0 106 H320 M118 0 V160 M204 0 V160" stroke="#FFFFFF" stroke-width="7"></path>
+                <path d="M0 44 H320 M0 106 H320 M118 0 V160 M204 0 V160" stroke="#CBD5E1" stroke-width="1"></path>
+                <circle id="map-boundary-circle" cx="160" cy="76" r="52" fill="rgba(0, 63, 180, 0.08)" stroke="#003FB4" stroke-width="1.5" stroke-dasharray="4 3"></circle>
+                <circle cx="118" cy="44" r="6" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="118" y="34" text-anchor="middle" fill="#0F172A" font-size="9" font-weight="700" font-family="Nunito, sans-serif">Casa</text>
+                <circle cx="204" cy="106" r="6" fill="#10B981" stroke="#FFFFFF" stroke-width="1.5"></circle>
+                <text x="204" y="122" text-anchor="middle" fill="#0F172A" font-size="9" font-weight="700" font-family="Nunito, sans-serif">Scuola</text>
+                <circle cx="164" cy="74" r="11" fill="rgba(0, 63, 180, 0.20)"></circle>
+                <circle cx="164" cy="74" r="6" fill="#003FB4" stroke="#FFFFFF" stroke-width="2"></circle>
+                <text x="164" y="62" text-anchor="middle" fill="#003FB4" font-size="10" font-weight="800" font-family="Fredoka, sans-serif">Leo</text>
+              </svg>
+              <div class="absolute right-2 top-2 flex flex-col gap-1">
+                <button id="map-zoom-in" type="button" aria-label="Ingrandisci mappa locale" class="w-7 h-7 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant shadow-xs flex items-center justify-center font-mono text-sm font-bold cursor-pointer">+</button>
+                <button id="map-zoom-out" type="button" aria-label="Riduci mappa locale" class="w-7 h-7 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant shadow-xs flex items-center justify-center font-mono text-sm font-bold cursor-pointer">-</button>
+                <button id="map-recenter" type="button" aria-label="Centra su Leo" class="w-7 h-7 rounded-md bg-light-surface text-light-primary border border-light-outline-variant shadow-xs flex items-center justify-center cursor-pointer">
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">my_location</span>
+                </button>
+              </div>
+              <div class="absolute left-2 bottom-2 px-2 py-0.5 rounded-md bg-light-surface/95 border border-light-outline-variant font-mono text-[10px] text-light-on-surface">
+                Via Roma 14 · 180m da Casa
+              </div>
+            </div>
+
+            <!-- SECURE 'SAFE LOCK' 30-40 KM LOCAL BOUNDARY INTERFACE -->
+            <div id="boundary-safe-lock-card" class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2.5 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="material-symbols-outlined text-[16px] text-light-primary shrink-0" aria-hidden="true">radar</span>
+                  <span class="font-title text-title-md text-light-on-surface truncate">Safe Lock Perimetro (30–40 km)</span>
+                </div>
+                <span id="boundary-lock-badge" class="px-2 py-0.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-mono text-[10px] font-bold shrink-0">35 km</span>
+              </div>
+              <p class="font-body text-[11px] text-light-on-surface-variant leading-snug">
+                Definisci e blocca il raggio massimo di interazione locale consentito attorno alla posizione sincronizzata.
+              </p>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[10px] text-light-on-surface-variant shrink-0">30 km</span>
+                <input id="boundary-radius-range" type="range" min="30" max="40" step="1" value="35" aria-label="Raggio perimetro locale in chilometri" class="flex-1 accent-light-primary cursor-pointer">
+                <span class="font-mono text-[10px] text-light-on-surface-variant shrink-0">40 km</span>
+              </div>
+              <div class="grid grid-cols-3 gap-1">
+                <button type="button" data-boundary-km="30" class="boundary-km-preset py-1 rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-mono text-[10px] font-bold cursor-pointer">30 km</button>
+                <button type="button" data-boundary-km="35" class="boundary-km-preset is-selected py-1 rounded-md bg-light-primary text-light-on-primary border border-light-primary font-mono text-[10px] font-bold cursor-pointer">35 km</button>
+                <button type="button" data-boundary-km="40" class="boundary-km-preset py-1 rounded-md bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-mono text-[10px] font-bold cursor-pointer">40 km</button>
+              </div>
+              <button id="btn-lock-boundary" type="button" aria-pressed="false" class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-ink text-white font-label text-[11px] cursor-pointer">
+                <span id="btn-lock-boundary-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">lock_open</span>
+                <span id="btn-lock-boundary-label">Attiva Safe Lock · 35 km</span>
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: PROFILO & MASCOTTE                        -->
+      <!-- ========================================================= -->
+      <div id="page-profilo" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section aria-label="Profilo e Mascotte" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+          <div id="profile-locked-banner" class="rounded-lg bg-light-surface-container border border-light-error/40 p-2.5 flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] text-light-error shrink-0" aria-hidden="true">lock</span>
+            <p class="font-body text-[11px] text-light-on-surface leading-snug">
+              Profilo bloccato: completa i controlli parentali e la calibrazione GPS delle mappe offline prima di inserire dati.
+            </p>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <div class="w-11 h-11 shrink-0 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md">L</div>
+              <div class="min-w-0">
+                <h2 class="font-headline text-headline-sm text-light-on-surface leading-tight">Leo Rossi</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Profilo attivo · 9 anni</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" data-age="under8" class="age-card rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant p-2.5 flex flex-col gap-0.5 text-left cursor-pointer">
+              <span class="font-headline text-title-md leading-tight">Sotto 8 anni</span>
+              <span class="font-body text-[11px] text-light-on-surface-variant leading-snug">Solo libri e giochi offline.</span>
+            </button>
+            <button type="button" data-age="plus8" class="age-card is-selected rounded-lg bg-light-primary text-light-on-primary border border-light-primary p-2.5 flex flex-col gap-0.5 text-left cursor-pointer">
+              <span class="font-headline text-title-md leading-tight">Da 8 anni in su</span>
+              <span class="font-body text-[11px] opacity-90 leading-snug">Rubrica e social chiuso.</span>
+            </button>
+          </div>
+
+          <div id="mascot-customization-section" class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <label for="mascot-name-input" class="font-label text-label-sm text-light-on-surface-variant shrink-0">Mascotte:</label>
+              <input id="mascot-name-input" type="text" value="Leo" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-body-md focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface-variant">Colore Bandana</span>
+                <span id="bandana-selected-label" class="font-label text-label-sm text-light-primary">Arancio</span>
+              </div>
+              <div class="grid grid-cols-5 gap-1.5">
+                <button type="button" data-bandana-color="Arancio" aria-pressed="true" class="bandana-color-btn is-selected py-1.5 px-1 rounded-lg bg-light-primary text-light-on-primary border border-light-primary font-label text-[11px] text-center cursor-pointer">Arancio</button>
+                <button type="button" data-bandana-color="Giallo" aria-pressed="false" class="bandana-color-btn py-1.5 px-1 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-[11px] text-center cursor-pointer">Giallo</button>
+                <button type="button" data-bandana-color="Blu" aria-pressed="false" class="bandana-color-btn py-1.5 px-1 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-[11px] text-center cursor-pointer">Blu</button>
+                <button type="button" data-bandana-color="Verde" aria-pressed="false" class="bandana-color-btn py-1.5 px-1 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-[11px] text-center cursor-pointer">Verde</button>
+                <button type="button" data-bandana-color="Viola" aria-pressed="false" class="bandana-color-btn py-1.5 px-1 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-[11px] text-center cursor-pointer">Viola</button>
+              </div>
+            </div>
+
+            <!-- MOBI VISIBILITY OVERLAY PERMISSION TOGGLE -->
+            <div id="mobi-overlay-permission-card" class="mt-1 rounded-xl bg-light-surface-container border border-light-outline-variant p-2.5 flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-headline text-title-sm text-light-on-surface leading-tight">Overlay Visibilità Mobi</p>
+                  <p class="font-body text-[11px] text-light-on-surface-variant leading-snug">Mostra o blocca Mobi sopra le app durante l&#39;uso.</p>
+                </div>
+                <span id="mobi-overlay-status-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary font-mono text-[10px] font-bold shrink-0">Always Allow</span>
+              </div>
+              <div role="group" aria-label="Permesso overlay visibilità Mobi" class="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-light-surface border border-light-outline-variant">
+                <button type="button" data-mobi-overlay="allow" aria-pressed="true" class="mobi-overlay-toggle-btn is-selected py-1.5 px-2 rounded-md bg-light-primary text-light-on-primary font-label text-[11px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility</span>
+                  <span>Always Allow</span>
+                </button>
+                <button type="button" data-mobi-overlay="block" aria-pressed="false" class="mobi-overlay-toggle-btn py-1.5 px-2 rounded-md bg-transparent text-light-on-surface-variant font-label text-[11px] font-bold inline-flex items-center justify-center gap-1 cursor-pointer">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">visibility_off</span>
+                  <span>Block</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: CONTATTI APPROVATI                        -->
+      <!-- ========================================================= -->
+      <div id="page-contatti" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section id="contacts-approval-section" aria-label="Contatti Approvati" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-headline-sm text-light-on-surface">Contatti Approvati</h2>
+            <span id="approved-contacts-count" class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-[11px] font-bold tabular-nums">4 attivi</span>
+          </div>
+
+          <div id="approved-contacts-list" class="flex flex-col gap-1.5">
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate leading-tight">Mamma (Elena)</p>
+                <p class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">+39 340 555 0199</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Tel</button>
+                <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Social</button>
+              </div>
+            </div>
+
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate leading-tight">Papà (Marco)</p>
+                <p class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">+39 347 882 1140</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Tel</button>
+                <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Social</button>
+              </div>
+            </div>
+
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate leading-tight">Nonna Lucia</p>
+                <p class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">+39 333 901 4421</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Tel</button>
+                <button type="button" data-perm="social" aria-pressed="false" class="perm-toggle px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label text-[11px] cursor-pointer">Social</button>
+              </div>
+            </div>
+
+            <div class="contact-perm-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate leading-tight">Samuele (Scuola)</p>
+                <p class="font-mono text-[11px] text-light-on-surface-variant tabular-nums">@samu_kid8</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-perm="phone" aria-pressed="false" class="perm-toggle px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-label text-[11px] cursor-pointer">Tel</button>
+                <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Social</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-gutter-xs flex flex-col gap-1.5">
+            <div class="flex gap-1.5">
+              <input id="new-contact-name" type="text" placeholder="Nome (es. Zio Luca)" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-body-sm focus:ring-0">
+              <input id="new-contact-info" type="text" placeholder="Tel o @utente" class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-label-sm focus:ring-0">
+            </div>
+            <button id="btn-add-approved-contact" type="button" class="subtle-btn-beam w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">person_add</span>
+              <span>Approva e Aggiungi Contatto</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: CAMBIO PIN MASTER                         -->
+      <!-- ========================================================= -->
+      <div id="page-pin" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section id="master-pin-section" aria-label="Cambio PIN Master" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm overflow-hidden flex flex-col">
+          <div class="bg-light-surface-container border-b border-light-outline-variant px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">password</span>
+              <h2 class="font-headline text-headline-sm text-light-on-surface truncate">Cambio PIN Master</h2>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-mono text-[11px] font-bold shrink-0">4–6 Cifre</span>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-sm">
+            <p class="font-body text-[12px] text-light-on-surface-variant">
+              Codice principale richiesto per sbloccare l&#39;Hub Genitori e modificare la Cassaforte Permessi.
+            </p>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div class="flex flex-col gap-0.5">
+                <label for="master-pin-current" class="font-body text-[11px] text-light-on-surface-variant">PIN Attuale</label>
+                <input id="master-pin-current" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-body-sm text-center tracking-widest focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <label for="master-pin-new" class="font-body text-[11px] text-light-on-surface-variant">Nuovo PIN</label>
+                <input id="master-pin-new" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-body-sm text-center tracking-widest focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <label for="master-pin-confirm" class="font-body text-[11px] text-light-on-surface-variant">Conferma</label>
+                <input id="master-pin-confirm" type="password" inputmode="numeric" maxlength="6" placeholder="••••" class="w-full px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-body-sm text-center tracking-widest focus:ring-0">
+              </div>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span id="master-pin-feedback" class="font-body text-[11px] text-light-on-surface-variant"></span>
+              <button id="btn-update-master-pin" type="button" class="px-3.5 py-1.5 rounded-lg bg-ink text-white font-label text-label-sm cursor-pointer shrink-0">
+                Aggiorna PIN Master
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- DEDICATED PAGE: TUTORE & SISTEMA                          -->
+      <!-- ========================================================= -->
+      <div id="page-sistema" data-page-view="subpage" hidden class="flex flex-col gap-gutter-md">
+        <button type="button" data-back-overview class="self-start inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant font-label text-label-sm text-light-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Torna all&#39;Hub</span>
+        </button>
+
+        <section id="guardian-security-section" aria-label="Dati Tutore e Sistema" class="rounded-xl bg-light-surface border border-light-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-sm text-light-on-surface">Tutore &amp; Sicurezza Account</h2>
+          <div class="grid grid-cols-2 gap-1.5">
+            <div class="flex flex-col gap-0.5">
+              <label for="admin-name" class="font-body text-[11px] text-light-on-surface-variant">Tutore</label>
+              <input id="admin-name" type="text" value="Elena Rossi" class="w-full px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-body-sm focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <label for="admin-phone" class="font-body text-[11px] text-light-on-surface-variant">Emergenza</label>
+              <input id="admin-phone" type="tel" value="+39 340 555 0199" class="w-full px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-mono text-[11px] tabular-nums focus:ring-0">
+            </div>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <label for="admin-email" class="font-body text-[11px] text-light-on-surface-variant">Email di Recupero PIN</label>
+            <input id="admin-email" type="email" value="elena.rossi@famiglia.it" class="w-full px-2.5 py-1.5 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-body text-body-sm focus:ring-0">
+          </div>
+
+          <button id="btn-uninstall-app" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-light-error text-light-on-error font-label text-label-sm cursor-pointer">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">delete_forever</span>
+            <span>Disinstalla Applicazione</span>
+          </button>
+
+          <div class="rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant p-2.5 flex items-center gap-2.5">
+            <img src="images/image_1.png" alt="Giovanni Burdi — WebMaster &amp; Developer" class="w-9 h-9 shrink-0 rounded-lg border border-light-outline-variant object-cover">
+            <div class="min-w-0 flex-1">
+              <p class="font-label text-[11px] text-light-on-surface-variant">Contatto Ufficiale · © 2026</p>
+              <p class="font-headline text-title-md text-light-on-surface leading-tight">Giovanni Burdi · Web Developer</p>
+              <p class="font-body text-[11px] text-light-primary">giovanni.burdi@gmail.com · The ROI Architect™</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- HIDDEN VERTICAL EDGE BUTTONS FOR QUICK PAGE ACCESS TO SECURITY SECTIONS -->
+  <button id="edge-btn-guardian" type="button" aria-label="Apri pagina PIN Master e Tutore" data-open-page="page-pin" style="writing-mode: vertical-rl;" class="edge-security-btn fixed left-0 top-1/2 -translate-y-1/2 -translate-x-[70%] hover:translate-x-0 focus:translate-x-0 transition-transform duration-200 z-30 py-3 px-1.5 rounded-r-lg bg-ink text-white border border-l-0 border-white/25 shadow-sm inline-flex items-center gap-1 font-label text-[10px] tracking-wide cursor-pointer">
+    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">vpn_key</span>
+    <span>Tutore &amp; PIN</span>
+  </button>
+
+  <button id="edge-btn-casaforte" type="button" aria-label="Apri pagina Casaforte per gestione indipendente funzioni" data-open-page="page-cassaforte" style="writing-mode: vertical-rl;" class="edge-security-btn fixed right-0 top-1/2 -translate-y-1/2 translate-x-[70%] hover:translate-x-0 focus:translate-x-0 transition-transform duration-200 z-30 py-3 px-1.5 rounded-l-lg bg-ink text-white border border-r-0 border-white/25 shadow-sm inline-flex items-center gap-1 font-label text-[10px] tracking-wide cursor-pointer">
+    <span class="material-symbols-outlined text-[13px]" aria-hidden="true">dialpad</span>
+    <span>Casaforte</span>
+  </button>
+
+  <!-- POP-UP WARNING MODAL: GLOBAL CHILD PROFILE LOCK -->
+  <div id="profile-lock-modal" role="dialog" aria-modal="true" aria-labelledby="profile-lock-modal-title" hidden class="fixed inset-0 z-50 bg-ink/60 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-sm rounded-xl bg-light-surface border-2 border-light-error/40 shadow-lg overflow-hidden flex flex-col">
+      <div class="bg-ink text-white px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-outlined text-[18px] text-amber-pop shrink-0" aria-hidden="true">warning</span>
+          <h2 id="profile-lock-modal-title" class="font-headline text-headline-sm text-white truncate">Profilo Bambino Bloccato</h2>
+        </div>
+        <button id="btn-close-lock-modal" type="button" aria-label="Chiudi avviso" class="w-7 h-7 rounded-md bg-white/10 text-white inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-gutter-md flex flex-col gap-gutter-sm">
+        <p class="font-body text-body-sm text-light-on-surface leading-snug">
+          Il profilo di Leo resta inaccessibile finché tutti i controlli parentali e la calibrazione GPS iniziale delle mappe offline non sono completati.
+        </p>
+        <div class="rounded-lg bg-light-surface-container border border-light-outline-variant p-2.5 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-body text-light-on-surface">1. Dipendenze Sicurezza (Rete &amp; PIN)</span>
+            <span id="modal-status-deps" class="font-mono font-bold text-emerald-pop">Attive</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="font-body text-light-on-surface">2. Calibrazione GPS Mappe Offline</span>
+            <span id="modal-status-gps" class="font-mono font-bold text-light-error">Richiesta</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5 pt-1">
+          <button id="btn-modal-dismiss" type="button" class="py-2 px-3 rounded-lg bg-light-surface-container text-light-on-surface border border-light-outline-variant font-label text-label-sm cursor-pointer">
+            Chiudi
+          </button>
+          <button id="btn-modal-go-maps" type="button" class="py-2 px-3 rounded-lg bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer">
+            Calibra Mappe
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- REALISTIC RESPONSIVE CURSOR & CLICK FEEDBACK -->
+  <div id="cursor-click-ring" class="cursor-ring" aria-hidden="true"></div>
+  <div id="custom-cursor" class="custom-cursor" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M4.5 2.5L19.5 11.2L12.6 13.1L9.6 19.6L4.5 2.5Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"></path>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      // Zero-Scroll Multi-Page Navigation
+      const pageTitles = {
+        overview: { title: 'Hub Genitori', sub: 'Backend Privato · Separato da Leo' },
+        'page-bilanciato': { title: 'Bilanciato', sub: 'Controllo Tempo di Utilizzo' },
+        'page-cassaforte': { title: 'Cassaforte Permessi', sub: 'Gestione Indipendente Funzioni' },
+        'page-attivita': { title: 'Attività in Tempo Reale', sub: 'Log Sistema & Orari' },
+        'page-mappe': { title: 'Mappe Offline', sub: 'Tracciamento Sicuro Locale' },
+        'page-profilo': { title: 'Profilo & Mascotte', sub: 'Leo Rossi · 9 anni' },
+        'page-contatti': { title: 'Contatti Approvati', sub: 'Permessi Tel & Social' },
+        'page-pin': { title: 'Cambio PIN Master', sub: 'Sicurezza Accesso Genitori' },
+        'page-sistema': { title: 'Tutore & Sistema', sub: 'Dati Account & App' }
+      };
+      const allViews = document.querySelectorAll('[data-page-view]');
+      const headerTitle = document.getElementById('header-page-title');
+      const headerSub = document.getElementById('header-page-subtitle');
+      let currentPageId = 'overview';
+      let mapsCalibrated = false;
+
+      const lockModal = document.getElementById('profile-lock-modal');
+      const modalStatusDeps = document.getElementById('modal-status-deps');
+      const modalStatusGps = document.getElementById('modal-status-gps');
+      const hubProfileLockBadge = document.getElementById('hub-profile-lock-badge');
+      const hubProfileLockSub = document.getElementById('hub-profile-lock-sub');
+      const profileLockedBanner = document.getElementById('profile-locked-banner');
+      const mascotNameInput = document.getElementById('mascot-name-input');
+
+      function areDepsActive() {
+        const toggles = Array.from(document.querySelectorAll('.dep-security-toggle'));
+        return toggles.length > 0 && toggles.every((b) => b.getAttribute('aria-pressed') === 'true');
+      }
+
+      function isProfileUnlocked() {
+        return mapsCalibrated && areDepsActive();
+      }
+
+      function syncProfileLockUI() {
+        const unlocked = isProfileUnlocked();
+        const depsOk = areDepsActive();
+        if (hubProfileLockBadge) {
+          hubProfileLockBadge.innerHTML = unlocked
+            ? '<span>9 anni</span>'
+            : '<span class="material-symbols-outlined text-[11px]" aria-hidden="true">lock</span><span>Bloccato</span>';
+          hubProfileLockBadge.className = unlocked
+            ? 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-light-surface-container text-emerald-pop border border-light-outline-variant font-mono text-[10px] font-bold'
+            : 'inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-error border border-light-outline-variant font-mono text-[10px] font-bold';
+        }
+        if (hubProfileLockSub) {
+          hubProfileLockSub.textContent = unlocked ? 'Età e bandana' : 'Richiede setup completo';
+        }
+        if (profileLockedBanner) {
+          profileLockedBanner.hidden = unlocked;
+        }
+        if (mascotNameInput) {
+          mascotNameInput.readOnly = !unlocked;
+        }
+        if (modalStatusDeps) {
+          modalStatusDeps.textContent = depsOk ? 'Attive' : 'In Pausa';
+          modalStatusDeps.className = depsOk ? 'font-mono font-bold text-emerald-pop' : 'font-mono font-bold text-light-error';
+        }
+        if (modalStatusGps) {
+          modalStatusGps.textContent = mapsCalibrated ? 'Sincronizzata' : 'Richiesta';
+          modalStatusGps.className = mapsCalibrated ? 'font-mono font-bold text-emerald-pop' : 'font-mono font-bold text-light-error';
+        }
+      }
+
+      function showLockWarningModal() {
+        syncProfileLockUI();
+        if (lockModal) lockModal.hidden = false;
+      }
+
+      function hideLockWarningModal() {
+        if (lockModal) lockModal.hidden = true;
+      }
+
+      document.getElementById('btn-close-lock-modal')?.addEventListener('click', hideLockWarningModal);
+      document.getElementById('btn-modal-dismiss')?.addEventListener('click', hideLockWarningModal);
+      document.getElementById('btn-modal-go-maps')?.addEventListener('click', () => {
+        hideLockWarningModal();
+        openPage('page-mappe');
+      });
+
+      function openPage(pageId) {
+        if (pageId === 'page-profilo' && !isProfileUnlocked()) {
+          showLockWarningModal();
+          return;
+        }
+        allViews.forEach((v) => {
+          const isOverview = v.id === 'hub-overview-page' && pageId === 'overview';
+          const isMatch = v.id === pageId || isOverview;
+          v.hidden = !isMatch;
+        });
+        currentPageId = pageId;
+        const meta = pageTitles[pageId] || pageTitles.overview;
+        if (headerTitle) headerTitle.textContent = meta.title;
+        if (headerSub) headerSub.textContent = meta.sub;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      document.querySelectorAll('[data-open-page]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const target = el.getAttribute('data-open-page');
+          if (target) openPage(target);
+        });
+      });
+
+      document.querySelectorAll('[data-back-overview]').forEach((btn) => {
+        btn.addEventListener('click', () => openPage('overview'));
+      });
+
+      document.getElementById('header-back-btn')?.addEventListener('click', () => {
+        if (currentPageId !== 'overview') {
+          openPage('overview');
+        }
+      });
+
+      document.getElementById('page-profilo')?.addEventListener('click', (e) => {
+        if (!isProfileUnlocked() && e.target instanceof Element && e.target.closest('input, button:not([data-back-overview])')) {
+          e.preventDefault();
+          e.stopPropagation();
+          showLockWarningModal();
+        }
+      }, true);
+
+      // Top Two Prominent Security Dependency Toggles
+      document.querySelectorAll('.dep-security-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          btn.textContent = next ? 'Attivo' : 'In Pausa';
+          btn.classList.toggle('is-active', next);
+          btn.classList.toggle('bg-light-primary', next);
+          btn.classList.toggle('text-light-on-primary', next);
+          btn.classList.toggle('bg-light-surface-container', !next);
+          btn.classList.toggle('text-light-on-surface-variant', !next);
+          btn.classList.toggle('border', !next);
+          btn.classList.toggle('border-light-outline-variant', !next);
+          syncProfileLockUI();
+        });
+      });
+
+      syncProfileLockUI();
+
+      // Strict Two-Level Hierarchy Navigation
+      const tierBtns = document.querySelectorAll('[data-tier-btn]');
+      const tierPanels = {
+        tier1: document.getElementById('tier1-panel'),
+        tier2: document.getElementById('tier2-panel')
+      };
+      tierBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tier-btn');
+          tierBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('is-active', active);
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-transparent', !active);
+            b.classList.toggle('text-light-on-surface-variant', !active);
+          });
+          Object.keys(tierPanels).forEach((key) => {
+            if (tierPanels[key]) tierPanels[key].hidden = key !== target;
+          });
+        });
+      });
+
+      // Cassaforte Safe-Lock Dial + Independent Per-Feature Security Configuration
+      const vaultDialBtn = document.getElementById('safe-lock-dial-btn');
+      const vaultDialIcon = document.getElementById('vault-dial-icon');
+      const vaultModeBadge = document.getElementById('vault-mode-badge');
+      const vaultStatusTitle = document.getElementById('vault-status-title');
+      const vaultStatusDesc = document.getElementById('vault-status-desc');
+      let vaultSealed = false;
+      const savedFeatureLevels = new Map();
+
+      function applyFeatureLevel(row, level) {
+        const badge = row.querySelector('.feature-level-badge');
+        const btns = row.querySelectorAll('.feature-level-btn');
+        btns.forEach((b) => {
+          const active = b.getAttribute('data-feature-level') === level;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('is-selected', active);
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('border-light-primary', active);
+          b.classList.toggle('bg-light-surface', !active);
+          b.classList.toggle('text-light-on-surface-variant', !active);
+          b.classList.toggle('border-light-outline-variant', !active);
+        });
+        if (badge) badge.textContent = level;
+      }
+
+      function updateVaultVisuals(sealed) {
+        vaultSealed = sealed;
+        if (vaultDialBtn) {
+          vaultDialBtn.style.transform = sealed ? 'rotate(90deg)' : 'rotate(0deg)';
+          vaultDialBtn.setAttribute('aria-pressed', String(sealed));
+        }
+        if (vaultDialIcon) vaultDialIcon.textContent = sealed ? 'lock' : 'lock_open';
+        if (vaultModeBadge) vaultModeBadge.textContent = sealed ? 'Sigillata' : 'Impostazioni';
+        if (vaultStatusTitle) vaultStatusTitle.textContent = sealed ? 'Cassaforte Sigillata' : 'Impostazioni Cassaforte Permessi';
+        if (vaultStatusDesc) {
+          vaultStatusDesc.textContent = sealed
+            ? 'Tutte le funzioni bloccate. Ruota di nuovo per ripristinare.'
+            : 'Ruota la manopola per sigillare tutto o regola ogni funzione.';
+        }
+      }
+
+      vaultDialBtn?.addEventListener('click', () => {
+        const rows = document.querySelectorAll('.feature-security-row');
+        if (!vaultSealed) {
+          rows.forEach((row) => {
+            const key = row.getAttribute('data-feature') || '';
+            const current = row.querySelector('.feature-level-badge')?.textContent || 'Moderato';
+            savedFeatureLevels.set(key, current);
+            applyFeatureLevel(row, 'Bloccato');
+          });
+          updateVaultVisuals(true);
+        } else {
+          rows.forEach((row) => {
+            const key = row.getAttribute('data-feature') || '';
+            const prev = savedFeatureLevels.get(key) || 'Moderato';
+            applyFeatureLevel(row, prev);
+          });
+          updateVaultVisuals(false);
+        }
+      });
+
+      document.querySelectorAll('.feature-security-row').forEach((row) => {
+        row.querySelectorAll('.feature-level-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const level = btn.getAttribute('data-feature-level') || 'Moderato';
+            applyFeatureLevel(row, level);
+            if (vaultSealed && level !== 'Bloccato') {
+              updateVaultVisuals(false);
+            }
+          });
+        });
+      });
+
+      // Mascot Bandana Color
+      const bandanaLabel = document.getElementById('bandana-selected-label');
+      document.querySelectorAll('.bandana-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.bandana-color-btn').forEach((b) => {
+            b.classList.remove('is-selected', 'bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface', 'border-light-outline-variant');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'border-light-outline-variant');
+          btn.classList.add('is-selected', 'bg-light-primary', 'text-light-on-primary', 'border-light-primary');
+          btn.setAttribute('aria-pressed', 'true');
+          if (bandanaLabel) bandanaLabel.textContent = btn.getAttribute('data-bandana-color') || 'Arancio';
+        });
+      });
+
+      // Mobi Visibility Overlay Permission Toggle (Always Allow / Block)
+      const mobiOverlayBadge = document.getElementById('mobi-overlay-status-badge');
+      document.querySelectorAll('.mobi-overlay-toggle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-mobi-overlay');
+          const isAllow = mode === 'allow';
+          document.querySelectorAll('.mobi-overlay-toggle-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('is-selected', active);
+            b.classList.remove('bg-light-primary', 'text-light-on-primary', 'bg-light-error', 'text-white', 'bg-transparent', 'text-light-on-surface-variant');
+            if (active) {
+              b.classList.add(isAllow ? 'bg-light-primary' : 'bg-light-error', isAllow ? 'text-light-on-primary' : 'text-white');
+            } else {
+              b.classList.add('bg-transparent', 'text-light-on-surface-variant');
+            }
+          });
+          if (mobiOverlayBadge) {
+            mobiOverlayBadge.textContent = isAllow ? 'Always Allow' : 'Block';
+            mobiOverlayBadge.classList.toggle('bg-light-primary', isAllow);
+            mobiOverlayBadge.classList.toggle('text-light-on-primary', isAllow);
+            mobiOverlayBadge.classList.toggle('bg-light-error', !isAllow);
+            mobiOverlayBadge.classList.toggle('text-white', !isAllow);
+          }
+        });
+      });
+
+      // Age Profile Selection
+      document.querySelectorAll('.age-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.age-card').forEach((c) => {
+            c.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary', 'is-selected');
+            c.classList.add('bg-light-surface-container', 'text-light-on-surface', 'border-light-outline-variant');
+          });
+          card.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'border-light-outline-variant');
+          card.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary', 'is-selected');
+        });
+      });
+
+      // Daily Time Limit Selection
+      const timeLabel = document.getElementById('time-selected-label');
+      const hubBilanciatoPill = document.getElementById('hub-bilanciato-pill');
+      document.querySelectorAll('.time-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.time-opt').forEach((b) => {
+            b.classList.remove('bg-light-primary', 'text-light-on-primary', 'border-light-primary', 'is-selected');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface', 'border-light-outline-variant');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface', 'border-light-outline-variant');
+          btn.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary', 'is-selected');
+          const mins = btn.getAttribute('data-mins') || '60 min';
+          if (timeLabel) timeLabel.textContent = mins;
+          if (hubBilanciatoPill) hubBilanciatoPill.textContent = mins;
+        });
+      });
+
+      // Save Action Feedback
+      document.getElementById('btn-save-settings')?.addEventListener('click', () => {
+        const txt = document.getElementById('save-settings-text');
+        if (txt) {
+          txt.textContent = 'Preferenze Salvate!';
+          setTimeout(() => { txt.textContent = 'Salva Preferenze'; }, 1600);
+        }
+      });
+
+      // Approved Contacts
+      const contactsList = document.getElementById('approved-contacts-list');
+      const contactsCount = document.getElementById('approved-contacts-count');
+      const hubContactsPill = document.getElementById('hub-contacts-pill');
+      function updateContactsCount() {
+        if (!contactsList || !contactsCount) return;
+        const rows = contactsList.querySelectorAll('.contact-perm-row');
+        let active = 0;
+        rows.forEach((row) => {
+          if (row.querySelector('.perm-toggle[aria-pressed="true"]')) active++;
+        });
+        contactsCount.textContent = `${active} attivi`;
+        if (hubContactsPill) hubContactsPill.textContent = `${active} attivi`;
+      }
+      function bindPermToggle(btn) {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          btn.classList.toggle('is-selected', next);
+          btn.classList.toggle('bg-light-primary', next);
+          btn.classList.toggle('text-light-on-primary', next);
+          btn.classList.toggle('bg-light-surface', !next);
+          btn.classList.toggle('text-light-on-surface-variant', !next);
+          btn.classList.toggle('border', !next);
+          btn.classList.toggle('border-light-outline-variant', !next);
+          updateContactsCount();
+        });
+      }
+      document.querySelectorAll('.perm-toggle').forEach(bindPermToggle);
+
+      document.getElementById('btn-add-approved-contact')?.addEventListener('click', () => {
+        const nameInput = document.getElementById('new-contact-name');
+        const infoInput = document.getElementById('new-contact-info');
+        const name = (nameInput?.value || '').trim() || 'Zio Luca';
+        const info = (infoInput?.value || '').trim() || '+39 339 120 4455';
+        if (!contactsList) return;
+        const row = document.createElement('div');
+        row.className = 'contact-perm-row rounded-lg bg-light-surface-container border border-light-outline-variant p-2 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-title text-title-md text-light-on-surface truncate leading-tight"></p>
+            <p class="font-mono text-[11px] text-light-on-surface-variant tabular-nums"></p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-perm="phone" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Tel</button>
+            <button type="button" data-perm="social" aria-pressed="true" class="perm-toggle is-selected px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-[11px] cursor-pointer">Social</button>
+          </div>`;
+        row.querySelector('.font-title').textContent = name;
+        row.querySelector('.font-mono').textContent = info;
+        row.querySelectorAll('.perm-toggle').forEach(bindPermToggle);
+        contactsList.appendChild(row);
+        if (nameInput) nameInput.value = '';
+        if (infoInput) infoInput.value = '';
+        updateContactsCount();
+      });
+
+      // Master PIN Change Validation
+      document.getElementById('btn-update-master-pin')?.addEventListener('click', () => {
+        const cur = document.getElementById('master-pin-current');
+        const nw = document.getElementById('master-pin-new');
+        const cfm = document.getElementById('master-pin-confirm');
+        const fb = document.getElementById('master-pin-feedback');
+        const vNew = (nw?.value || '').trim();
+        const vCfm = (cfm?.value || '').trim();
+        if (!fb) return;
+        if (vNew.length < 4 || vNew !== vCfm) {
+          fb.textContent = 'Inserisci 4–6 cifre uguali.';
+          fb.className = 'font-body text-[11px] text-light-error';
+          return;
+        }
+        fb.textContent = 'PIN Master aggiornato.';
+        fb.className = 'font-body text-[11px] text-emerald-pop font-bold';
+        if (cur) cur.value = '';
+        if (nw) nw.value = '';
+        if (cfm) cfm.value = '';
+      });
+
+      // Local Offline Maps: Manual Download -> Activation + Local Zoom/Center
+      const btnDownloadMaps = document.getElementById('btn-download-maps');
+      const btnDownloadMapsLabel = document.getElementById('btn-download-maps-label');
+      const btnActivateMaps = document.getElementById('btn-activate-maps');
+      const btnActivateMapsLabel = document.getElementById('btn-activate-maps-label');
+      const mapsDownloadBar = document.getElementById('maps-download-bar');
+      const offlineMapsBadge = document.getElementById('offline-maps-badge');
+      const hubMapsPill = document.getElementById('hub-maps-pill');
+      const localMapSvg = document.getElementById('local-map-svg');
+      let mapsDownloaded = false;
+      let mapsActivated = false;
+      let mapZoom = 1;
+
+      btnDownloadMaps?.addEventListener('click', () => {
+        if (mapsDownloaded) return;
+        if (btnDownloadMapsLabel) btnDownloadMapsLabel.textContent = 'Scaricamento...';
+        if (mapsDownloadBar) mapsDownloadBar.style.width = '100%';
+        setTimeout(() => {
+          mapsDownloaded = true;
+          if (btnDownloadMapsLabel) btnDownloadMapsLabel.textContent = 'Scaricate (48 MB)';
+          if (offlineMapsBadge) offlineMapsBadge.textContent = 'Pronte Offline';
+          if (hubMapsPill) hubMapsPill.textContent = 'Pronte';
+          if (btnActivateMaps) {
+            btnActivateMaps.disabled = false;
+            btnActivateMaps.classList.remove('opacity-55', 'cursor-not-allowed');
+            btnActivateMaps.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary', 'cursor-pointer');
+          }
+        }, 320);
+      });
+
+      btnActivateMaps?.addEventListener('click', () => {
+        if (!mapsDownloaded) return;
+        mapsActivated = !mapsActivated;
+        btnActivateMaps.setAttribute('aria-pressed', String(mapsActivated));
+        if (btnActivateMapsLabel) {
+          btnActivateMapsLabel.textContent = mapsActivated ? 'Offline Attivo' : '2. Attiva Offline';
+        }
+        if (offlineMapsBadge) {
+          offlineMapsBadge.textContent = mapsActivated ? 'Attive Offline' : 'Pronte Offline';
+        }
+        if (hubMapsPill) {
+          hubMapsPill.textContent = mapsActivated ? 'Attive' : 'Pronte';
+        }
+      });
+
+      const btnCalibrateGps = document.getElementById('btn-calibrate-gps');
+      const btnCalibrateGpsLabel = document.getElementById('btn-calibrate-gps-label');
+      const gpsCalibrationBadge = document.getElementById('gps-calibration-badge');
+      const gpsCoordsReadout = document.getElementById('gps-coords-readout');
+      const gpsConfirmPrompt = document.getElementById('gps-location-confirm-prompt');
+      const btnGpsRetry = document.getElementById('btn-gps-retry');
+      const btnGpsConfirmDownload = document.getElementById('btn-gps-confirm-download');
+
+      function runOfflineMapDownload(autoActivate) {
+        if (mapsDownloaded) {
+          if (autoActivate && !mapsActivated) btnActivateMaps?.click();
+          return;
+        }
+        if (btnDownloadMapsLabel) btnDownloadMapsLabel.textContent = 'Scaricamento...';
+        if (mapsDownloadBar) mapsDownloadBar.style.width = '100%';
+        setTimeout(() => {
+          mapsDownloaded = true;
+          if (btnDownloadMapsLabel) btnDownloadMapsLabel.textContent = 'Scaricate (48 MB)';
+          if (offlineMapsBadge) offlineMapsBadge.textContent = 'Pronte Offline';
+          if (hubMapsPill) hubMapsPill.textContent = 'Pronte';
+          if (btnActivateMaps) {
+            btnActivateMaps.disabled = false;
+            btnActivateMaps.classList.remove('opacity-55', 'cursor-not-allowed');
+            btnActivateMaps.classList.add('bg-light-primary', 'text-light-on-primary', 'border-light-primary', 'cursor-pointer');
+          }
+          if (autoActivate && !mapsActivated) {
+            btnActivateMaps?.click();
+          }
+        }, 320);
+      }
+
+      btnCalibrateGps?.addEventListener('click', () => {
+        if (mapsCalibrated) return;
+        if (btnCalibrateGpsLabel) btnCalibrateGpsLabel.textContent = 'Rilevamento...';
+        setTimeout(() => {
+          if (btnCalibrateGpsLabel) btnCalibrateGpsLabel.textContent = 'Conferma sotto';
+          if (gpsCoordsReadout) {
+            gpsCoordsReadout.textContent = '45.4642° N, 9.1900° E';
+            gpsCoordsReadout.className = 'font-mono text-[10px] text-light-primary font-bold tabular-nums truncate';
+          }
+          if (gpsConfirmPrompt) gpsConfirmPrompt.hidden = false;
+        }, 240);
+      });
+
+      btnGpsRetry?.addEventListener('click', () => {
+        if (gpsConfirmPrompt) gpsConfirmPrompt.hidden = true;
+        if (btnCalibrateGpsLabel) btnCalibrateGpsLabel.textContent = 'Sincronizza GPS';
+        if (gpsCoordsReadout) {
+          gpsCoordsReadout.textContent = 'Coordinate: In attesa di sync';
+          gpsCoordsReadout.className = 'font-mono text-[10px] text-light-on-surface-variant tabular-nums truncate';
+        }
+      });
+
+      btnGpsConfirmDownload?.addEventListener('click', () => {
+        mapsCalibrated = true;
+        if (gpsConfirmPrompt) gpsConfirmPrompt.hidden = true;
+        if (btnCalibrateGpsLabel) btnCalibrateGpsLabel.textContent = 'Calibrato';
+        if (btnCalibrateGps) {
+          btnCalibrateGps.disabled = true;
+          btnCalibrateGps.classList.remove('bg-light-primary', 'text-light-on-primary', 'cursor-pointer');
+          btnCalibrateGps.classList.add('bg-emerald-pop', 'text-on-emerald-pop', 'cursor-default');
+        }
+        if (gpsCalibrationBadge) {
+          gpsCalibrationBadge.textContent = 'Sincronizzato';
+          gpsCalibrationBadge.className = 'px-2 py-0.5 rounded-full bg-light-surface text-emerald-pop border border-light-outline-variant font-mono text-[10px] font-bold shrink-0';
+        }
+        if (gpsCoordsReadout) {
+          gpsCoordsReadout.textContent = '45.4642° N, 9.1900° E · OK';
+          gpsCoordsReadout.className = 'font-mono text-[10px] text-light-primary font-bold tabular-nums truncate';
+        }
+        runOfflineMapDownload(true);
+        syncProfileLockUI();
+      });
+
+      // Safe Lock 30-40 km Local Interaction Boundary
+      const boundaryRange = document.getElementById('boundary-radius-range');
+      const boundaryBadge = document.getElementById('boundary-lock-badge');
+      const boundaryPresets = document.querySelectorAll('.boundary-km-preset');
+      const btnLockBoundary = document.getElementById('btn-lock-boundary');
+      const btnLockBoundaryIcon = document.getElementById('btn-lock-boundary-icon');
+      const btnLockBoundaryLabel = document.getElementById('btn-lock-boundary-label');
+      const mapBoundaryCircle = document.getElementById('map-boundary-circle');
+      let boundaryKm = 35;
+      let boundaryLocked = false;
+
+      function updateBoundaryUI() {
+        if (boundaryRange) {
+          boundaryRange.value = String(boundaryKm);
+          boundaryRange.disabled = boundaryLocked;
+        }
+        if (mapBoundaryCircle) {
+          const svgRadius = 42 + (boundaryKm - 30) * 2;
+          mapBoundaryCircle.setAttribute('r', String(svgRadius));
+          mapBoundaryCircle.setAttribute('stroke', boundaryLocked ? '#059669' : '#003FB4');
+        }
+        boundaryPresets.forEach((btn) => {
+          const val = Number(btn.getAttribute('data-boundary-km'));
+          const active = val === boundaryKm;
+          btn.disabled = boundaryLocked;
+          btn.classList.toggle('is-selected', active);
+          btn.classList.toggle('bg-light-primary', active);
+          btn.classList.toggle('text-light-on-primary', active);
+          btn.classList.toggle('border-light-primary', active);
+          btn.classList.toggle('bg-light-surface', !active);
+          btn.classList.toggle('text-light-on-surface-variant', !active);
+          btn.classList.toggle('border-light-outline-variant', !active);
+          btn.classList.toggle('opacity-60', boundaryLocked);
+        });
+        if (boundaryBadge) {
+          boundaryBadge.textContent = boundaryLocked ? `Bloccato · ${boundaryKm} km` : `${boundaryKm} km`;
+          boundaryBadge.className = boundaryLocked
+            ? 'px-2 py-0.5 rounded-full bg-light-surface text-emerald-pop border border-light-outline-variant font-mono text-[10px] font-bold shrink-0'
+            : 'px-2 py-0.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant font-mono text-[10px] font-bold shrink-0';
+        }
+        if (btnLockBoundary) {
+          btnLockBoundary.setAttribute('aria-pressed', String(boundaryLocked));
+          btnLockBoundary.classList.toggle('bg-ink', !boundaryLocked);
+          btnLockBoundary.classList.toggle('text-white', !boundaryLocked);
+          btnLockBoundary.classList.toggle('bg-emerald-pop', boundaryLocked);
+          btnLockBoundary.classList.toggle('text-on-emerald-pop', boundaryLocked);
+        }
+        if (btnLockBoundaryIcon) {
+          btnLockBoundaryIcon.textContent = boundaryLocked ? 'lock' : 'lock_open';
+        }
+        if (btnLockBoundaryLabel) {
+          btnLockBoundaryLabel.textContent = boundaryLocked
+            ? `Safe Lock Attivo · ${boundaryKm} km`
+            : `Attiva Safe Lock · ${boundaryKm} km`;
+        }
+      }
+
+      boundaryRange?.addEventListener('input', () => {
+        if (boundaryLocked) return;
+        boundaryKm = Number(boundaryRange.value);
+        updateBoundaryUI();
+      });
+
+      boundaryPresets.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (boundaryLocked) return;
+          boundaryKm = Number(btn.getAttribute('data-boundary-km') || 35);
+          updateBoundaryUI();
+        });
+      });
+
+      btnLockBoundary?.addEventListener('click', () => {
+        boundaryLocked = !boundaryLocked;
+        updateBoundaryUI();
+      });
+
+      function applyMapZoom() {
+        if (localMapSvg) localMapSvg.style.transform = `scale(${mapZoom.toFixed(2)})`;
+      }
+      document.getElementById('map-zoom-in')?.addEventListener('click', () => {
+        mapZoom = Math.min(1.6, mapZoom + 0.15);
+        applyMapZoom();
+      });
+      document.getElementById('map-zoom-out')?.addEventListener('click', () => {
+        mapZoom = Math.max(0.85, mapZoom - 0.15);
+        applyMapZoom();
+      });
+      document.getElementById('map-recenter')?.addEventListener('click', () => {
+        mapZoom = 1;
+        applyMapZoom();
+      });
+
+      // Subtle, slow light beam rotation around primary buttons
+      const rayNodes = Array.from(document.querySelectorAll('.subtle-btn-beam')).map((el, idx) => ({
+        el,
+        angle: (idx * 65) % 360,
+        dir: 1,
+        speed: 16 + (idx % 3) * 4
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000);
+        lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && rayNodes.length > 0) {
+        requestAnimationFrame(tickNeonRays);
+      }
+
+      // Realistic Responsive Custom Cursor
+      const cursorEl = document.getElementById('custom-cursor');
+      const ringEl = document.getElementById('cursor-click-ring');
+      const interactiveSelector = 'button, a, input, label, select, [role="button"]';
+      let ringTimer = null;
+
+      if (cursorEl) {
+        window.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          document.body.classList.add('has-custom-cursor');
+          cursorEl.classList.add('is-visible');
+          cursorEl.style.transform = `translate3d(${e.clientX - 3}px, ${e.clientY - 2}px, 0)`;
+          const target = e.target instanceof Element ? e.target.closest(interactiveSelector) : null;
+          cursorEl.classList.toggle('is-hovering', Boolean(target));
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch') return;
+          cursorEl.classList.add('is-pressed');
+          if (ringEl) {
+            ringEl.style.setProperty('--cx', `${e.clientX}px`);
+            ringEl.style.setProperty('--cy', `${e.clientY}px`);
+            ringEl.classList.remove('is-active');
+            void ringEl.offsetWidth;
+            ringEl.classList.add('is-active');
+            clearTimeout(ringTimer);
+            ringTimer = setTimeout(() => ringEl.classList.remove('is-active'), 240);
+          }
+        }, { passive: true });
+
+        window.addEventListener('pointerup', () => {
+          cursorEl.classList.remove('is-pressed');
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', () => {
+          cursorEl.classList.remove('is-visible');
+        });
+      }
+    })();
+  </script>
+
+  <script>
+    (function initGlobalMusicDrawer() {
+      const drawer = document.getElementById('global-music-drawer');
+      const tab = document.getElementById('music-drawer-tab');
+      const panel = document.getElementById('music-drawer-expanded');
+      const collapseBtn = document.getElementById('music-drawer-collapse-btn');
+      const miniPlayBtn = document.getElementById('music-drawer-mini-play');
+      const miniIcon = document.getElementById('music-drawer-mini-icon');
+      const toggleLabel = document.getElementById('music-drawer-toggle-label');
+      const toggleIcon = document.getElementById('music-drawer-toggle-icon');
+      const tabTitle = document.getElementById('music-drawer-tab-title');
+      const tabSub = document.getElementById('music-drawer-tab-sub');
+      const fullAlbum = document.getElementById('music-drawer-album-badge');
+      const fullTitle = document.getElementById('music-drawer-full-title');
+      const fullArtist = document.getElementById('music-drawer-full-artist');
+      const playBtn = document.getElementById('music-drawer-play');
+      const playIcon = document.getElementById('music-drawer-play-icon');
+      const playLabel = document.getElementById('music-drawer-play-label');
+      const prevBtn = document.getElementById('music-drawer-prev');
+      const nextBtn = document.getElementById('music-drawer-next');
+      const spotifyLink = document.getElementById('music-drawer-spotify');
+      if (!drawer || !tab || !panel) return;
+      const tracks = [
+        { album: 'Avventure Spaziali', title: 'Razzo di Leo', artist: 'Mobi & Friends', time: '02:14', url: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK' },
+        { album: 'Energia & Giochi', title: 'Sprint Campione', artist: 'Team Mobile Kid', time: '02:05', url: 'https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL' },
+        { album: 'Calma della Sera', title: 'Sogni d’Oro Leo', artist: 'Ninna Nanna Kid', time: '03:10', url: 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO' },
+        { album: 'Sigle Cartoon', title: 'Sigla Mobile Kid', artist: 'Mobi All-Stars', time: '01:42', url: 'https://open.spotify.com/playlist/37i9dQZF1DX6z20IXmBjWI' }
+      ];
+      let state = { playing: true, idx: 0, expanded: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem('mobile_kid_global_music_state') || 'null');
+        if (saved && typeof saved.idx === 'number') {
+          state.playing = Boolean(saved.playing);
+          state.idx = (saved.idx + tracks.length) % tracks.length;
+        }
+      } catch (e) {}
+      function sync() {
+        const t = tracks[state.idx];
+        drawer.classList.toggle('is-playing', state.playing);
+        panel.toggleAttribute('hidden', !state.expanded);
+        tab.setAttribute('aria-expanded', String(state.expanded));
+        if (toggleLabel) toggleLabel.textContent = state.expanded ? 'Riduci' : 'Apri';
+        if (toggleIcon) toggleIcon.textContent = state.expanded ? 'expand_less' : 'expand_more';
+        if (tabTitle) tabTitle.textContent = t.title;
+        if (tabSub) tabSub.textContent = state.playing ? 'MobiHiFi · In riproduzione' : 'MobiHiFi · In pausa';
+        if (miniIcon) miniIcon.textContent = state.playing ? 'pause' : 'play_arrow';
+        if (fullAlbum) fullAlbum.textContent = t.album;
+        if (fullTitle) fullTitle.textContent = t.title;
+        if (fullArtist) fullArtist.textContent = `${t.artist} · ${t.time}`;
+        if (playIcon) playIcon.textContent = state.playing ? 'pause_circle' : 'play_circle';
+        if (playLabel) playLabel.textContent = state.playing ? 'In Riproduzione' : 'In Pausa';
+        if (spotifyLink) spotifyLink.href = t.url;
+        try { localStorage.setItem('mobile_kid_global_music_state', JSON.stringify({ playing: state.playing, idx: state.idx })); } catch (e) {}
+      }
+      tab.addEventListener('click', () => { state.expanded = !state.expanded; sync(); });
+      collapseBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.expanded = false; sync(); });
+      miniPlayBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      playBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx - 1 + tracks.length) % tracks.length; state.playing = true; sync(); });
+      nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx + 1) % tracks.length; state.playing = true; sync(); });
+      sync();
+    })();
+    (function () {
+      const hints = [
+        'Mobi AI: Dividi il problema in 2 piccoli passi!',
+        'Mobi AI: Quale dato conosci già nel testo?',
+        'Mobi AI: Controlla bene le unità e le decine!',
+        'Mobi AI: Ottima idea! Prova a verificarla.'
+      ];
+      let hIdx = 0;
+      const btn = document.getElementById('btn-header-mobi-hint');
+      const txt = document.getElementById('header-mobi-hint-text');
+      const form = document.getElementById('header-hw-form');
+      const inp = document.getElementById('header-hw-input');
+      btn?.addEventListener('click', () => {
+        hIdx = (hIdx + 1) % hints.length;
+        if (txt) txt.textContent = hints[hIdx];
+        btn.style.transform = 'translateY(-3px) scale(1.06)';
+        setTimeout(() => { btn.style.transform = ''; }, 200);
+      });
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const v = inp?.value.trim();
+        if (!v) return;
+        if (txt) txt.textContent = 'Mobi AI: Bravo! Controlla il passaggio per "' + v + '".';
+        inp.value = '';
+      });
+    })();
+  </script>
+
+
+</body></html>

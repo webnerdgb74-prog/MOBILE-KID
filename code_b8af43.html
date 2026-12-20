@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Kid — Tactile 3D Music Player</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800&family=Source+Code+Pro:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    html, body {
+      background: transparent !important;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+    }
+    [hidden] { display: none !important; }
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .font-headline { font-family: 'Fredoka', sans-serif; }
+    .font-mono-code { font-family: 'Source Code Pro', monospace; }
+
+    /* Unified 3D Boombox Scene */
+    .iso-boombox-scene {
+      perspective: 1100px;
+    }
+
+    /* Soft Ambient Glow & Dynamic Lighting All Around the Boombox */
+    @keyframes ambient-aura-pulse {
+      0%, 100% {
+        opacity: 0.72;
+        transform: scale(0.985);
+        filter: blur(22px);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.03);
+        filter: blur(26px);
+      }
+    }
+    .boombox-ambient-aura {
+      background:
+        radial-gradient(65% 58% at 22% 35%, rgba(56, 189, 248, 0.52) 0%, transparent 70%),
+        radial-gradient(65% 58% at 78% 35%, rgba(29, 185, 84, 0.36) 0%, transparent 70%),
+        radial-gradient(75% 55% at 50% 82%, rgba(250, 204, 21, 0.42) 0%, transparent 72%),
+        radial-gradient(90% 80% at 50% 50%, rgba(37, 99, 235, 0.34) 0%, transparent 78%);
+      filter: blur(22px);
+      opacity: 0.65;
+      transition: opacity 280ms ease, filter 280ms ease;
+    }
+    .is-playing .boombox-ambient-aura {
+      animation: ambient-aura-pulse 2.6s ease-in-out infinite;
+    }
+    .iso-boombox-scene[data-eq="bass"] .boombox-ambient-aura {
+      background:
+        radial-gradient(70% 60% at 20% 45%, rgba(37, 99, 235, 0.62) 0%, transparent 72%),
+        radial-gradient(70% 60% at 80% 45%, rgba(56, 189, 248, 0.52) 0%, transparent 72%),
+        radial-gradient(75% 55% at 50% 85%, rgba(250, 204, 21, 0.48) 0%, transparent 72%);
+    }
+    .iso-boombox-scene[data-eq="rock"] .boombox-ambient-aura {
+      background:
+        radial-gradient(70% 60% at 22% 35%, rgba(250, 204, 21, 0.55) 0%, transparent 70%),
+        radial-gradient(70% 60% at 78% 35%, rgba(234, 88, 12, 0.45) 0%, transparent 70%),
+        radial-gradient(75% 55% at 50% 82%, rgba(56, 189, 248, 0.42) 0%, transparent 72%);
+    }
+
+    /* Unified 3D Extruded Brushed-Metallic Chassis Shell (No Disconnected Top Slab) */
+    .boombox-3d-extrusion {
+      background: linear-gradient(155deg, #94a3b8 0%, #64748b 45%, #334155 100%);
+      box-shadow:
+        10px 18px 34px -8px rgba(5, 8, 15, 0.65),
+        0 0 28px rgba(56, 189, 248, 0.25);
+    }
+
+    .boombox-unified-body {
+      background-color: #cfd6e0;
+      background-image:
+        radial-gradient(115% 70% at 22% 4%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.25) 36%, transparent 70%),
+        radial-gradient(90% 60% at 88% 92%, rgba(56, 189, 248, 0.22) 0%, transparent 62%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.13) 0px,
+          rgba(255, 255, 255, 0.13) 1px,
+          rgba(15, 23, 42, 0.04) 1px,
+          rgba(15, 23, 42, 0.04) 2px
+        ),
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 2px,
+          rgba(15, 23, 42, 0.02) 2px,
+          rgba(15, 23, 42, 0.02) 4px
+        ),
+        linear-gradient(172deg, #f8fafc 0%, #dce3ec 22%, #b8c4d4 62%, #8c9aad 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.98),
+        inset 0 -4px 8px rgba(15, 23, 42, 0.42),
+        inset 2px 0 4px rgba(255, 255, 255, 0.55),
+        inset -3px 0 6px rgba(15, 23, 42, 0.22),
+        0 0 24px rgba(56, 189, 248, 0.32),
+        0 18px 34px -10px rgba(5, 8, 15, 0.58);
+    }
+
+    /* Sculpted Top Crown Bezel Integrating Cassette Deck Seamlessly */
+    .top-crown-recess {
+      background: linear-gradient(180deg, rgba(148, 163, 184, 0.38) 0%, rgba(241, 245, 249, 0.65) 55%, rgba(203, 213, 225, 0.4) 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(15, 23, 42, 0.22),
+        0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Dynamic Headlights & Perimeter LED Strips */
+    @keyframes headlight-pulse {
+      0%, 100% {
+        opacity: 0.78;
+        filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.92));
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.98));
+      }
+    }
+    @keyframes headlight-beam-sweep {
+      0%, 100% { opacity: 0.30; transform: scaleX(0.96); }
+      50% { opacity: 0.62; transform: scaleX(1.08); }
+    }
+    .headlight-lens {
+      background: radial-gradient(circle at 38% 35%, #ffffff 0%, #bae6fd 35%, #38bdf8 70%, #0284c7 100%);
+      box-shadow:
+        0 0 12px rgba(56, 189, 248, 0.92),
+        0 0 22px rgba(56, 189, 248, 0.48),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+    }
+    .is-playing .headlight-lens {
+      animation: headlight-pulse 1.8s ease-in-out infinite;
+    }
+    .headlight-beam {
+      pointer-events: none;
+      background: conic-gradient(from 158deg at 50% 0%, transparent 0deg, rgba(56, 189, 248, 0.32) 22deg, rgba(250, 204, 21, 0.16) 40deg, transparent 62deg);
+    }
+    .is-playing .headlight-beam {
+      animation: headlight-beam-sweep 2.2s ease-in-out infinite;
+    }
+    .chassis-led-strip {
+      background: linear-gradient(90deg, #38BDF8 0%, #1DB954 35%, #FACC15 68%, #38BDF8 100%);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.8), 0 0 16px rgba(250, 204, 21, 0.4);
+    }
+
+    /* Heavily 3D Protruding Speaker Housings with Complex Geometric Integrations */
+    .speaker-wave-pod {
+      position: relative;
+      background:
+        radial-gradient(rgba(15, 23, 42, 0.20) 1.1px, transparent 1.1px),
+        linear-gradient(155deg, #f8fafc 0%, #cbd5e1 38%, #94a3b8 76%, #64748b 100%);
+      background-size: 5.5px 5.5px, 100% 100%;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.98),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.45),
+        0 12px 20px -4px rgba(2, 6, 23, 0.72),
+        0 4px 0 #334155,
+        0 0 18px rgba(56, 189, 248, 0.28);
+      transform: translateZ(16px);
+    }
+    .speaker-protrude-left {
+      box-shadow:
+        inset 2px 2px 3px rgba(255, 255, 255, 0.96),
+        inset -2px -3px 6px rgba(15, 23, 42, 0.45),
+        -5px 10px 18px -2px rgba(2, 6, 23, 0.75),
+        -3px 4px 0 #334155,
+        0 0 18px rgba(56, 189, 248, 0.30);
+    }
+    .speaker-protrude-right {
+      box-shadow:
+        inset -2px 2px 3px rgba(255, 255, 255, 0.96),
+        inset 2px -3px 6px rgba(15, 23, 42, 0.45),
+        5px 10px 18px -2px rgba(2, 6, 23, 0.75),
+        3px 4px 0 #334155,
+        0 0 18px rgba(56, 189, 248, 0.30);
+    }
+    .speaker-geo-collar {
+      background: linear-gradient(145deg, #475569 0%, #1e293b 55%, #090d16 100%);
+      box-shadow:
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.35),
+        0 3px 6px rgba(2, 6, 23, 0.65);
+    }
+    .speaker-bevel-ring {
+      background: conic-gradient(from 35deg, #e2e8f0, #64748b, #f8fafc, #334155, #cbd5e1, #475569, #e2e8f0);
+      box-shadow:
+        0 4px 8px rgba(2, 6, 23, 0.85),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 3px rgba(15, 23, 42, 0.8);
+    }
+    .knob-wave-tray {
+      background: linear-gradient(180deg, rgba(241, 245, 249, 0.86) 0%, rgba(148, 163, 184, 0.52) 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(15, 23, 42, 0.28),
+        0 1px 0 rgba(255, 255, 255, 0.92);
+    }
+
+    /* Fully 3D Machined Metallic Control Knobs with Deep Bevels */
+    .knob-socket-3d {
+      background: radial-gradient(circle at 50% 42%, #050811 0%, #0f172a 68%, #334155 100%);
+      box-shadow:
+        inset 0 3px 5px rgba(0, 0, 0, 0.95),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.18),
+        0 1px 0 rgba(255, 255, 255, 0.88);
+    }
+    .knob-barrel-3d {
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 255, 255, 0.22) 0deg 6deg,
+          rgba(15, 23, 42, 0.28) 6deg 12deg
+        ),
+        linear-gradient(145deg, #f8fafc 0%, #94a3b8 42%, #475569 78%, #1e293b 100%);
+      box-shadow:
+        0 3px 5px rgba(2, 6, 23, 0.88),
+        0 1px 0 rgba(255, 255, 255, 0.55) inset,
+        0 -2px 3px rgba(15, 23, 42, 0.85) inset;
+      transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 150ms ease;
+    }
+    .knob-btn-3d:hover .knob-barrel-3d {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow:
+        0 5px 8px rgba(2, 6, 23, 0.92),
+        0 0 8px rgba(56, 189, 248, 0.45),
+        0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    }
+    .knob-btn-3d:active .knob-barrel-3d {
+      transform: translateY(1px) scale(0.97);
+    }
+    .knob-cap-3d {
+      background:
+        radial-gradient(circle at 32% 28%, #ffffff 0%, #e2e8f0 32%, #94a3b8 72%, #475569 100%);
+      box-shadow:
+        0 2px 3px rgba(2, 6, 23, 0.85),
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 2px rgba(15, 23, 42, 0.55);
+    }
+
+    /* Interactive Magnified Knob Zoom Overlay */
+    #knob-zoom-overlay {
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 200ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #knob-zoom-overlay[hidden] {
+      display: none !important;
+    }
+    .zoom-knob-socket {
+      background: radial-gradient(circle at 50% 45%, #020617 0%, #090d16 65%, #1e293b 100%);
+      box-shadow:
+        inset 0 10px 22px rgba(0, 0, 0, 0.96),
+        inset 0 -2px 6px rgba(56, 189, 248, 0.25),
+        0 0 28px rgba(56, 189, 248, 0.28),
+        0 2px 0 rgba(255, 255, 255, 0.16);
+    }
+    .zoom-knob-barrel {
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(255, 255, 255, 0.26) 0deg 4deg,
+          rgba(15, 23, 42, 0.32) 4deg 8deg
+        ),
+        linear-gradient(145deg, #f8fafc 0%, #cbd5e1 30%, #64748b 68%, #1e293b 100%);
+      box-shadow:
+        0 14px 24px rgba(2, 6, 23, 0.92),
+        0 4px 0 #334155,
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -6px 10px rgba(15, 23, 42, 0.85);
+    }
+    .zoom-knob-cap {
+      background:
+        radial-gradient(circle at 30% 26%, #ffffff 0%, #f1f5f9 26%, #94a3b8 68%, #475569 100%);
+      box-shadow:
+        0 6px 12px rgba(2, 6, 23, 0.82),
+        inset 0 2.5px 3px rgba(255, 255, 255, 0.98),
+        inset 0 -3px 6px rgba(15, 23, 42, 0.55);
+    }
+    .transport-wave-cradle {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18) 0%, rgba(255, 255, 255, 0.25) 100%);
+      box-shadow:
+        inset 0 2px 5px rgba(15, 23, 42, 0.28),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    @keyframes wave-ribbon-shimmer {
+      0%, 100% { opacity: 0.74; }
+      50% { opacity: 1; }
+    }
+    .is-playing .wave-ribbon-glow {
+      animation: wave-ribbon-shimmer 2.8s ease-in-out infinite;
+    }
+
+    /* Machined hex chassis screws */
+    .chassis-screw {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 32% 30%, #f8fafc 0%, #94a3b8 55%, #475569 100%);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        0 1px 1.5px rgba(15, 23, 42, 0.55);
+    }
+
+    /* Integrated Mechanical Top-Deck Cassette Bay & 3D Insertion */
+    .tape-bay-housing {
+      background: linear-gradient(180deg, #0b101b 0%, #111827 55%, #090d16 100%);
+      box-shadow:
+        inset 0 6px 12px rgba(0, 0, 0, 0.94),
+        inset 0 -2px 4px rgba(56, 189, 248, 0.24),
+        0 0 12px rgba(56, 189, 248, 0.18),
+        0 1.5px 0 rgba(255, 255, 255, 0.88);
+    }
+    .tape-cavity-well {
+      background: radial-gradient(80% 70% at 50% 35%, rgba(30, 41, 59, 0.55) 0%, rgba(5, 8, 15, 0.96) 75%), #05070c;
+      box-shadow: inset 0 7px 14px rgba(0, 0, 0, 0.96);
+    }
+    .cassette-glass-door {
+      background: linear-gradient(
+        125deg,
+        rgba(255, 255, 255, 0.24) 0%,
+        rgba(255, 255, 255, 0.05) 34%,
+        rgba(56, 189, 248, 0.12) 100%
+      );
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    @keyframes cassette-insert-smooth {
+      0% {
+        opacity: 0.92;
+        transform: perspective(420px) translate3d(0, -34px, 36px) rotateX(-38deg) rotateZ(-4deg) scale(1.08);
+        filter: drop-shadow(0 18px 14px rgba(0, 0, 0, 0.85));
+      }
+      32% {
+        opacity: 1;
+        transform: perspective(420px) translate3d(0, -10px, 14px) rotateX(-16deg) rotateZ(0deg) scale(1.02);
+        filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.8));
+      }
+      58% {
+        opacity: 1;
+        transform: perspective(420px) translate3d(0, 2px, 0px) rotateX(5deg) scale(0.99);
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+      }
+      74% {
+        opacity: 1;
+        transform: perspective(420px) translate3d(0, -1px, 2px) rotateX(-2deg) scale(1);
+        filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.78));
+      }
+      100% {
+        opacity: 1;
+        transform: perspective(420px) translate3d(0, 0px, 0px) rotateX(0deg) scale(1);
+        filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.75));
+      }
+    }
+    @keyframes cassette-door-close {
+      0%, 50% {
+        transform: perspective(260px) rotateX(52deg);
+        border-color: rgba(250, 204, 21, 0.95);
+        box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.55), 0 -4px 12px rgba(250, 204, 21, 0.35);
+      }
+      84% {
+        transform: perspective(260px) rotateX(-4deg);
+        border-color: rgba(56, 189, 248, 0.95);
+      }
+      100% {
+        transform: perspective(260px) rotateX(0deg);
+        border-color: rgba(56, 189, 248, 0.78);
+        box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, 0.45), 0 0 10px rgba(56, 189, 248, 0.35);
+      }
+    }
+    @keyframes spool-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .is-loading-tape .cassette-anim {
+      animation: cassette-insert-smooth 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .is-loading-tape .cassette-door {
+      transform-origin: bottom center;
+      animation: cassette-door-close 1.15s ease-out forwards;
+    }
+    .is-playing .cassette-spool {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spool-spin 2.2s linear infinite;
+    }
+
+    /* Deeply routed metallic speaker cavities + glowing LED rings */
+    .iso-speaker-cavity {
+      background: radial-gradient(circle at 48% 48%, #0f172a 0%, #03050a 72%, #334155 100%);
+      box-shadow:
+        inset 0 7px 14px rgba(0, 0, 0, 0.96),
+        inset 0 -2px 4px rgba(255, 255, 255, 0.2),
+        0 0 16px rgba(56, 189, 248, 0.42),
+        0 1.5px 0 rgba(255, 255, 255, 0.85);
+    }
+    .mid-speaker-cavity {
+      background: radial-gradient(circle at 48% 48%, #1e293b 0%, #050811 75%, #475569 100%);
+      box-shadow:
+        inset 0 4px 8px rgba(0, 0, 0, 0.94),
+        0 0 10px rgba(29, 185, 84, 0.32),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .tweeter-cavity {
+      background: radial-gradient(circle at 45% 45%, #1e293b 0%, #020617 78%, #64748b 100%);
+      box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.94),
+        0 0 9px rgba(250, 204, 21, 0.38),
+        0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Recessed sapphire-glass OLED display & Visual Equalizer Console */
+    .oled-glass-bay {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(95% 75% at 50% 18%, rgba(56, 189, 248, 0.28) 0%, rgba(250, 204, 21, 0.09) 45%, transparent 72%),
+        linear-gradient(175deg, #0b1222 0%, #050811 65%, #0d1424 100%);
+      box-shadow:
+        inset 0 5px 12px rgba(0, 0, 0, 0.94),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 0 14px rgba(56, 189, 248, 0.24),
+        0 1.5px 0 rgba(255, 255, 255, 0.85);
+    }
+    .oled-glass-bay::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(118deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.03) 36%, transparent 40%);
+    }
+
+    /* 10-Band Visual Equalizer LED Spectrum Bars */
+    @keyframes eq-bar-dance {
+      0%, 100% { transform: scaleY(0.24); }
+      50% { transform: scaleY(var(--eq-peak, 1)); }
+    }
+    .synth-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.26);
+      transition: transform 180ms ease;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.55);
+    }
+    .is-playing .synth-bar-1 { animation: eq-bar-dance 0.52s ease-in-out 0.00s infinite; }
+    .is-playing .synth-bar-2 { animation: eq-bar-dance 0.40s ease-in-out 0.10s infinite; }
+    .is-playing .synth-bar-3 { animation: eq-bar-dance 0.61s ease-in-out 0.18s infinite; }
+    .is-playing .synth-bar-4 { animation: eq-bar-dance 0.46s ease-in-out 0.06s infinite; }
+    .is-playing .synth-bar-5 { animation: eq-bar-dance 0.56s ease-in-out 0.26s infinite; }
+    .is-playing .synth-bar-6 { animation: eq-bar-dance 0.43s ease-in-out 0.14s infinite; }
+    .is-playing .synth-bar-7 { animation: eq-bar-dance 0.59s ease-in-out 0.04s infinite; }
+    .is-playing .synth-bar-8 { animation: eq-bar-dance 0.48s ease-in-out 0.22s infinite; }
+    .is-playing .synth-bar-9 { animation: eq-bar-dance 0.54s ease-in-out 0.11s infinite; }
+    .is-playing .synth-bar-10 { animation: eq-bar-dance 0.44s ease-in-out 0.28s infinite; }
+
+    /* Tactile 3D physical transport keys */
+    .tactile-key {
+      background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 48%, #cbd5e1 100%);
+      box-shadow:
+        0 4px 8px -2px rgba(9, 13, 22, 0.45),
+        0 2.5px 0 #64748b,
+        0 3.5px 0 #334155,
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.98);
+      transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+    }
+    .tactile-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 3px rgba(9, 13, 22, 0.4), inset 0 2px 3px rgba(15, 23, 42, 0.22);
+    }
+    .tactile-amber-key {
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 45%, #eab308 88%, #ca8a04 100%);
+      box-shadow:
+        0 4px 10px -2px rgba(202, 138, 4, 0.55),
+        0 2.5px 0 #a16207,
+        0 3.5px 0 #713f12,
+        inset 0 1.5px 1.5px rgba(255, 255, 255, 0.92);
+      transition: transform 110ms ease-out, box-shadow 110ms ease-out;
+    }
+    .tactile-amber-key:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 4px rgba(161, 98, 7, 0.45), inset 0 2px 3px rgba(113, 63, 18, 0.35);
+    }
+
+    /* Enlarge & Pin states while keeping container/background transparent */
+    .player-scale-shell {
+      transform-origin: center bottom;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .is-enlarged .player-scale-shell {
+      transform: scale(1.12);
+    }
+
+    /* Smooth continuous bottom-left <-> bottom-right oscillation when playing & unpinned */
+    @keyframes player-corner-bounce {
+      0%, 100% { transform: translate3d(0px, 0px, 0) rotate(-0.7deg); }
+      25% { transform: translate3d(14px, -7px, 0) rotate(0deg); }
+      50% { transform: translate3d(28px, 0px, 0) rotate(0.7deg); }
+      75% { transform: translate3d(14px, -7px, 0) rotate(0deg); }
+    }
+    .player-bouncer {
+      will-change: transform;
+      transition: transform 350ms ease-out;
+    }
+    .is-playing:not(.is-pinned):not(.is-expanded) .player-bouncer {
+      animation: player-corner-bounce 4.8s ease-in-out infinite;
+    }
+
+    /* Pulsing speaker membranes (excursion in & out in play mode) */
+    @keyframes speaker-vibrate {
+      0%, 100% { transform: scale(0.96); filter: drop-shadow(0 0 0px rgba(56, 189, 248, 0)); }
+      30% { transform: scale(1.10); filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.55)); }
+      55% { transform: scale(0.94); filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.15)); }
+      80% { transform: scale(1.06); filter: drop-shadow(0 0 5px rgba(56, 189, 248, 0.42)); }
+    }
+    .is-playing .speaker-cone-anim { animation: speaker-vibrate 0.42s cubic-bezier(0.36, 0, 0.66, 1) infinite; }
+    .is-playing .speaker-cone-anim-delay { animation: speaker-vibrate 0.42s cubic-bezier(0.36, 0, 0.66, 1) -0.21s infinite; }
+
+    /* Stylized vector line-art musical notes emanating from both speakers */
+    @keyframes speaker-emanate-left-1 {
+      0% { opacity: 0; transform: translate(18px, 6px) scale(0.45) rotate(8deg); }
+      20% { opacity: 0.96; }
+      75% { opacity: 0.88; }
+      100% { opacity: 0; transform: translate(-28px, -26px) scale(1.08) rotate(-18deg); }
+    }
+    @keyframes speaker-emanate-left-2 {
+      0% { opacity: 0; transform: translate(14px, 14px) scale(0.4) rotate(-6deg); }
+      22% { opacity: 0.92; }
+      78% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(-34px, -6px) scale(1.02) rotate(-26deg); }
+    }
+    @keyframes speaker-emanate-right-1 {
+      0% { opacity: 0; transform: translate(-18px, 6px) scale(0.45) rotate(-8deg); }
+      20% { opacity: 0.96; }
+      75% { opacity: 0.88; }
+      100% { opacity: 0; transform: translate(28px, -26px) scale(1.08) rotate(18deg); }
+    }
+    @keyframes speaker-emanate-right-2 {
+      0% { opacity: 0; transform: translate(-14px, 14px) scale(0.4) rotate(6deg); }
+      22% { opacity: 0.92; }
+      78% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(34px, -6px) scale(1.02) rotate(26deg); }
+    }
+
+    /* Vector musical notes floating out from edges */
+    @keyframes float-note-left {
+      0% { opacity: 0; transform: translate(12px, 12px) scale(0.65) rotate(-12deg); }
+      22% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(-22px, -34px) scale(1.08) rotate(-22deg); }
+    }
+    @keyframes float-note-right {
+      0% { opacity: 0; transform: translate(-12px, 12px) scale(0.65) rotate(12deg); }
+      22% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(24px, -36px) scale(1.08) rotate(22deg); }
+    }
+    @keyframes float-note-top {
+      0% { opacity: 0; transform: translate(0px, 10px) scale(0.65) rotate(-6deg); }
+      22% { opacity: 0.95; }
+      80% { opacity: 0.95; }
+      100% { opacity: 0; transform: translate(8px, -32px) scale(1.05) rotate(12deg); }
+    }
+    .floating-note { opacity: 0; pointer-events: none; }
+    .is-playing .note-left-1 { animation: float-note-left 2.3s ease-out infinite; }
+    .is-playing .note-right-1 { animation: float-note-right 2.4s ease-out -0.6s infinite; }
+    .is-playing .note-top-1 { animation: float-note-top 2.5s ease-out -1.2s infinite; }
+    .is-playing .speaker-note-l1 { animation: speaker-emanate-left-1 2.0s ease-out infinite; }
+    .is-playing .speaker-note-l2 { animation: speaker-emanate-left-2 2.2s ease-out -0.95s infinite; }
+    .is-playing .speaker-note-r1 { animation: speaker-emanate-right-1 2.0s ease-out -0.45s infinite; }
+    .is-playing .speaker-note-r2 { animation: speaker-emanate-right-2 2.2s ease-out -1.35s infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-playing .player-bouncer,
+      .is-playing .speaker-cone-anim,
+      .is-playing .speaker-cone-anim-delay,
+      .is-playing .floating-note,
+      .is-playing .headlight-lens,
+      .is-playing .headlight-beam,
+      .is-playing .synth-bar,
+      .is-loading-tape .cassette-anim,
+      .is-loading-tape .cassette-door,
+      .is-playing .cassette-spool {
+        animation: none !important;
+      }
+      .floating-note { opacity: 0.85; }
+    }
+  </style>
+</head>
+<body class="bg-transparent select-none overflow-x-hidden">
+
+  <div id="player-stage" class="is-playing w-[420px] pt-14 pb-8 px-4 bg-transparent flex flex-col justify-end relative">
+
+    <div id="player-bouncer" class="player-bouncer iso-boombox-scene relative w-[388px]" data-eq="pop">
+      <div class="player-scale-shell relative">
+
+        <!-- SOFT AMBIENT GLOWING AURA ALL AROUND THE BOOMBOX -->
+        <div class="boombox-ambient-aura pointer-events-none absolute -inset-4 rounded-[46px] z-0" aria-hidden="true"></div>
+
+        <!-- FLOATING VECTOR MUSICAL NOTES -->
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="floating-note note-left-1 absolute -left-3 top-6 w-7 h-7 z-30 drop-shadow-[0_4px_6px_rgba(9,13,22,0.45)]">
+          <path d="M12 22V6l12-3v15" fill="none" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="9" cy="23" rx="4.2" ry="3.2" fill="#FACC15" />
+          <ellipse cx="21" cy="19" rx="4.2" ry="3.2" fill="#FACC15" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 32 32" class="floating-note note-top-1 absolute left-1/2 -top-4 w-7 h-7 z-30 drop-shadow-[0_4px_6px_rgba(9,13,22,0.45)]">
+          <path d="M12 22V6l12-3v15" fill="none" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          <ellipse cx="9" cy="23" rx="4.2" ry="3.2" fill="#38BDF8" />
+          <ellipse cx="21" cy="19" rx="4.2" ry="3.2" fill="#38BDF8" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 28 28" class="floating-note note-right-1 absolute -right-2 top-5 w-7 h-7 z-30 drop-shadow-[0_4px_6px_rgba(9,13,22,0.45)]">
+          <path d="M14 20V5c4 2 7 5 6 9" fill="none" stroke="#1DB954" stroke-width="2.8" stroke-linecap="round" />
+          <ellipse cx="10.5" cy="21" rx="4.2" ry="3.2" fill="#1DB954" />
+        </svg>
+
+        <!-- UNIFIED 3D BRUSHED METALLIC BOOMBOX ENCLOSURE -->
+        <div
+          id="cartoon-player-card"
+          role="region"
+          aria-label="Lettore Musicale 3D Isometrico Metallizzato Mobile Kid"
+          class="relative z-10 cursor-pointer"
+        >
+          <!-- Arched Metallic Carrying Handle Anchored Into Top Shoulders (Drag Handle) -->
+          <div id="widget-drag-handle" title="Trascina per spostare il lettore" class="relative mx-auto -mb-3 z-20 w-44 h-9 cursor-grab active:cursor-grabbing" aria-hidden="true">
+            <svg viewBox="0 0 180 42" class="w-full h-full overflow-visible drop-shadow-[0_6px_8px_rgba(9,13,22,0.45)]">
+              <defs>
+                <linearGradient id="metal-handle-grad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#475569" />
+                  <stop offset="32%" stop-color="#f1f5f9" />
+                  <stop offset="68%" stop-color="#94a3b8" />
+                  <stop offset="100%" stop-color="#334155" />
+                </linearGradient>
+              </defs>
+              <path d="M16 36 Q90 2 164 36 L170 42 Q90 14 10 42 Z" fill="url(#metal-handle-grad)" stroke="#0f172a" stroke-width="1.2" />
+              <path d="M18 34 Q90 6 162 34" fill="none" stroke="#ffffff" stroke-opacity="0.75" stroke-width="1" stroke-dasharray="3.5 2.5" stroke-linecap="round" />
+              <rect x="6" y="30" width="22" height="12" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="1" />
+              <circle cx="13" cy="35" r="2" fill="#0f172a" />
+              <circle cx="21" cy="35" r="2" fill="#0f172a" />
+              <rect x="152" y="30" width="22" height="12" rx="4" fill="#64748b" stroke="#0f172a" stroke-width="1" />
+              <circle cx="159" cy="35" r="2" fill="#0f172a" />
+              <circle cx="167" cy="35" r="2" fill="#0f172a" />
+            </svg>
+          </div>
+
+          <!-- SINGLE UNIFIED 3D CHASSIS (MATCHED EXTRUDED DEPTH + MOLDED FRONT/TOP BODY) -->
+          <div class="relative w-[368px] mx-auto">
+            <!-- Cohesive 3D Extruded Side/Bottom Metallic Shell -->
+            <div class="boombox-3d-extrusion absolute inset-0 translate-x-2.5 translate-y-2 rounded-[36px] border border-[#334155] flex items-center justify-end pr-1.5" aria-hidden="true">
+              <div class="w-1.5 h-24 rounded-full bg-[#090d16]/75 flex flex-col justify-evenly py-2 px-0.5">
+                <span class="h-[2px] w-full rounded-full bg-slate-400/70"></span>
+                <span class="h-[2px] w-full rounded-full bg-slate-400/70"></span>
+                <span class="h-[2px] w-full rounded-full bg-slate-400/70"></span>
+                <span class="h-[2px] w-full rounded-full bg-slate-400/70"></span>
+              </div>
+            </div>
+
+            <!-- MAIN UNIFIED BRUSHED-METAL CHASSIS BODY -->
+            <div class="boombox-unified-body relative z-10 w-[358px] rounded-[36px] border-2 border-[#475569] px-3 pt-2.5 pb-2.5 flex flex-col gap-2 overflow-visible">
+
+              <!-- Clipped Internal Faceplate Wave & Headlight Backdrop -->
+              <div class="pointer-events-none absolute inset-0 rounded-[34px] overflow-hidden z-0" aria-hidden="true">
+                <!-- Multi-Layer Sculpted Wave-Contour Metallic Faceplate & Flowing Sound-Wave Motifs -->
+                <svg viewBox="0 0 358 292" preserveAspectRatio="none" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="wave-upper-crest" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+                      <stop offset="50%" stop-color="#e2e8f0" stop-opacity="0.38" />
+                      <stop offset="100%" stop-color="#cbd5e1" stop-opacity="0.22" />
+                    </linearGradient>
+                    <linearGradient id="wave-mid-sheen" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14" />
+                      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#FACC15" stop-opacity="0.14" />
+                    </linearGradient>
+                    <linearGradient id="wave-lower-saddle" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.22" />
+                      <stop offset="100%" stop-color="#64748b" stop-opacity="0.32" />
+                    </linearGradient>
+                    <linearGradient id="wave-accent-ribbon" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#38BDF8" />
+                      <stop offset="32%" stop-color="#2563EB" />
+                      <stop offset="66%" stop-color="#1DB954" />
+                      <stop offset="100%" stop-color="#FACC15" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 0 H358 V84 C306 106 260 66 179 74 C98 82 52 106 0 84 Z" fill="url(#wave-upper-crest)" />
+                  <path d="M0 84 C52 106 98 82 179 74 C260 66 306 106 358 84" fill="none" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.5" />
+                  <path d="M0 86.5 C52 108.5 98 84.5 179 76.5 C260 68.5 306 108.5 358 86.5" fill="none" stroke="#38BDF8" stroke-opacity="0.34" stroke-width="1.1" />
+                  <path d="M0 198 C56 226 110 236 179 226 C248 216 302 226 358 198 L358 238 C302 214 248 248 179 238 C110 228 56 214 0 238 Z" fill="url(#wave-mid-sheen)" />
+                  <path class="wave-ribbon-glow" d="M-8 222 C50 196 100 244 179 228 C258 212 308 196 366 222" fill="none" stroke="url(#wave-accent-ribbon)" stroke-width="3.2" stroke-linecap="round" opacity="0.94" />
+                  <path d="M-8 226.5 C50 200.5 100 248.5 179 232.5 C258 216.5 308 200.5 366 226.5" fill="none" stroke="#ffffff" stroke-opacity="0.74" stroke-width="1.1" stroke-linecap="round" />
+                  <path class="wave-ribbon-glow" d="M-8 232 C62 247 118 210 179 230 C240 250 296 210 366 232" fill="none" stroke="#1DB954" stroke-opacity="0.42" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M0 236 C66 216 120 254 179 242 C238 230 292 216 358 236 V292 H0 Z" fill="url(#wave-lower-saddle)" />
+                </svg>
+
+                <!-- Glowing Curved Perimeter LED Accent Strip -->
+                <div class="chassis-led-strip absolute top-0 inset-x-12 h-[2.5px] rounded-full opacity-95"></div>
+
+                <!-- Dynamic Headlight Beams Sweeping Across Unified Chassis -->
+                <div class="headlight-beam absolute top-8 left-4 w-28 h-28"></div>
+                <div class="headlight-beam absolute top-8 right-4 w-28 h-28"></div>
+              </div>
+
+              <!-- Machined Corner Screws -->
+              <span class="chassis-screw absolute top-3.5 left-4 z-20" aria-hidden="true"></span>
+              <span class="chassis-screw absolute top-3.5 right-4 z-20" aria-hidden="true"></span>
+              <span class="chassis-screw absolute bottom-3 left-4 z-20" aria-hidden="true"></span>
+              <span class="chassis-screw absolute bottom-3 right-4 z-20" aria-hidden="true"></span>
+
+              <!-- SEAMLESSLY INTEGRATED TOP-DECK CASSETTE BAY IN MOLDED UPPER CROWN -->
+              <div class="top-crown-recess relative z-20 mx-3 rounded-[22px] border border-white/70 px-2.5 py-1.5">
+                <div class="tape-bay-housing relative w-full rounded-[16px] border border-slate-600/90 px-2.5 py-1 overflow-visible">
+                  <div class="flex items-center justify-between gap-2 px-0.5">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_6px_#38BDF8]" aria-hidden="true"></span>
+                      <span class="text-[7px] font-mono-code font-bold uppercase tracking-wider text-[#94A3B8]">TOP DECK · C-60</span>
+                    </div>
+                    <span id="tape-status-label" class="inline-flex items-center gap-0.5 text-[7px] font-bold text-[#FACC15]">
+                      <span class="material-symbols-outlined text-[10px]" aria-hidden="true">south</span>
+                      <span>CARICAMENTO</span>
+                    </span>
+                  </div>
+
+                  <div class="tape-cavity-well relative h-8 mt-0.5 rounded-lg border border-slate-800 flex items-center justify-center overflow-visible">
+                    <div class="pointer-events-none absolute inset-x-4 bottom-1 flex items-end justify-between opacity-90 z-10" aria-hidden="true">
+                      <div class="w-1.5 h-1.5 rounded-full bg-slate-400 border border-slate-600"></div>
+                      <div class="w-6 h-1 rounded-sm bg-slate-400 border border-slate-600"></div>
+                      <div class="w-1.5 h-1.5 rounded-full bg-slate-400 border border-slate-600"></div>
+                    </div>
+
+                    <!-- 3D Cassette Tape Dropping Smoothly Into Integrated Top Deck -->
+                    <div id="cassette-tape" class="cassette-anim relative z-20 w-32 h-8" aria-hidden="true">
+                      <svg viewBox="0 0 160 56" class="w-full h-full drop-shadow-[0_6px_10px_rgba(0,0,0,0.85)]">
+                        <defs>
+                          <linearGradient id="cas-shell-grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#334155" />
+                            <stop offset="50%" stop-color="#1e293b" />
+                            <stop offset="100%" stop-color="#020617" />
+                          </linearGradient>
+                          <linearGradient id="cas-label-foil" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#fef08a" />
+                            <stop offset="50%" stop-color="#facc15" />
+                            <stop offset="100%" stop-color="#d97706" />
+                          </linearGradient>
+                        </defs>
+                        <rect x="2" y="2" width="156" height="50" rx="6" fill="url(#cas-shell-grad)" stroke="#94a3b8" stroke-width="1.2" />
+                        <rect x="13" y="6" width="134" height="26" rx="3" fill="url(#cas-label-foil)" />
+                        <text x="19" y="10" font-size="3.6" font-family="Source Code Pro, monospace" font-weight="700" fill="#422006">MOBI MIX · C-60</text>
+                        <rect x="30" y="12" width="100" height="16" rx="3" fill="#050811" stroke="#334155" stroke-width="1" />
+                        <g class="cassette-spool">
+                          <circle cx="52" cy="20" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.7" />
+                          <circle cx="52" cy="20" r="2" fill="#090d16" />
+                          <rect x="51.2" y="15.5" width="1.6" height="9" fill="#334155" />
+                          <rect x="47.5" y="19.2" width="9" height="1.6" fill="#334155" />
+                        </g>
+                        <g class="cassette-spool">
+                          <circle cx="108" cy="20" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="0.7" />
+                          <circle cx="108" cy="20" r="2" fill="#090d16" />
+                          <rect x="107.2" y="15.5" width="1.6" height="9" fill="#334155" />
+                          <rect x="103.5" y="19.2" width="9" height="1.6" fill="#334155" />
+                        </g>
+                        <path d="M32 50 L38 36 L122 36 L128 50 Z" fill="#0f172a" stroke="#475569" stroke-width="0.9" />
+                        <rect x="73" y="42" width="14" height="3" rx="0.8" fill="#d97706" />
+                      </svg>
+                    </div>
+
+                    <!-- Smoked-Glass Latching Top Cassette Door -->
+                    <div class="cassette-door cassette-glass-door pointer-events-none absolute inset-0 rounded-lg border-2 z-30" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UPPER HARDWARE CONTROL BRIDGE: Headlight L | MobiHiFi | Pin | Enlarge | Album | Headlight R -->
+              <div class="relative z-10 flex items-center justify-between gap-1 px-2">
+                <div class="flex items-center gap-1.5">
+                  <span id="headlight-left" class="headlight-lens w-3 h-3 rounded-full border border-[#0f172a]" aria-hidden="true"></span>
+                  <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#090D16]/90 border border-white/25 text-white shadow-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" aria-hidden="true"></span>
+                    <span class="font-headline text-[9.5px] tracking-wide">MobiHiFi</span>
+                    <span class="font-mono-code text-[6.5px] text-[#FACC15] tracking-tighter">2x45W</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-1">
+                  <button
+                    id="btn-pin-widget"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Fissa posizione lettore"
+                    title="Fissa in questa posizione"
+                    class="tactile-key w-5 h-5 rounded-full border border-white/90 inline-flex items-center justify-center text-[#090D16] cursor-pointer"
+                  >
+                    <span id="pin-icon" class="material-symbols-outlined text-[12px]" aria-hidden="true">push_pin</span>
+                  </button>
+
+                  <button
+                    id="btn-toggle-enlarge"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label="Ingrandisci lettore"
+                    title="Ingrandisci / Riduci"
+                    class="tactile-key w-5 h-5 rounded-full border border-white/90 inline-flex items-center justify-center text-[#090D16] cursor-pointer"
+                  >
+                    <span id="enlarge-icon" class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_full</span>
+                  </button>
+
+                  <button
+                    id="btn-toggle-interactive"
+                    type="button"
+                    aria-expanded="false"
+                    class="tactile-key inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-white/90 font-headline text-[9.5px] text-[#090D16] cursor-pointer"
+                  >
+                    <span class="material-symbols-outlined text-[11px] text-[#0037B0]" aria-hidden="true">library_music</span>
+                    <span id="toggle-mode-label">Album</span>
+                  </button>
+
+                  <span id="headlight-right" class="headlight-lens w-3 h-3 rounded-full border border-[#0f172a]" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- WAVE-CONTOURED ACOUSTIC STAGE: PROTRUDING 3D LEFT POD | OLED + 10-BAND EQ + 3D KNOBS | PROTRUDING 3D RIGHT POD -->
+              <div class="relative z-20 grid grid-cols-[94px_1fr_94px] items-center gap-1">
+
+                <!-- LEFT PROTRUDING 3D SPEAKER POD WITH LAYERED GEOMETRIC COLLAR & EMANATING LINE-ART NOTES -->
+                <div class="relative -ml-3.5 flex items-center" aria-hidden="true">
+                  <!-- Stylized Vector Line-Art Musical Notes Emanating From Left Speaker -->
+                  <svg viewBox="0 0 32 32" class="floating-note speaker-note-l1 absolute -left-3 -top-2 w-6 h-6 z-30 drop-shadow-[0_2px_6px_rgba(56,189,248,0.6)]">
+                    <path d="M12 22V6l11-2.5V18" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <ellipse cx="9" cy="22.5" rx="3.5" ry="2.6" fill="none" stroke="#38BDF8" stroke-width="2" />
+                    <ellipse cx="20" cy="18.5" rx="3.5" ry="2.6" fill="none" stroke="#38BDF8" stroke-width="2" />
+                  </svg>
+                  <svg viewBox="0 0 28 28" class="floating-note speaker-note-l2 absolute -left-4 top-10 w-5 h-5 z-30 drop-shadow-[0_2px_6px_rgba(250,204,21,0.6)]">
+                    <path d="M13 20V5c3.5 1.8 6 4.4 5.2 8" fill="none" stroke="#FACC15" stroke-width="2" stroke-linecap="round" />
+                    <ellipse cx="10" cy="20.5" rx="3.2" ry="2.4" fill="none" stroke="#FACC15" stroke-width="2" />
+                  </svg>
+
+                  <!-- Layered Geometric Structural Bridge & Acoustic Port Collar -->
+                  <div class="speaker-geo-collar w-full rounded-l-[28px] rounded-r-[18px] p-1 border border-slate-500/90 relative">
+                    <span class="chassis-screw absolute top-1.5 left-2 z-20"></span>
+                    <span class="chassis-screw absolute bottom-1.5 left-2 z-20"></span>
+                    <div class="speaker-wave-pod speaker-protrude-left rounded-l-[24px] rounded-r-[15px] border border-white/80 py-1.5 px-1 flex flex-col items-center gap-1">
+                      <div class="flex items-center justify-center gap-1">
+                        <div class="tweeter-cavity w-[24px] h-[24px] rounded-full p-0.5 flex items-center justify-center border border-slate-400/90">
+                          <svg viewBox="0 0 40 40" class="w-full h-full speaker-cone-anim-delay" style="transform-origin: 20px 20px;">
+                            <circle cx="20" cy="20" r="18" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4" />
+                            <circle cx="20" cy="20" r="13" fill="none" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.1" stroke-dasharray="2 1.5" />
+                            <circle cx="20" cy="20" r="8" fill="#e2e8f0" stroke="#090d16" stroke-width="1" />
+                            <circle cx="17.5" cy="17.5" r="2.2" fill="#ffffff" opacity="0.9" />
+                          </svg>
+                        </div>
+                        <div class="mid-speaker-cavity w-[30px] h-[30px] rounded-full p-0.5 flex items-center justify-center border border-slate-400/90">
+                          <svg viewBox="0 0 50 50" class="w-full h-full speaker-cone-anim" style="transform-origin: 25px 25px;">
+                            <circle cx="25" cy="25" r="23" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.3" />
+                            <circle cx="25" cy="25" r="18" fill="#1e40af" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="1.1" />
+                            <circle cx="25" cy="25" r="7.5" fill="#e2e8f0" stroke="#020617" stroke-width="1.2" />
+                            <circle cx="23" cy="23" r="2" fill="#ffffff" opacity="0.75" />
+                          </svg>
+                        </div>
+                      </div>
+                      <!-- Stepped Machined Aluminum Bevel Ring + Deep Woofer -->
+                      <div class="speaker-bevel-ring w-[68px] h-[68px] rounded-full p-[3px] flex items-center justify-center">
+                        <div class="iso-speaker-cavity w-full h-full rounded-full p-1 flex items-center justify-center relative">
+                          <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <defs>
+                              <radialGradient id="iso-surround" cx="42%" cy="38%" r="60%">
+                                <stop offset="0%" stop-color="#475569" />
+                                <stop offset="55%" stop-color="#0f172a" />
+                                <stop offset="100%" stop-color="#020617" />
+                              </radialGradient>
+                              <radialGradient id="iso-blue-cone" cx="38%" cy="34%" r="62%">
+                                <stop offset="0%" stop-color="#60A5FA" />
+                                <stop offset="32%" stop-color="#2563EB" />
+                                <stop offset="72%" stop-color="#1D4ED8" />
+                                <stop offset="100%" stop-color="#0F172A" />
+                              </radialGradient>
+                              <radialGradient id="iso-dust-cap" cx="34%" cy="30%" r="65%">
+                                <stop offset="0%" stop-color="#f1f5f9" />
+                                <stop offset="32%" stop-color="#64748b" />
+                                <stop offset="75%" stop-color="#090d16" />
+                                <stop offset="100%" stop-color="#020617" />
+                              </radialGradient>
+                            </defs>
+                            <circle cx="14" cy="14" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <circle cx="86" cy="14" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <circle cx="14" cy="86" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <circle cx="86" cy="86" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <g class="speaker-cone-anim" style="transform-origin: 50px 50px;">
+                              <circle cx="50" cy="50" r="45" fill="url(#iso-surround)" stroke="#cbd5e1" stroke-width="1.5" />
+                              <circle cx="50" cy="50" r="39" fill="none" stroke="#020617" stroke-width="3" />
+                              <circle cx="50" cy="50" r="36.5" fill="url(#iso-blue-cone)" stroke="#93C5FD" stroke-opacity="0.72" stroke-width="1.2" />
+                              <circle cx="50" cy="50" r="27.5" fill="none" stroke="#1E3A8A" stroke-opacity="0.65" stroke-width="1.2" />
+                              <circle cx="50" cy="50" r="16.5" fill="url(#iso-dust-cap)" stroke="#020617" stroke-width="1.5" />
+                              <ellipse cx="44.5" cy="44.5" rx="5.2" ry="2.8" transform="rotate(-28 44.5 44.5)" fill="#ffffff" opacity="0.68" />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CENTER: SOFT-BEZELED OLED DISPLAY + 10-BAND VISUAL EQUALIZER + 3D BEVELED ROTARY KNOBS -->
+                <div class="flex flex-col gap-1.5 min-w-0">
+                  <div class="oled-glass-bay w-full rounded-[20px] border border-[#38BDF8]/55 border-t-2 px-2.5 py-1 flex flex-col gap-0.5 min-w-0">
+                    <div class="flex items-center justify-between gap-1">
+                      <span id="track-album-badge" class="text-[7.5px] font-bold uppercase tracking-wider text-[#38BDF8] truncate">Avventure Spaziali</span>
+                      <span id="track-timer" class="font-mono-code text-[8.5px] font-bold text-[#FACC15] tabular-nums shrink-0">02:14</span>
+                    </div>
+                    <p id="track-title" class="font-headline text-[11.5px] leading-tight text-white truncate">Razzo di Leo</p>
+                    <p id="track-artist" class="text-[8.5px] font-semibold text-[#94A3B8] truncate">Mobi &amp; Friends</p>
+
+                    <!-- 10-Band Visual Equalizer Spectrum -->
+                    <div class="mt-0.5 pt-0.5 border-t border-white/10">
+                      <div class="flex items-center justify-between gap-1 mb-0.5">
+                        <span class="font-mono-code text-[6px] font-bold text-[#38BDF8] tracking-tight whitespace-nowrap shrink-0">EQ</span>
+                        <div id="eq-preset-bar" class="flex items-center gap-[2px]">
+                          <button type="button" data-eq-preset="pop" class="eq-preset-btn px-1 py-0 rounded-full text-[6px] font-mono-code font-bold bg-[#38BDF8] text-[#090D16] cursor-pointer">POP</button>
+                          <button type="button" data-eq-preset="bass" class="eq-preset-btn px-1 py-0 rounded-full text-[6px] font-mono-code font-bold bg-slate-800 text-slate-300 cursor-pointer">BASS</button>
+                          <button type="button" data-eq-preset="rock" class="eq-preset-btn px-1 py-0 rounded-full text-[6px] font-mono-code font-bold bg-slate-800 text-slate-300 cursor-pointer">ROCK</button>
+                          <button type="button" data-eq-preset="flat" class="eq-preset-btn px-1 py-0 rounded-full text-[6px] font-mono-code font-bold bg-slate-800 text-slate-300 cursor-pointer">FLAT</button>
+                        </div>
+                      </div>
+                      <div id="synth-visualizer" class="h-4 flex items-end justify-between gap-[2px] px-0.5" aria-hidden="true">
+                        <span class="synth-bar synth-bar-1 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-2 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-3 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-4 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-5 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-6 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-7 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-8 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-9 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                        <span class="synth-bar synth-bar-10 flex-1 h-full rounded-t-sm bg-gradient-to-t from-[#1DB954] via-[#38BDF8] to-[#FACC15]"></span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Fully 3D Machined Metallic Rotary Knobs with Deep Bevels (Tap to Zoom) -->
+                  <div class="knob-wave-tray rounded-2xl px-2 py-1 flex items-center justify-around gap-1 border border-white/70">
+                    <button id="knob-bass" type="button" data-knob="bass" data-label="BASS · Bassi" data-color="#38BDF8" data-angle="-45" title="Tocca per ingrandire Bassi" class="knob-btn-3d flex flex-col items-center gap-0.5 cursor-pointer group">
+                      <span class="knob-socket-3d w-7 h-7 rounded-full p-[3px] flex items-center justify-center">
+                        <span class="knob-barrel-3d w-full h-full rounded-full p-[2.5px] flex items-center justify-center">
+                          <span class="knob-cap-3d w-full h-full rounded-full flex items-center justify-center relative">
+                            <span class="knob-indicator w-[2.5px] h-2 bg-[#38BDF8] shadow-[0_0_4px_#38BDF8] rounded-full origin-bottom -translate-y-1"></span>
+                          </span>
+                        </span>
+                      </span>
+                      <span class="font-mono-code text-[6.5px] font-bold text-[#0f172a] tracking-tight">BASS</span>
+                    </button>
+
+                    <button id="knob-mid" type="button" data-knob="mid" data-label="MID · Medi" data-color="#1DB954" data-angle="0" title="Tocca per ingrandire Medi" class="knob-btn-3d flex flex-col items-center gap-0.5 cursor-pointer group">
+                      <span class="knob-socket-3d w-7 h-7 rounded-full p-[3px] flex items-center justify-center">
+                        <span class="knob-barrel-3d w-full h-full rounded-full p-[2.5px] flex items-center justify-center">
+                          <span class="knob-cap-3d w-full h-full rounded-full flex items-center justify-center relative">
+                            <span class="knob-indicator w-[2.5px] h-2 bg-[#1DB954] shadow-[0_0_4px_#1DB954] rounded-full origin-bottom -translate-y-1"></span>
+                          </span>
+                        </span>
+                      </span>
+                      <span class="font-mono-code text-[6.5px] font-bold text-[#0f172a] tracking-tight">MID</span>
+                    </button>
+
+                    <button id="knob-synth" type="button" data-knob="synth" data-label="SYNTH · Effetti" data-color="#FACC15" data-angle="45" title="Tocca per ingrandire Synth" class="knob-btn-3d flex flex-col items-center gap-0.5 cursor-pointer group">
+                      <span class="knob-socket-3d w-7 h-7 rounded-full p-[3px] flex items-center justify-center">
+                        <span class="knob-barrel-3d w-full h-full rounded-full p-[2.5px] flex items-center justify-center">
+                          <span class="knob-cap-3d w-full h-full rounded-full flex items-center justify-center relative">
+                            <span class="knob-indicator w-[2.5px] h-2 bg-[#FACC15] shadow-[0_0_4px_#FACC15] rounded-full origin-bottom -translate-y-1"></span>
+                          </span>
+                        </span>
+                      </span>
+                      <span class="font-mono-code text-[6.5px] font-bold text-[#0f172a] tracking-tight">SYNTH</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- RIGHT PROTRUDING 3D SPEAKER POD WITH LAYERED GEOMETRIC COLLAR & EMANATING LINE-ART NOTES -->
+                <div class="relative -mr-3.5 flex items-center" aria-hidden="true">
+                  <!-- Stylized Vector Line-Art Musical Notes Emanating From Right Speaker -->
+                  <svg viewBox="0 0 32 32" class="floating-note speaker-note-r1 absolute -right-3 -top-2 w-6 h-6 z-30 drop-shadow-[0_2px_6px_rgba(29,185,84,0.6)]">
+                    <path d="M10 21V6l12 2.5V21" fill="none" stroke="#1DB954" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <ellipse cx="7.5" cy="21.5" rx="3.4" ry="2.5" fill="none" stroke="#1DB954" stroke-width="2" />
+                    <ellipse cx="19.5" cy="21.5" rx="3.4" ry="2.5" fill="none" stroke="#1DB954" stroke-width="2" />
+                  </svg>
+                  <svg viewBox="0 0 28 28" class="floating-note speaker-note-r2 absolute -right-4 top-10 w-5 h-5 z-30 drop-shadow-[0_2px_6px_rgba(56,189,248,0.6)]">
+                    <path d="M14 20V5c4 2 6.5 4.8 5.5 8.5" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+                    <ellipse cx="10.5" cy="20.5" rx="3.2" ry="2.4" fill="none" stroke="#38BDF8" stroke-width="2" />
+                  </svg>
+
+                  <!-- Layered Geometric Structural Bridge & Acoustic Port Collar -->
+                  <div class="speaker-geo-collar w-full rounded-r-[28px] rounded-l-[18px] p-1 border border-slate-500/90 relative">
+                    <span class="chassis-screw absolute top-1.5 right-2 z-20"></span>
+                    <span class="chassis-screw absolute bottom-1.5 right-2 z-20"></span>
+                    <div class="speaker-wave-pod speaker-protrude-right rounded-r-[24px] rounded-l-[15px] border border-white/80 py-1.5 px-1 flex flex-col items-center gap-1">
+                      <div class="flex items-center justify-center gap-1">
+                        <div class="mid-speaker-cavity w-[30px] h-[30px] rounded-full p-0.5 flex items-center justify-center border border-slate-400/90">
+                          <svg viewBox="0 0 50 50" class="w-full h-full speaker-cone-anim-delay" style="transform-origin: 25px 25px;">
+                            <circle cx="25" cy="25" r="23" fill="#0f172a" stroke="#cbd5e1" stroke-width="1.3" />
+                            <circle cx="25" cy="25" r="18" fill="#1e40af" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="1.1" />
+                            <circle cx="25" cy="25" r="7.5" fill="#e2e8f0" stroke="#020617" stroke-width="1.2" />
+                            <circle cx="23" cy="23" r="2" fill="#ffffff" opacity="0.75" />
+                          </svg>
+                        </div>
+                        <div class="tweeter-cavity w-[24px] h-[24px] rounded-full p-0.5 flex items-center justify-center border border-slate-400/90">
+                          <svg viewBox="0 0 40 40" class="w-full h-full speaker-cone-anim" style="transform-origin: 20px 20px;">
+                            <circle cx="20" cy="20" r="18" fill="#0f172a" stroke="#94a3b8" stroke-width="1.4" />
+                            <circle cx="20" cy="20" r="13" fill="none" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.1" stroke-dasharray="2 1.5" />
+                            <circle cx="20" cy="20" r="8" fill="#e2e8f0" stroke="#090d16" stroke-width="1" />
+                            <circle cx="17.5" cy="17.5" r="2.2" fill="#ffffff" opacity="0.9" />
+                          </svg>
+                        </div>
+                      </div>
+                      <!-- Stepped Machined Aluminum Bevel Ring + Deep Woofer -->
+                      <div class="speaker-bevel-ring w-[68px] h-[68px] rounded-full p-[3px] flex items-center justify-center">
+                        <div class="iso-speaker-cavity w-full h-full rounded-full p-1 flex items-center justify-center relative">
+                          <svg viewBox="0 0 100 100" class="w-full h-full">
+                            <circle cx="14" cy="14" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <circle cx="86" cy="14" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <circle cx="14" cy="86" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <circle cx="86" cy="86" r="2.2" fill="#e2e8f0" stroke="#0f172a" stroke-width="0.6" />
+                            <g class="speaker-cone-anim-delay" style="transform-origin: 50px 50px;">
+                              <circle cx="50" cy="50" r="45" fill="url(#iso-surround)" stroke="#cbd5e1" stroke-width="1.5" />
+                              <circle cx="50" cy="50" r="39" fill="none" stroke="#020617" stroke-width="3" />
+                              <circle cx="50" cy="50" r="36.5" fill="url(#iso-blue-cone)" stroke="#93C5FD" stroke-opacity="0.72" stroke-width="1.2" />
+                              <circle cx="50" cy="50" r="27.5" fill="none" stroke="#1E3A8A" stroke-opacity="0.65" stroke-width="1.2" />
+                              <circle cx="50" cy="50" r="16.5" fill="url(#iso-dust-cap)" stroke="#020617" stroke-width="1.5" />
+                              <ellipse cx="44.5" cy="44.5" rx="5.2" ry="2.8" transform="rotate(-28 44.5 44.5)" fill="#ffffff" opacity="0.68" />
+                            </g>
+                          </svg>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- INTERACTIVE MAGNIFIED KNOB ZOOM OVERLAY (Triggered When Any Knob Is Tapped) -->
+              <div id="knob-zoom-overlay" hidden class="absolute inset-0 z-40 rounded-[34px] bg-[#050811]/88 border-2 border-[#38BDF8]/70 p-4 flex flex-col items-center justify-between text-white">
+                <div class="w-full flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span id="zoom-knob-dot" class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8]" aria-hidden="true"></span>
+                    <span id="zoom-knob-title" class="font-headline text-[14px] tracking-wide text-white">BASS · Bassi</span>
+                  </div>
+                  <span id="zoom-knob-value" class="font-mono-code text-[13px] font-bold px-2.5 py-0.5 rounded-full bg-slate-900 border border-slate-600 text-[#FACC15] tabular-nums">50%</span>
+                </div>
+
+                <!-- Magnified 3D Machined Dial with Drag Rotation + Tick Ring -->
+                <div class="relative flex items-center justify-center my-1">
+                  <svg viewBox="0 0 140 140" class="w-36 h-36 pointer-events-none" aria-hidden="true">
+                    <circle cx="70" cy="70" r="62" fill="none" stroke="#1e293b" stroke-width="4" stroke-dasharray="260 390" stroke-dashoffset="-65" stroke-linecap="round" transform="rotate(135 70 70)" />
+                    <circle id="zoom-knob-arc" cx="70" cy="70" r="62" fill="none" stroke="#38BDF8" stroke-width="4.5" stroke-dasharray="130 390" stroke-linecap="round" transform="rotate(135 70 70)" />
+                  </svg>
+                  <div id="zoom-knob-dial" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0" class="zoom-knob-socket absolute w-28 h-28 rounded-full p-2.5 flex items-center justify-center cursor-grab active:cursor-grabbing touch-none">
+                    <div class="zoom-knob-barrel w-full h-full rounded-full p-2 flex items-center justify-center">
+                      <div class="zoom-knob-cap w-full h-full rounded-full flex items-center justify-center relative">
+                        <span id="zoom-knob-indicator" class="w-1.5 h-6 rounded-full bg-[#38BDF8] shadow-[0_0_8px_#38BDF8] origin-bottom -translate-y-3"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kid-Friendly Tactile Step & Close Controls -->
+                <div class="w-full flex items-center justify-between gap-2">
+                  <button id="btn-zoom-minus" type="button" aria-label="Diminuisci" class="tactile-key w-11 h-8 rounded-full border border-white/80 font-headline text-[18px] text-[#090D16] inline-flex items-center justify-center cursor-pointer">−</button>
+                  <button id="btn-zoom-close" type="button" class="tactile-amber-key flex-1 h-8 rounded-full border border-[#FEF08A] font-headline text-[12px] text-[#090D16] inline-flex items-center justify-center gap-1 cursor-pointer">
+                    <span class="material-symbols-outlined text-[15px]" aria-hidden="true">check_circle</span>
+                    <span>Fatto</span>
+                  </button>
+                  <button id="btn-zoom-plus" type="button" aria-label="Aumenta" class="tactile-key w-11 h-8 rounded-full border border-white/80 font-headline text-[18px] text-[#090D16] inline-flex items-center justify-center cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <!-- COMPACT TACTILE TRANSPORT CONTROLS IN SCULPTED WAVE DOCK -->
+              <div class="transport-wave-cradle relative z-10 flex items-center justify-between gap-2 px-1.5 py-1 rounded-full border border-white/55">
+                <button
+                  id="btn-prev"
+                  type="button"
+                  aria-label="Brano precedente"
+                  class="tactile-key w-9 h-7 rounded-full border border-white/80 inline-flex items-center justify-center text-[#090D16] cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">skip_previous</span>
+                </button>
+
+                <button
+                  id="btn-play-pause"
+                  type="button"
+                  aria-label="Riproduci o metti in pausa"
+                  class="tactile-amber-key flex-1 h-7 rounded-full border border-[#FEF08A] inline-flex items-center justify-center gap-1.5 font-headline text-[11.5px] text-[#090D16] cursor-pointer"
+                >
+                  <span id="play-icon" class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">pause_circle</span>
+                  <span id="play-label">In Riproduzione</span>
+                </button>
+
+                <button
+                  id="btn-next"
+                  type="button"
+                  aria-label="Brano successivo"
+                  class="tactile-key w-9 h-7 rounded-full border border-white/80 inline-flex items-center justify-center text-[#090D16] cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[17px]" aria-hidden="true">skip_next</span>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- INTERACTIVE PANEL: TRACK OPTIONS, FAVORITES & SPOTIFY PLAYLIST INTEGRATION -->
+          <div id="interactive-panel" hidden class="mt-3 w-[348px] mx-auto rounded-2xl bg-[#e2e8f0] border-2 border-[#090D16] shadow-[0_14px_28px_rgba(5,8,15,0.55)] p-3 flex flex-col gap-2.5">
+
+            <!-- Prominent Track Options Bar for Current / Selected Track -->
+            <div id="track-options-bar" class="rounded-2xl bg-[#0f172a] border border-slate-600/80 p-2 flex flex-col gap-2 shadow-inner">
+              <div class="flex items-center justify-between gap-2 px-0.5">
+                <div class="min-w-0">
+                  <span class="block text-[9px] font-bold uppercase tracking-wider text-[#38BDF8]">Brano Selezionato</span>
+                  <p id="options-selected-title" class="font-headline text-[13px] text-white truncate leading-tight">Razzo di Leo</p>
+                </div>
+                <span id="options-fav-count" class="inline-flex items-center gap-1 rounded-full bg-slate-800 border border-slate-600 px-2 py-0.5 text-[10px] font-bold text-[#FACC15] shrink-0">
+                  <span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+                  <span id="fav-count-num">1</span>
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-1.5">
+                <button
+                  id="btn-toggle-favorite"
+                  type="button"
+                  aria-pressed="true"
+                  class="tactile-key rounded-xl border border-white/80 px-2 py-1.5 inline-flex items-center justify-center gap-1.5 font-headline text-[11px] text-[#090D16] cursor-pointer"
+                >
+                  <span id="fav-btn-icon" class="material-symbols-outlined text-[15px] text-[#EA580C]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">favorite</span>
+                  <span id="fav-btn-label">Nei Preferiti</span>
+                </button>
+
+                <button
+                  id="btn-add-spotify-playlist"
+                  type="button"
+                  aria-expanded="false"
+                  class="rounded-xl border border-[#86EFAC] bg-[#1DB954] hover:brightness-105 active:translate-y-0.5 transition-all px-2 py-1.5 inline-flex items-center justify-center gap-1.5 font-headline text-[11px] text-[#090D16] shadow-[0_3px_0_#14532D] cursor-pointer"
+                >
+                  <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10.5" fill="#090D16" />
+                    <path d="M7.2 9.4c3.4-1 7.3-.8 10.1.7" fill="none" stroke="#1DB954" stroke-width="1.9" stroke-linecap="round" />
+                    <path d="M8.1 12.4c2.8-.8 6-.6 8.3.6" fill="none" stroke="#1DB954" stroke-width="1.7" stroke-linecap="round" />
+                    <path d="M9 15.2c2.2-.6 4.6-.4 6.4.5" fill="none" stroke="#1DB954" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <span>Aggiungi a Spotify</span>
+                </button>
+              </div>
+
+              <!-- Inline Spotify Playlist Selector Pop-up -->
+              <div id="spotify-playlist-popover" hidden class="rounded-xl bg-[#090D16] border border-[#1DB954]/80 p-2 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#1DB954]">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10.5" fill="#1DB954" />
+                      <path d="M7.2 9.4c3.4-1 7.3-.8 10.1.7" fill="none" stroke="#090D16" stroke-width="1.9" stroke-linecap="round" />
+                      <path d="M8.1 12.4c2.8-.8 6-.6 8.3.6" fill="none" stroke="#090D16" stroke-width="1.7" stroke-linecap="round" />
+                      <path d="M9 15.2c2.2-.6 4.6-.4 6.4.5" fill="none" stroke="#090D16" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    <span>Scegli Playlist Spotify</span>
+                  </span>
+                  <button id="btn-close-spotify-popover" type="button" aria-label="Chiudi menu Spotify" class="text-slate-300 hover:text-white text-[11px] font-bold cursor-pointer">Chiudi</button>
+                </div>
+                <div id="spotify-playlist-choices" class="grid grid-cols-2 gap-1">
+                  <!-- Populated by JS -->
+                </div>
+                <p id="spotify-feedback-msg" hidden class="text-[10px] font-extrabold text-[#1DB954] flex items-center gap-1 pt-0.5"></p>
+              </div>
+            </div>
+
+            <!-- Song search input -->
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-[#475569] absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input
+                id="song-search-input"
+                type="text"
+                placeholder="Cerca canzone o album..."
+                aria-label="Cerca canzone o album"
+                class="w-full rounded-xl bg-white/95 text-[#090D16] placeholder:text-[#64748B] border border-slate-400 pl-8 pr-3 py-1.5 text-[12px] font-bold shadow-inner focus:outline-none focus:ring-2 focus:ring-[#2563EB]"
+              />
+            </div>
+
+            <!-- Pre-compiled albums with Spotify URLs -->
+            <div class="flex flex-col gap-1.5">
+              <span class="font-headline text-[12px] text-[#1E293B] tracking-wide">Album Spotify Pre-compilati</span>
+              <div id="album-list" class="grid grid-cols-2 gap-1.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Matching songs list -->
+            <div class="flex flex-col gap-1">
+              <span class="font-headline text-[12px] text-[#1E293B] tracking-wide">Brani dell’Album</span>
+              <div id="song-list" class="flex flex-col gap-1 max-h-36 overflow-y-auto pr-0.5">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const albums = [
+        {
+          id: 'spazio',
+          name: 'Avventure Spaziali',
+          spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK',
+          songs: [
+            { title: 'Razzo di Leo', artist: 'Mobi & Friends', time: '02:14' },
+            { title: 'Orbita Gialla', artist: 'Capitan Mobi', time: '01:52' },
+            { title: 'Salto tra le Stelle', artist: 'Leo Band', time: '02:38' }
+          ]
+        },
+        {
+          id: 'sport',
+          name: 'Energia & Giochi',
+          spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL',
+          songs: [
+            { title: 'Sprint Campione', artist: 'Team Mobile Kid', time: '02:05' },
+            { title: 'Pixel Party', artist: 'DJ Mobi', time: '02:27' },
+            { title: 'Gol Felice', artist: 'Leo & Anna', time: '01:49' }
+          ]
+        },
+        {
+          id: 'relax',
+          name: 'Calma della Sera',
+          spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO',
+          songs: [
+            { title: 'Sogni d’Oro Leo', artist: 'Ninna Nanna Kid', time: '03:10' },
+            { title: 'Nuvole Morbide', artist: 'Mobi Acoustic', time: '02:45' },
+            { title: 'Stelle Tranquille', artist: 'Coro Piccoli', time: '03:02' }
+          ]
+        },
+        {
+          id: 'cartoon',
+          name: 'Sigle Cartoon',
+          spotifyUrl: 'https://open.spotify.com/playlist/37i9dQZF1DX6z20IXmBjWI',
+          songs: [
+            { title: 'Sigla Mobile Kid', artist: 'Mobi All-Stars', time: '01:42' },
+            { title: 'Super Leo!', artist: 'Banda Allegra', time: '02:19' },
+            { title: 'Balla con Mobi', artist: 'DJ Mobi', time: '02:31' }
+          ]
+        }
+      ];
+
+      let currentAlbumIdx = 0;
+      let currentSongIdx = 0;
+      let playing = true;
+      let expanded = false;
+      let enlarged = false;
+      let pinned = false;
+      let customPos = { x: 0, y: 0 };
+
+      const stage = document.getElementById('player-stage');
+      const bouncer = document.getElementById('player-bouncer');
+      const card = document.getElementById('cartoon-player-card');
+      const dragHandle = document.getElementById('widget-drag-handle');
+      const panel = document.getElementById('interactive-panel');
+      const toggleBtn = document.getElementById('btn-toggle-interactive');
+      const toggleLabel = document.getElementById('toggle-mode-label');
+      const btnPin = document.getElementById('btn-pin-widget');
+      const pinIcon = document.getElementById('pin-icon');
+      const btnEnlarge = document.getElementById('btn-toggle-enlarge');
+      const enlargeIcon = document.getElementById('enlarge-icon');
+      const playIcon = document.getElementById('play-icon');
+      const playLabel = document.getElementById('play-label');
+      const albumBadge = document.getElementById('track-album-badge');
+      const titleEl = document.getElementById('track-title');
+      const artistEl = document.getElementById('track-artist');
+      const timerEl = document.getElementById('track-timer');
+      const tapeStatusLabel = document.getElementById('tape-status-label');
+      const searchInput = document.getElementById('song-search-input');
+      const albumListEl = document.getElementById('album-list');
+      const songListEl = document.getElementById('song-list');
+      const optionsSelectedTitle = document.getElementById('options-selected-title');
+      const favCountNum = document.getElementById('fav-count-num');
+      const btnToggleFav = document.getElementById('btn-toggle-favorite');
+      const favBtnIcon = document.getElementById('fav-btn-icon');
+      const favBtnLabel = document.getElementById('fav-btn-label');
+      const btnAddSpotify = document.getElementById('btn-add-spotify-playlist');
+      const spotifyPopover = document.getElementById('spotify-playlist-popover');
+      const spotifyChoicesEl = document.getElementById('spotify-playlist-choices');
+      const spotifyFeedbackEl = document.getElementById('spotify-feedback-msg');
+      const btnCloseSpotifyPopover = document.getElementById('btn-close-spotify-popover');
+
+      const favoritesSet = new Set(['Razzo di Leo']);
+      const spotifyPlaylists = [
+        { id: 'pl-leo', name: 'Preferiti di Leo', url: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK', tracks: new Set(['Razzo di Leo']) },
+        { id: 'pl-spazio', name: 'Avventure Spaziali', url: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK', tracks: new Set() },
+        { id: 'pl-sport', name: 'Energia & Giochi', url: 'https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL', tracks: new Set() },
+        { id: 'pl-festa', name: 'Festa Mobi', url: 'https://open.spotify.com/playlist/37i9dQZF1DX6z20IXmBjWI', tracks: new Set() }
+      ];
+      let spotifyTargetTitle = albums[0].songs[0].title;
+
+      function getCurrentSong() {
+        const album = albums[currentAlbumIdx];
+        return album.songs[currentSongIdx] || album.songs[0];
+      }
+
+      function saveWidgetState() {
+        try {
+          localStorage.setItem('boomstick_widget_state_v1', JSON.stringify({ enlarged, pinned, customPos }));
+        } catch (_) {}
+      }
+
+      function syncWidgetPlacement() {
+        if (stage) {
+          stage.classList.toggle('is-enlarged', enlarged);
+          stage.classList.toggle('is-pinned', pinned);
+        }
+        if (btnEnlarge) btnEnlarge.setAttribute('aria-pressed', String(enlarged));
+        if (enlargeIcon) enlargeIcon.textContent = enlarged ? 'close_fullscreen' : 'open_in_full';
+        if (btnPin) {
+          btnPin.setAttribute('aria-pressed', String(pinned));
+          btnPin.classList.toggle('tactile-amber-key', pinned);
+          btnPin.classList.toggle('tactile-key', !pinned);
+        }
+        if (pinIcon) pinIcon.style.fontVariationSettings = pinned ? "'FILL' 1" : "'FILL' 0";
+        if (bouncer) {
+          bouncer.style.transform = (pinned || customPos.x !== 0 || customPos.y !== 0)
+            ? `translate3d(${customPos.x}px, ${customPos.y}px, 0)`
+            : '';
+        }
+      }
+
+      // Drag-to-position & auto-pin
+      (function setupDrag() {
+        let dragging = false;
+        let startX = 0;
+        let startY = 0;
+        let origX = 0;
+        let origY = 0;
+
+        dragHandle?.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          origX = customPos.x;
+          origY = customPos.y;
+          dragHandle.setPointerCapture?.(e.pointerId);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          customPos = {
+            x: Math.max(-40, Math.min(80, origX + (e.clientX - startX))),
+            y: Math.max(-40, Math.min(80, origY + (e.clientY - startY)))
+          };
+          pinned = true;
+          syncWidgetPlacement();
+        });
+
+        window.addEventListener('pointerup', () => {
+          if (!dragging) return;
+          dragging = false;
+          saveWidgetState();
+        });
+      })();
+
+      // Interactive 3D Rotary Hardware Knobs + Magnified Zoom State (BASS, MID, SYNTH)
+      const knobZoomOverlay = document.getElementById('knob-zoom-overlay');
+      const zoomKnobDot = document.getElementById('zoom-knob-dot');
+      const zoomKnobTitle = document.getElementById('zoom-knob-title');
+      const zoomKnobValue = document.getElementById('zoom-knob-value');
+      const zoomKnobArc = document.getElementById('zoom-knob-arc');
+      const zoomKnobDial = document.getElementById('zoom-knob-dial');
+      const zoomKnobIndicator = document.getElementById('zoom-knob-indicator');
+      const btnZoomMinus = document.getElementById('btn-zoom-minus');
+      const btnZoomPlus = document.getElementById('btn-zoom-plus');
+      const btnZoomClose = document.getElementById('btn-zoom-close');
+      let activeZoomKnobBtn = null;
+
+      function angleToPercent(deg) {
+        return Math.round(((deg + 135) / 270) * 100);
+      }
+      function clampAngle(deg) {
+        return Math.max(-135, Math.min(135, Math.round(deg)));
+      }
+      function setKnobAngle(btn, deg) {
+        if (!btn) return;
+        const clamped = clampAngle(deg);
+        btn.dataset.angle = String(clamped);
+        const ind = btn.querySelector('.knob-indicator');
+        if (ind) ind.style.transform = `translateY(-4px) rotate(${clamped}deg)`;
+        if (activeZoomKnobBtn === btn) {
+          const pct = angleToPercent(clamped);
+          const color = btn.dataset.color || '#38BDF8';
+          if (zoomKnobValue) zoomKnobValue.textContent = `${pct}%`;
+          if (zoomKnobDial) zoomKnobDial.setAttribute('aria-valuenow', String(pct));
+          if (zoomKnobIndicator) {
+            zoomKnobIndicator.style.transform = `translateY(-12px) rotate(${clamped}deg)`;
+            zoomKnobIndicator.style.backgroundColor = color;
+            zoomKnobIndicator.style.boxShadow = `0 0 10px ${color}`;
+          }
+          if (zoomKnobArc) {
+            const arcLen = Math.round((pct / 100) * 260);
+            zoomKnobArc.setAttribute('stroke-dasharray', `${arcLen} 390`);
+            zoomKnobArc.setAttribute('stroke', color);
+          }
+        }
+      }
+
+      function openKnobZoom(btn) {
+        if (!btn || !knobZoomOverlay) return;
+        activeZoomKnobBtn = btn;
+        const color = btn.dataset.color || '#38BDF8';
+        if (zoomKnobTitle) zoomKnobTitle.textContent = btn.dataset.label || 'Controllo';
+        if (zoomKnobDot) {
+          zoomKnobDot.style.backgroundColor = color;
+          zoomKnobDot.style.boxShadow = `0 0 8px ${color}`;
+        }
+        knobZoomOverlay.style.borderColor = `${color}b3`;
+        setKnobAngle(btn, Number(btn.dataset.angle) || 0);
+        knobZoomOverlay.hidden = false;
+        playMechanicalSound('button-click');
+      }
+
+      function closeKnobZoom() {
+        if (!knobZoomOverlay) return;
+        knobZoomOverlay.hidden = true;
+        activeZoomKnobBtn = null;
+        playMechanicalSound('button-click');
+      }
+
+      ['knob-bass', 'knob-mid', 'knob-synth'].forEach((id) => {
+        const btn = document.getElementById(id);
+        if (btn) {
+          setKnobAngle(btn, Number(btn.dataset.angle) || 0);
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openKnobZoom(btn);
+          });
+        }
+      });
+
+      btnZoomMinus?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!activeZoomKnobBtn) return;
+        playMechanicalSound('button-click');
+        setKnobAngle(activeZoomKnobBtn, (Number(activeZoomKnobBtn.dataset.angle) || 0) - 27);
+      });
+      btnZoomPlus?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!activeZoomKnobBtn) return;
+        playMechanicalSound('button-click');
+        setKnobAngle(activeZoomKnobBtn, (Number(activeZoomKnobBtn.dataset.angle) || 0) + 27);
+      });
+      btnZoomClose?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeKnobZoom();
+      });
+      knobZoomOverlay?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (e.target === knobZoomOverlay) closeKnobZoom();
+      });
+
+      // Pointer drag rotation on magnified 3D dial
+      (function setupZoomDialDrag() {
+        if (!zoomKnobDial) return;
+        let rotating = false;
+        const updateFromPointer = (e) => {
+          if (!activeZoomKnobBtn) return;
+          const rect = zoomKnobDial.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          let deg = (Math.atan2(e.clientY - cy, e.clientX - cx) * 180) / Math.PI + 90;
+          if (deg > 180) deg -= 360;
+          setKnobAngle(activeZoomKnobBtn, deg);
+        };
+        zoomKnobDial.addEventListener('pointerdown', (e) => {
+          e.stopPropagation();
+          rotating = true;
+          zoomKnobDial.setPointerCapture?.(e.pointerId);
+          updateFromPointer(e);
+        });
+        window.addEventListener('pointermove', (e) => {
+          if (!rotating) return;
+          updateFromPointer(e);
+        });
+        window.addEventListener('pointerup', () => {
+          rotating = false;
+        });
+      })();
+
+      // Global Floating Component Integration API across all Mobile Kid screens
+      window.MobileKidGlobalPlayer = {
+        getState: () => ({ playing, enlarged, pinned, customPos, albumIdx: currentAlbumIdx, songIdx: currentSongIdx }),
+        togglePlay: () => { playing = !playing; syncPlayState(); },
+        togglePin: () => { pinned = !pinned; syncWidgetPlacement(); saveWidgetState(); },
+        toggleEnlarge: () => { enlarged = !enlarged; syncWidgetPlacement(); saveWidgetState(); }
+      };
+
+      // Interactive 10-Band Visual Equalizer Presets
+      const eqCurves = {
+        pop:  [0.72, 0.85, 0.92, 0.78, 0.68, 0.74, 0.88, 0.96, 0.86, 0.76],
+        bass: [1.00, 0.98, 0.92, 0.76, 0.60, 0.56, 0.62, 0.68, 0.64, 0.58],
+        rock: [0.94, 0.86, 0.68, 0.58, 0.64, 0.76, 0.88, 0.95, 0.98, 0.92],
+        flat: [0.70, 0.72, 0.70, 0.72, 0.70, 0.72, 0.70, 0.72, 0.70, 0.72]
+      };
+      const eqBars = Array.from(document.querySelectorAll('#synth-visualizer .synth-bar'));
+      const eqPresetBtns = Array.from(document.querySelectorAll('.eq-preset-btn'));
+      function applyEqPreset(presetKey) {
+        const curve = eqCurves[presetKey] || eqCurves.pop;
+        if (bouncer) bouncer.dataset.eq = presetKey;
+        eqBars.forEach((bar, idx) => {
+          bar.style.setProperty('--eq-peak', String(curve[idx] ?? 0.85));
+        });
+        eqPresetBtns.forEach((btn) => {
+          const active = btn.dataset.eqPreset === presetKey;
+          btn.classList.toggle('bg-[#38BDF8]', active);
+          btn.classList.toggle('text-[#090D16]', active);
+          btn.classList.toggle('bg-slate-800', !active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+      }
+      eqPresetBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyEqPreset(btn.dataset.eqPreset || 'pop');
+        });
+      });
+      applyEqPreset('pop');
+
+      function syncTrackOptionsUI() {
+        const song = getCurrentSong();
+        const isFav = favoritesSet.has(song.title);
+        if (optionsSelectedTitle) optionsSelectedTitle.textContent = song.title;
+        if (favCountNum) favCountNum.textContent = String(favoritesSet.size);
+        if (btnToggleFav) btnToggleFav.setAttribute('aria-pressed', String(isFav));
+        if (favBtnIcon) {
+          favBtnIcon.style.fontVariationSettings = isFav ? "'FILL' 1" : "'FILL' 0";
+          favBtnIcon.classList.toggle('text-[#EA580C]', isFav);
+          favBtnIcon.classList.toggle('text-[#64748B]', !isFav);
+        }
+        if (favBtnLabel) favBtnLabel.textContent = isFav ? 'Nei Preferiti' : 'Preferiti';
+      }
+
+      function renderSpotifyChoices() {
+        if (!spotifyChoicesEl) return;
+        spotifyChoicesEl.innerHTML = '';
+        spotifyPlaylists.forEach((pl) => {
+          const alreadyAdded = pl.tracks.has(spotifyTargetTitle);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `rounded-lg border px-2 py-1.5 text-left flex items-center justify-between gap-1 cursor-pointer transition-colors ${
+            alreadyAdded
+              ? 'bg-[#1DB954]/20 border-[#1DB954] text-white'
+              : 'bg-slate-900 border-slate-700 text-slate-100 hover:border-[#1DB954]'
+          }`;
+          btn.innerHTML = `
+            <span class="font-headline text-[10px] leading-tight truncate">${pl.name}</span>
+            <span class="material-symbols-outlined text-[14px] shrink-0 ${alreadyAdded ? 'text-[#1DB954]' : 'text-slate-400'}" aria-hidden="true">${alreadyAdded ? 'check_circle' : 'add_circle'}</span>
+          `;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            pl.tracks.add(spotifyTargetTitle);
+            renderSpotifyChoices();
+            if (spotifyFeedbackEl) {
+              spotifyFeedbackEl.hidden = false;
+              spotifyFeedbackEl.innerHTML = `<span class="material-symbols-outlined text-[13px]" aria-hidden="true">check_circle</span><span class="truncate">"${spotifyTargetTitle}" aggiunto a ${pl.name}</span><a href="${pl.url}" target="_blank" rel="noopener noreferrer" class="underline text-white ml-auto shrink-0">Apri</a>`;
+            }
+          });
+          spotifyChoicesEl.appendChild(btn);
+        });
+      }
+
+      function openSpotifyPopoverFor(title, forceOpen) {
+        spotifyTargetTitle = title || getCurrentSong().title;
+        if (!spotifyPopover) return;
+        const nextOpen = typeof forceOpen === 'boolean' ? forceOpen : spotifyPopover.hidden;
+        spotifyPopover.hidden = !nextOpen;
+        if (btnAddSpotify) btnAddSpotify.setAttribute('aria-expanded', String(nextOpen));
+        if (nextOpen) {
+          if (spotifyFeedbackEl) spotifyFeedbackEl.hidden = true;
+          renderSpotifyChoices();
+        }
+      }
+
+      function updateDisplay() {
+        const album = albums[currentAlbumIdx];
+        const song = getCurrentSong();
+        if (albumBadge) albumBadge.textContent = album.name;
+        if (titleEl) titleEl.textContent = song.title;
+        if (artistEl) artistEl.textContent = song.artist;
+        if (timerEl) timerEl.textContent = song.time;
+        syncTrackOptionsUI();
+      }
+
+      let audioCtx = null;
+      function getAudioCtx() {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return null;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playMechanicalSound(kind) {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        try {
+          const now = ctx.currentTime;
+          if (kind === 'eject-open') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.055);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.065);
+          } else if (kind === 'tape-slide') {
+            const bufLen = Math.floor(ctx.sampleRate * 0.24);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * 0.35;
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(1200, now);
+            filter.frequency.linearRampToValueAtTime(650, now + 0.24);
+            filter.Q.value = 2.4;
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.01, now);
+            gain.gain.linearRampToValueAtTime(0.09, now + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            src.connect(filter).connect(gain).connect(ctx.destination);
+            src.start(now);
+          } else if (kind === 'tape-seat') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(175, now);
+            osc.frequency.exponentialRampToValueAtTime(58, now + 0.08);
+            gain.gain.setValueAtTime(0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.095);
+          } else if (kind === 'door-latch') {
+            [0, 0.055].forEach((offset, idx) => {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(idx === 0 ? 420 : 880, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(idx === 0 ? 110 : 240, now + offset + 0.035);
+              gain.gain.setValueAtTime(idx === 0 ? 0.11 : 0.08, now + offset);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.04);
+              osc.connect(gain).connect(ctx.destination);
+              osc.start(now + offset);
+              osc.stop(now + offset + 0.045);
+            });
+            const whir = ctx.createOscillator();
+            const whirGain = ctx.createGain();
+            whir.type = 'sawtooth';
+            whir.frequency.setValueAtTime(92, now + 0.06);
+            whir.frequency.linearRampToValueAtTime(124, now + 0.24);
+            whirGain.gain.setValueAtTime(0.001, now + 0.06);
+            whirGain.gain.linearRampToValueAtTime(0.025, now + 0.12);
+            whirGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            whir.connect(whirGain).connect(ctx.destination);
+            whir.start(now + 0.06);
+            whir.stop(now + 0.27);
+          } else if (kind === 'button-click') {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(760, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.025);
+            gain.gain.setValueAtTime(0.09, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+            osc.connect(gain).connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.03);
+          }
+        } catch (_) {}
+      }
+
+      function triggerCassetteInsert(withSound = false) {
+        if (!stage) return;
+        playing = false;
+        syncPlayState();
+        if (tapeStatusLabel) tapeStatusLabel.innerHTML = '<span class="material-symbols-outlined text-[10px]" aria-hidden="true">south</span><span>CARICAMENTO</span>';
+        stage.classList.remove('is-loading-tape');
+        void stage.offsetWidth;
+        stage.classList.add('is-loading-tape');
+        if (withSound) {
+          playMechanicalSound('eject-open');
+          setTimeout(() => playMechanicalSound('tape-slide'), 190);
+          setTimeout(() => playMechanicalSound('tape-seat'), 680);
+          setTimeout(() => playMechanicalSound('door-latch'), 1050);
+        }
+        setTimeout(() => {
+          stage.classList.remove('is-loading-tape');
+          if (tapeStatusLabel) tapeStatusLabel.innerHTML = '<span class="material-symbols-outlined text-[10px]" aria-hidden="true">check_circle</span><span>PLAY</span>';
+          playing = true;
+          syncPlayState();
+        }, 1280);
+      }
+
+      document.querySelector('.tape-bay-housing')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        triggerCassetteInsert(true);
+      });
+
+      function renderAlbums() {
+        if (!albumListEl) return;
+        albumListEl.innerHTML = '';
+        albums.forEach((alb, i) => {
+          const active = i === currentAlbumIdx;
+          const wrap = document.createElement('div');
+          wrap.className = `rounded-xl border p-1.5 flex flex-col gap-1 shadow-sm ${
+            active ? 'bg-[#FEF9C3] border-[#D97706]' : 'bg-white/90 border-slate-300'
+          }`;
+
+          const selectBtn = document.createElement('button');
+          selectBtn.type = 'button';
+          selectBtn.className = 'text-left flex items-center justify-between gap-1 cursor-pointer';
+          selectBtn.innerHTML = `
+            <span class="font-headline text-[11px] leading-tight text-[#090D16] truncate">${alb.name}</span>
+            <span class="material-symbols-outlined text-[14px] text-[#0037B0] shrink-0" aria-hidden="true">${active ? 'equalizer' : 'album'}</span>
+          `;
+          selectBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentAlbumIdx = i;
+            currentSongIdx = 0;
+            updateDisplay();
+            renderAlbums();
+            renderSongs();
+            triggerCassetteInsert(true);
+          });
+
+          const spotifyLink = document.createElement('a');
+          spotifyLink.href = alb.spotifyUrl;
+          spotifyLink.target = '_blank';
+          spotifyLink.rel = 'noopener noreferrer';
+          spotifyLink.className = 'inline-flex items-center justify-center gap-1 rounded-lg bg-[#059669] text-white px-1.5 py-0.5 text-[10px] font-extrabold shadow-sm hover:brightness-110';
+          spotifyLink.innerHTML = `<span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span><span>Apri su Spotify</span>`;
+          spotifyLink.addEventListener('click', (e) => e.stopPropagation());
+
+          wrap.appendChild(selectBtn);
+          wrap.appendChild(spotifyLink);
+          albumListEl.appendChild(wrap);
+        });
+      }
+
+      function renderSongs() {
+        if (!songListEl) return;
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        songListEl.innerHTML = '';
+
+        const pool = q
+          ? albums.flatMap((alb, aIdx) =>
+              alb.songs.map((s, sIdx) => ({ ...s, albumName: alb.name, aIdx, sIdx }))
+            ).filter((item) =>
+              item.title.toLowerCase().includes(q) ||
+              item.artist.toLowerCase().includes(q) ||
+              item.albumName.toLowerCase().includes(q)
+            )
+          : albums[currentAlbumIdx].songs.map((s, sIdx) => ({
+              ...s,
+              albumName: albums[currentAlbumIdx].name,
+              aIdx: currentAlbumIdx,
+              sIdx
+            }));
+
+        if (pool.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'text-[11px] font-bold text-[#334155] py-1.5 px-2';
+          empty.textContent = 'Nessun brano trovato.';
+          songListEl.appendChild(empty);
+          return;
+        }
+
+        pool.forEach((item) => {
+          const isCurrent = item.aIdx === currentAlbumIdx && item.sIdx === currentSongIdx;
+          const isFav = favoritesSet.has(item.title);
+          const row = document.createElement('div');
+          row.className = `w-full rounded-lg border px-2 py-1 flex items-center justify-between gap-1.5 ${
+            isCurrent ? 'bg-[#FEF9C3] border-[#D97706] text-[#090D16]' : 'bg-white/90 border-slate-300 text-[#090D16]'
+          }`;
+
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'min-w-0 flex-1 text-left cursor-pointer';
+          playBtn.innerHTML = `
+            <p class="font-headline text-[12px] leading-tight truncate">${item.title}</p>
+            <p class="text-[10px] font-bold text-[#475569] truncate">${item.artist} · ${item.albumName}</p>
+          `;
+          playBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentAlbumIdx = item.aIdx;
+            currentSongIdx = item.sIdx;
+            playing = true;
+            syncPlayState();
+            updateDisplay();
+            renderAlbums();
+            renderSongs();
+          });
+
+          const actions = document.createElement('div');
+          actions.className = 'flex items-center gap-1 shrink-0';
+
+          const timeSpan = document.createElement('span');
+          timeSpan.className = 'font-mono-code text-[10px] font-bold text-[#334155] mr-0.5';
+          timeSpan.textContent = item.time;
+
+          const favBtn = document.createElement('button');
+          favBtn.type = 'button';
+          favBtn.setAttribute('aria-label', `Preferiti: ${item.title}`);
+          favBtn.setAttribute('aria-pressed', String(isFav));
+          favBtn.className = 'w-6 h-6 rounded-md bg-slate-100 border border-slate-300 inline-flex items-center justify-center cursor-pointer';
+          favBtn.innerHTML = `<span class="material-symbols-outlined text-[14px] ${isFav ? 'text-[#EA580C]' : 'text-[#64748B]'}" style="font-variation-settings: 'FILL' ${isFav ? 1 : 0};" aria-hidden="true">favorite</span>`;
+          favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (favoritesSet.has(item.title)) favoritesSet.delete(item.title);
+            else favoritesSet.add(item.title);
+            syncTrackOptionsUI();
+            renderSongs();
+          });
+
+          const spBtn = document.createElement('button');
+          spBtn.type = 'button';
+          spBtn.setAttribute('aria-label', `Aggiungi ${item.title} a Spotify`);
+          spBtn.title = 'Aggiungi a playlist Spotify';
+          spBtn.className = 'w-6 h-6 rounded-md bg-[#1DB954] border border-[#14532D] text-[#090D16] inline-flex items-center justify-center cursor-pointer hover:brightness-105';
+          spBtn.innerHTML = `<span class="material-symbols-outlined text-[14px]" aria-hidden="true">playlist_add</span>`;
+          spBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            currentAlbumIdx = item.aIdx;
+            currentSongIdx = item.sIdx;
+            updateDisplay();
+            renderAlbums();
+            renderSongs();
+            openSpotifyPopoverFor(item.title, true);
+          });
+
+          actions.appendChild(timeSpan);
+          actions.appendChild(favBtn);
+          actions.appendChild(spBtn);
+          row.appendChild(playBtn);
+          row.appendChild(actions);
+          songListEl.appendChild(row);
+        });
+      }
+
+      function syncPlayState() {
+        if (stage) stage.classList.toggle('is-playing', playing);
+        if (playIcon) playIcon.textContent = playing ? 'pause_circle' : 'play_circle';
+        if (playLabel) playLabel.textContent = playing ? 'In Riproduzione' : 'In Pausa';
+      }
+
+      function toggleInteractive(forceState) {
+        expanded = typeof forceState === 'boolean' ? forceState : !expanded;
+        if (panel) panel.hidden = !expanded;
+        if (stage) stage.classList.toggle('is-expanded', expanded);
+        if (toggleBtn) toggleBtn.setAttribute('aria-expanded', String(expanded));
+        if (toggleLabel) toggleLabel.textContent = expanded ? 'Chiudi' : 'Album';
+        if (expanded) {
+          syncTrackOptionsUI();
+          renderAlbums();
+          renderSongs();
+        }
+      }
+
+      card?.addEventListener('click', () => toggleInteractive());
+      toggleBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleInteractive();
+      });
+
+      btnEnlarge?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        enlarged = !enlarged;
+        syncWidgetPlacement();
+        saveWidgetState();
+      });
+
+      btnPin?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        pinned = !pinned;
+        if (!pinned) customPos = { x: 0, y: 0 };
+        syncWidgetPlacement();
+        saveWidgetState();
+      });
+
+      btnToggleFav?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const song = getCurrentSong();
+        if (favoritesSet.has(song.title)) favoritesSet.delete(song.title);
+        else favoritesSet.add(song.title);
+        syncTrackOptionsUI();
+        renderSongs();
+      });
+
+      btnAddSpotify?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSpotifyPopoverFor(getCurrentSong().title);
+      });
+
+      btnCloseSpotifyPopover?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        openSpotifyPopoverFor(getCurrentSong().title, false);
+      });
+
+      spotifyPopover?.addEventListener('click', (e) => e.stopPropagation());
+
+      document.getElementById('btn-play-pause')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playMechanicalSound('button-click');
+        playing = !playing;
+        syncPlayState();
+      });
+
+      document.getElementById('btn-prev')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playMechanicalSound('button-click');
+        const songs = albums[currentAlbumIdx].songs;
+        currentSongIdx = (currentSongIdx - 1 + songs.length) % songs.length;
+        updateDisplay();
+        if (expanded) renderSongs();
+      });
+
+      document.getElementById('btn-next')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        playMechanicalSound('button-click');
+        const songs = albums[currentAlbumIdx].songs;
+        currentSongIdx = (currentSongIdx + 1) % songs.length;
+        updateDisplay();
+        if (expanded) renderSongs();
+      });
+
+      searchInput?.addEventListener('click', (e) => e.stopPropagation());
+      searchInput?.addEventListener('input', () => renderSongs());
+
+      try {
+        const saved = JSON.parse(localStorage.getItem('boomstick_widget_state_v1') || 'null');
+        if (saved) {
+          enlarged = Boolean(saved.enlarged);
+          pinned = Boolean(saved.pinned);
+          if (saved.customPos) customPos = saved.customPos;
+        }
+      } catch (_) {}
+
+      syncWidgetPlacement();
+      updateDisplay();
+      triggerCassetteInsert();
+    })();
+  </script>
+</body>
+</html>
