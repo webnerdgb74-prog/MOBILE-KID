@@ -1,0 +1,688 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Canali TV</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; animation: container-pulse 5.5s ease-in-out infinite; }
+    .cartoon-shadow::after, .cartoon-shadow-lg::after {
+      content: ''; position: absolute; inset: -3px; border-radius: inherit; padding: 3px;
+      background: conic-gradient(from var(--ray-angle, 0deg), transparent 0deg, transparent 225deg, rgba(126, 34, 206, 0.65) 280deg, rgba(168, 85, 247, 0.85) 320deg, rgba(233, 213, 255, 0.9) 342deg, rgba(126, 34, 206, 0.65) 356deg, transparent 360deg);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
+      filter: drop-shadow(0 0 4px rgba(168, 85, 247, 0.42)); z-index: 2;
+    }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; animation: none; }
+    @keyframes container-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.008); } }
+    @media (prefers-reduced-motion: reduce) {
+      .cartoon-shadow, .cartoon-shadow-lg { animation: none; }
+      .cartoon-shadow::after, .cartoon-shadow-lg::after { display: none; }
+    }
+    dialog::backdrop { background: rgba(9, 13, 22, 0.6); }
+    .dock-item { transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1); transform-origin: bottom center; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  
+    @keyframes music-speaker-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    @keyframes eq-wave-dance {
+      0%, 100% { transform: scaleY(0.32); }
+      40% { transform: scaleY(1); }
+      70% { transform: scaleY(0.55); }
+    }
+    #global-music-drawer.is-playing .music-speaker-icon {
+      animation: music-speaker-pulse 0.7s ease-in-out infinite;
+    }
+    #global-music-drawer .eq-wave-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.35);
+    }
+    #global-music-drawer.is-playing .eq-wave-bar {
+      animation: eq-wave-dance 0.68s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body min-h-[884px] select-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background relative pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- SHARED APP SHELL TOP BAR -->
+    <header class="sticky top-0 z-20 bg-light-background px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Apri menu sezioni" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-sm text-light-on-background leading-tight" data-design-text-token="headline-sm">Canali TV</h1>
+          <span class="font-label text-label-sm text-light-primary" data-design-text-token="label-sm">Approvati per Leo</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="cartoon-shadow inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-amber-pop text-body-md" aria-hidden="true">schedule</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">42m</span>
+        </button>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Area Genitori con PIN" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">lock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- GLOBALLY ACCESSIBLE MINIMIZABLE MUSIC DRAWER -->
+    <section id="global-music-drawer" aria-label="Lettore Musicale Rapido" class="is-playing px-4 pt-2.5">
+      <div class="rounded-xl bg-light-surface dark:bg-dark-surface border-2 border-ink shadow-[0_3px_0_#090D16] overflow-hidden">
+        <div id="music-drawer-tab" role="button" tabindex="0" aria-expanded="false" aria-controls="music-drawer-expanded" class="px-3 py-1.5 bg-sunny/95 flex items-center justify-between gap-2 cursor-pointer select-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ink text-sunny shrink-0">
+              <span class="music-speaker-icon material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+            </span>
+            <div class="flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
+              <span class="eq-wave-bar w-1 h-2.5 rounded-full bg-ink" style="animation-delay: 0.00s;"></span>
+              <span class="eq-wave-bar w-1 h-3.5 rounded-full bg-light-primary" style="animation-delay: 0.14s;"></span>
+              <span class="eq-wave-bar w-1 h-2 rounded-full bg-emerald-pop" style="animation-delay: 0.28s;"></span>
+              <span class="eq-wave-bar w-1 h-3 rounded-full bg-ink" style="animation-delay: 0.10s;"></span>
+            </div>
+            <div class="min-w-0">
+              <p id="music-drawer-tab-title" class="font-headline text-[11px] leading-tight text-ink truncate">Razzo di Leo</p>
+              <p id="music-drawer-tab-sub" class="text-[9px] font-bold text-ink/75 truncate">MobiHiFi · In riproduzione</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="music-drawer-mini-play" aria-label="Riproduci o metti in pausa" class="w-6 h-6 rounded-full bg-ink text-sunny inline-flex items-center justify-center cursor-pointer">
+              <span id="music-drawer-mini-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">pause</span>
+            </button>
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white text-ink border border-ink text-[10px] font-bold">
+              <span id="music-drawer-toggle-label">Apri</span>
+              <span id="music-drawer-toggle-icon" class="material-symbols-outlined text-[13px]" aria-hidden="true">expand_more</span>
+            </span>
+          </div>
+        </div>
+        <div id="music-drawer-expanded" hidden class="p-3 bg-[#0f172a] text-white border-t-2 border-ink flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span id="music-drawer-album-badge" class="text-[9px] font-bold uppercase tracking-wider text-sky-pop">Avventure Spaziali</span>
+              <p id="music-drawer-full-title" class="font-headline text-[13px] leading-tight text-white truncate">Razzo di Leo</p>
+              <p id="music-drawer-full-artist" class="text-[10px] font-semibold text-dark-on-surface-variant truncate">Mobi &amp; Friends · 02:14</p>
+            </div>
+            <button type="button" id="music-drawer-collapse-btn" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-full bg-slate-800 text-white border border-slate-600 text-[10px] font-bold cursor-pointer shrink-0">
+              <span>Riduci</span>
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">expand_less</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="music-drawer-prev" aria-label="Brano precedente" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" id="music-drawer-play" class="flex-1 h-7 rounded-lg bg-sunny text-ink border border-sunny font-headline text-[11px] inline-flex items-center justify-center gap-1 cursor-pointer">
+              <span id="music-drawer-play-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">pause_circle</span>
+              <span id="music-drawer-play-label">In Riproduzione</span>
+            </button>
+            <button type="button" id="music-drawer-next" aria-label="Brano successivo" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_next</span>
+            </button>
+            <a id="music-drawer-spotify" href="https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK" target="_blank" rel="noopener noreferrer" class="h-7 px-2 rounded-lg bg-emerald-pop text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+              <span>Spotify</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- CATEGORY FILTER CHIPS -->
+      <section aria-label="Filtra canali" class="flex items-center gap-gutter-sm overflow-x-auto no-scrollbar pb-gutter-xs">
+        <button type="button" data-filter="all" class="tv-filter cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Tutti (6)</span>
+        </button>
+        <button type="button" data-filter="cartoni" class="tv-filter cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Cartoni &amp; Video</span>
+        </button>
+        <button type="button" data-filter="impara" class="tv-filter cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Impara</span>
+        </button>
+        <button type="button" data-filter="musica" class="tv-filter cartoon-shadow px-gutter-md py-gutter-xs rounded-full bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm shrink-0 cursor-pointer">
+          <span data-design-text-token="label-sm">Musica</span>
+        </button>
+      </section>
+
+      <!-- LARGE ACCESSIBLE CHANNEL THUMBNAILS GRID -->
+      <section aria-label="Elenco canali TV" class="grid grid-cols-1 gap-gutter-lg">
+
+        <!-- 1. YouTube Kids -->
+        <button type="button" data-cat="cartoni" data-channel="YouTube Kids" class="channel-card cartoon-shadow-lg cartoon-press rounded-xl bg-amber-pop text-on-amber-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-16 h-16 shrink-0 rounded-lg bg-light-surface border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-amber-pop text-headline-lg" aria-hidden="true">smart_display</span>
+            </span>
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">Cornice TV</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">YouTube Kids</h2>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Cartoni e video sicuri selezionati</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 shrink-0 rounded-full bg-light-surface text-light-on-surface border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </span>
+        </button>
+
+        <!-- 2. RaiPlay Yoyo -->
+        <button type="button" data-cat="cartoni" data-channel="RaiPlay Yoyo" class="channel-card cartoon-shadow-lg cartoon-press rounded-xl bg-light-primary text-light-on-primary border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-16 h-16 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-sunny text-headline-lg" aria-hidden="true">live_tv</span>
+            </span>
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-sky-pop text-on-sky-pop border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">Diretta</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">RaiPlay Yoyo</h2>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Programmi e serie per bambini</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 shrink-0 rounded-full bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </span>
+        </button>
+
+        <!-- 3. Khan Academy Kids -->
+        <button type="button" data-cat="impara" data-channel="Khan Academy Kids" class="channel-card cartoon-shadow-lg cartoon-press rounded-xl bg-emerald-pop text-on-emerald-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-16 h-16 shrink-0 rounded-lg bg-light-surface border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-emerald-pop text-headline-lg" aria-hidden="true">school</span>
+            </span>
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">Educativo</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Khan Kids</h2>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Storie, matematica e inglese</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 shrink-0 rounded-full bg-light-surface text-light-on-surface border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </span>
+        </button>
+
+        <!-- 4. Disney+ -->
+        <button type="button" data-cat="cartoni" data-channel="Disney+" class="channel-card cartoon-shadow-lg cartoon-press rounded-xl bg-violet-pop text-on-violet-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-16 h-16 shrink-0 rounded-lg bg-sunny border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-sunny text-headline-lg" aria-hidden="true">movie</span>
+            </span>
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">Profilo Bimbi</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Disney+</h2>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Film e classici per tutta la famiglia</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 shrink-0 rounded-full bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </span>
+        </button>
+
+        <!-- 5. Netflix Kids -->
+        <button type="button" data-cat="cartoni" data-channel="Netflix Kids" class="channel-card cartoon-shadow-lg cartoon-press rounded-xl bg-sky-pop text-on-sky-pop border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-16 h-16 shrink-0 rounded-lg bg-light-surface border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-light-primary text-headline-lg" aria-hidden="true">theaters</span>
+            </span>
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-light-surface text-light-on-surface border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">Profilo Bambini</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Netflix Kids</h2>
+              <p class="font-body text-body-sm" data-design-text-token="body-sm">Serie animate approvate</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 shrink-0 rounded-full bg-light-surface text-light-on-surface border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </span>
+        </button>
+
+        <!-- 6. Spotify Kids -->
+        <button type="button" data-cat="musica" data-channel="Spotify" class="channel-card cartoon-shadow-lg cartoon-press rounded-xl bg-light-surface text-light-on-surface border-2 border-ink p-gutter-lg flex items-center justify-between gap-gutter-md text-left cursor-pointer">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <span class="w-16 h-16 shrink-0 rounded-lg bg-emerald-pop border-2 border-ink inline-flex items-center justify-center">
+              <span class="material-symbols-outlined text-on-emerald-pop text-headline-lg" aria-hidden="true">headphones</span>
+            </span>
+            <div class="min-w-0">
+              <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-sunny text-on-sunny border border-ink font-label text-label-sm mb-gutter-xs" data-design-text-token="label-sm">Audio &amp; Stereo</span>
+              <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Spotify</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Collezioni e canzoni nel player</p>
+            </div>
+          </div>
+          <span class="w-11 h-11 shrink-0 rounded-full bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">play_arrow</span>
+          </span>
+        </button>
+
+      </section>
+    </main>
+
+    <!-- SHARED MAC-STYLE ANIMATED BOTTOM DOCK -->
+    <nav aria-label="Dock principale" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-full max-w-md px-page-margin">
+      <div id="mac-dock" class="cartoon-shadow-lg rounded-xl bg-light-surface border-2 border-ink px-gutter-md py-gutter-sm flex items-end justify-between gap-gutter-sm overflow-x-auto no-scrollbar">
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Canali">
+          <span class="w-12 h-12 rounded-md bg-amber-pop border-2 border-ink inline-flex items-center justify-center ring-2 ring-ink">
+            <span class="material-symbols-outlined text-on-amber-pop" aria-hidden="true">tv</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Canali</span>
+        </button>
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Giochi">
+          <span class="w-12 h-12 rounded-md bg-emerald-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-emerald-pop" aria-hidden="true">sports_esports</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Giochi</span>
+        </button>
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Disegno">
+          <span class="w-12 h-12 rounded-md bg-sunny border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-sunny" aria-hidden="true">palette</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Disegno</span>
+        </button>
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Quaderno">
+          <span class="w-12 h-12 rounded-md bg-sky-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-sky-pop" aria-hidden="true">book_2</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Quaderno</span>
+        </button>
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Musica">
+          <span class="w-12 h-12 rounded-md bg-violet-pop border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-on-violet-pop" aria-hidden="true">music_note</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Musica</span>
+        </button>
+        <button type="button" class="dock-item flex flex-col items-center gap-gutter-xs shrink-0 cursor-pointer" aria-label="Biblioteca">
+          <span class="w-12 h-12 rounded-md bg-light-primary border-2 border-ink inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-light-on-primary" aria-hidden="true">auto_stories</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Libri</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- RETRO CARTOON TV-FRAME POPUP MODAL -->
+  <dialog id="dialog-tv" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="tv-title" class="bg-transparent p-0 pt-10 pb-4 max-w-sm w-full overflow-visible border-0">
+    <div class="cartoon-shadow-lg relative rounded-xl bg-amber-pop text-on-amber-pop border-4 border-ink p-gutter-md">
+      <!-- Rabbit-Ear V-Antennas -->
+      <div class="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-36 h-11 flex items-end justify-center" aria-hidden="true">
+        <svg viewBox="0 0 140 44" class="w-36 h-11 overflow-visible">
+          <line x1="70" y1="42" x2="32" y2="8" stroke="#090D16" stroke-width="4.5" stroke-linecap="round"></line>
+          <line x1="70" y1="42" x2="108" y2="8" stroke="#090D16" stroke-width="4.5" stroke-linecap="round"></line>
+          <circle cx="30" cy="8" r="6" fill="#FACC15" stroke="#090D16" stroke-width="3"></circle>
+          <circle cx="110" cy="8" r="6" fill="#38BDF8" stroke="#090D16" stroke-width="3"></circle>
+          <path d="M52 42 Q70 30 88 42 Z" fill="#090D16"></path>
+        </svg>
+      </div>
+
+      <!-- TV Cabinet Header -->
+      <header class="flex items-center justify-between gap-gutter-sm mb-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span id="tv-ch-badge" class="px-gutter-sm py-0.5 rounded-DEFAULT bg-ink text-sunny border-2 border-ink font-mono text-label-sm shrink-0">CH 01</span>
+          <h2 id="tv-title" class="font-headline text-headline-md truncate" data-design-text-token="headline-md">Canale TV</h2>
+        </div>
+        <button type="button" id="close-tv" aria-label="Chiudi TV" class="cartoon-press w-9 h-9 shrink-0 rounded-full bg-light-surface text-light-on-surface border-2 border-ink inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <!-- Curved CRT Screen Bezel -->
+      <div class="relative rounded-xl bg-ink text-light-surface border-4 border-sunny p-gutter-lg flex flex-col items-center justify-center text-center gap-gutter-sm mb-gutter-md overflow-hidden">
+        <!-- CRT Corner Glint -->
+        <div class="pointer-events-none absolute -top-6 -left-6 w-28 h-28 rounded-full bg-light-surface/10" aria-hidden="true"></div>
+        <div class="flex items-center gap-gutter-xs px-gutter-sm py-0.5 rounded-full bg-emerald-pop text-on-emerald-pop border border-ink font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-sunny animate-pulse" aria-hidden="true"></span>
+          <span id="tv-status-label">IN ONDA</span>
+        </div>
+        <div class="w-16 h-16 rounded-xl bg-sky-pop text-on-sky-pop border-2 border-light-surface flex items-center justify-center my-gutter-xs">
+          <span id="tv-channel-icon" class="material-symbols-outlined text-display-md" aria-hidden="true">smart_display</span>
+        </div>
+        <p id="tv-channel-desc" class="font-body text-body-md text-light-surface" data-design-text-token="body-md">Proiezione sicura nella cornice TV</p>
+        <button type="button" id="btn-tv-play" class="cartoon-press mt-gutter-xs inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-sunny text-on-sunny border-2 border-light-surface font-label text-label-md cursor-pointer">
+          <span id="tv-play-icon" class="material-symbols-outlined text-body-md" aria-hidden="true">pause</span>
+          <span id="tv-play-text">In riproduzione</span>
+        </button>
+      </div>
+
+      <!-- Retro Speaker Grille, Rotary Dials & Exit -->
+      <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+        <!-- Speaker Grille + Safe Filter -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="flex items-center gap-1 px-gutter-xs py-1 rounded-DEFAULT bg-ink/15 border border-ink/40" aria-hidden="true">
+            <span class="w-1 h-5 rounded-full bg-ink"></span>
+            <span class="w-1 h-5 rounded-full bg-ink"></span>
+            <span class="w-1 h-5 rounded-full bg-ink"></span>
+            <span class="w-1 h-5 rounded-full bg-ink"></span>
+          </div>
+          <span class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">Filtro<br>attivo</span>
+        </div>
+
+        <!-- Rotary Dials & Exit Button -->
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="btn-tv-next-ch" aria-label="Cambia canale" title="Cambia canale" class="cartoon-press w-10 h-10 rounded-full bg-sunny text-on-sunny border-2 border-ink flex items-center justify-center relative cursor-pointer">
+            <span id="tv-dial-knob" class="w-1.5 h-3.5 bg-ink rounded-full -translate-y-1.5 transition-transform duration-200"></span>
+          </button>
+          <button type="button" id="btn-tv-done" class="cartoon-press px-gutter-md py-gutter-xs rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-md cursor-pointer">
+            <span data-design-text-token="label-md">Esci</span>
+          </button>
+        </div>
+      </footer>
+
+      <!-- Retro TV Feet -->
+      <div class="pointer-events-none absolute -bottom-3.5 left-8 w-7 h-3 rounded-b-md bg-ink" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-3.5 right-8 w-7 h-3 rounded-b-md bg-ink" aria-hidden="true"></div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      const filters = document.querySelectorAll('.tv-filter');
+      const cards = document.querySelectorAll('.channel-card');
+      filters.forEach((f) => {
+        f.addEventListener('click', () => {
+          const cat = f.getAttribute('data-filter');
+          filters.forEach((btn) => {
+            btn.classList.remove('bg-sunny', 'text-on-sunny');
+            btn.classList.add('bg-light-surface', 'text-light-on-surface');
+          });
+          f.classList.remove('bg-light-surface', 'text-light-on-surface');
+          f.classList.add('bg-sunny', 'text-on-sunny');
+          cards.forEach((c) => c.toggleAttribute('hidden', cat !== 'all' && c.getAttribute('data-cat') !== cat));
+        });
+      });
+
+      const dlgTv = document.getElementById('dialog-tv');
+      const tvTitle = document.getElementById('tv-title');
+      const tvChBadge = document.getElementById('tv-ch-badge');
+      const tvIcon = document.getElementById('tv-channel-icon');
+      const tvDesc = document.getElementById('tv-channel-desc');
+      const tvDialKnob = document.getElementById('tv-dial-knob');
+      const tvPlayBtn = document.getElementById('btn-tv-play');
+      const tvPlayIcon = document.getElementById('tv-play-icon');
+      const tvPlayText = document.getElementById('tv-play-text');
+      const tvStatusLabel = document.getElementById('tv-status-label');
+
+      const channelCatalog = [
+        { name: 'YouTube Kids', ch: 'CH 01', icon: 'smart_display', desc: 'Cartoni e video sicuri selezionati' },
+        { name: 'RaiPlay Yoyo', ch: 'CH 02', icon: 'live_tv', desc: 'Programmi e serie per bambini' },
+        { name: 'Khan Academy Kids', ch: 'CH 03', icon: 'school', desc: 'Storie, matematica e inglese' },
+        { name: 'Disney+', ch: 'CH 04', icon: 'movie', desc: 'Film e classici per tutta la famiglia' },
+        { name: 'Netflix Kids', ch: 'CH 05', icon: 'theaters', desc: 'Serie animate approvate' },
+        { name: 'Spotify', ch: 'CH 06', icon: 'headphones', desc: 'Collezioni e canzoni nel player' }
+      ];
+      let currentChIdx = 0;
+      let tvPlaying = true;
+
+      function loadTvChannel(idx) {
+        currentChIdx = (idx + channelCatalog.length) % channelCatalog.length;
+        const item = channelCatalog[currentChIdx];
+        if (tvTitle) tvTitle.textContent = item.name;
+        if (tvChBadge) tvChBadge.textContent = item.ch;
+        if (tvIcon) tvIcon.textContent = item.icon;
+        if (tvDesc) tvDesc.textContent = item.desc;
+        if (tvDialKnob) tvDialKnob.style.transform = `rotate(${currentChIdx * 45}deg) translateY(-6px)`;
+      }
+
+      cards.forEach((c) => {
+        c.addEventListener('click', () => {
+          const chName = c.getAttribute('data-channel') || 'YouTube Kids';
+          const foundIdx = channelCatalog.findIndex((item) => item.name === chName);
+          loadTvChannel(foundIdx >= 0 ? foundIdx : 0);
+          dlgTv?.showModal();
+        });
+      });
+
+      document.getElementById('btn-tv-next-ch')?.addEventListener('click', () => {
+        loadTvChannel(currentChIdx + 1);
+      });
+
+      tvPlayBtn?.addEventListener('click', () => {
+        tvPlaying = !tvPlaying;
+        if (tvPlayIcon) tvPlayIcon.textContent = tvPlaying ? 'pause' : 'play_arrow';
+        if (tvPlayText) tvPlayText.textContent = tvPlaying ? 'In riproduzione' : 'In pausa';
+        if (tvStatusLabel) tvStatusLabel.textContent = tvPlaying ? 'IN ONDA' : 'PAUSA';
+      });
+
+      document.getElementById('close-tv')?.addEventListener('click', () => dlgTv?.close());
+      document.getElementById('btn-tv-done')?.addEventListener('click', () => dlgTv?.close());
+
+      const dock = document.getElementById('mac-dock');
+      const items = Array.from(document.querySelectorAll('.dock-item'));
+      if (dock) {
+        dock.addEventListener('pointermove', (e) => {
+          items.forEach((item) => {
+            const rect = item.getBoundingClientRect();
+            const dist = Math.abs(e.clientX - (rect.left + rect.width / 2));
+            const scale = Math.max(1, 1.32 - dist / 150);
+            item.style.transform = `translateY(${((scale - 1) * -28).toFixed(1)}px) scale(${scale.toFixed(2)})`;
+          });
+        });
+        dock.addEventListener('pointerleave', () => items.forEach((i) => { i.style.transform = 'translateY(0px) scale(1)'; }));
+      }
+
+      const rayNodes = Array.from(document.querySelectorAll('.cartoon-shadow, .cartoon-shadow-lg')).map((el, idx) => ({
+        el, angle: (idx * 47) % 360, dir: Math.random() > 0.5 ? 1 : -1, speed: 22 + (idx % 4) * 5, nextFlip: performance.now() + 5000 + Math.random() * 6000
+      }));
+      let lastRayTs = performance.now();
+      function tickNeonRays(now) {
+        const dt = Math.min(0.05, (now - lastRayTs) / 1000); lastRayTs = now;
+        for (let i = 0; i < rayNodes.length; i++) {
+          const item = rayNodes[i];
+          if (now >= item.nextFlip) { item.dir *= -1; item.nextFlip = now + 5000 + Math.random() * 6000; }
+          item.angle = (item.angle + item.dir * item.speed * dt + 360) % 360;
+          item.el.style.setProperty('--ray-angle', item.angle.toFixed(1) + 'deg');
+        }
+        requestAnimationFrame(tickNeonRays);
+      }
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(tickNeonRays);
+    })();
+  </script>
+
+  <script>
+    (function initGlobalMusicDrawer() {
+      const drawer = document.getElementById('global-music-drawer');
+      const tab = document.getElementById('music-drawer-tab');
+      const panel = document.getElementById('music-drawer-expanded');
+      const collapseBtn = document.getElementById('music-drawer-collapse-btn');
+      const miniPlayBtn = document.getElementById('music-drawer-mini-play');
+      const miniIcon = document.getElementById('music-drawer-mini-icon');
+      const toggleLabel = document.getElementById('music-drawer-toggle-label');
+      const toggleIcon = document.getElementById('music-drawer-toggle-icon');
+      const tabTitle = document.getElementById('music-drawer-tab-title');
+      const tabSub = document.getElementById('music-drawer-tab-sub');
+      const fullAlbum = document.getElementById('music-drawer-album-badge');
+      const fullTitle = document.getElementById('music-drawer-full-title');
+      const fullArtist = document.getElementById('music-drawer-full-artist');
+      const playBtn = document.getElementById('music-drawer-play');
+      const playIcon = document.getElementById('music-drawer-play-icon');
+      const playLabel = document.getElementById('music-drawer-play-label');
+      const prevBtn = document.getElementById('music-drawer-prev');
+      const nextBtn = document.getElementById('music-drawer-next');
+      const spotifyLink = document.getElementById('music-drawer-spotify');
+      if (!drawer || !tab || !panel) return;
+      const tracks = [
+        { album: 'Avventure Spaziali', title: 'Razzo di Leo', artist: 'Mobi & Friends', time: '02:14', url: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK' },
+        { album: 'Energia & Giochi', title: 'Sprint Campione', artist: 'Team Mobile Kid', time: '02:05', url: 'https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL' },
+        { album: 'Calma della Sera', title: 'Sogni d’Oro Leo', artist: 'Ninna Nanna Kid', time: '03:10', url: 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO' },
+        { album: 'Sigle Cartoon', title: 'Sigla Mobile Kid', artist: 'Mobi All-Stars', time: '01:42', url: 'https://open.spotify.com/playlist/37i9dQZF1DX6z20IXmBjWI' }
+      ];
+      let state = { playing: true, idx: 0, expanded: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem('mobile_kid_global_music_state') || 'null');
+        if (saved && typeof saved.idx === 'number') {
+          state.playing = Boolean(saved.playing);
+          state.idx = (saved.idx + tracks.length) % tracks.length;
+        }
+      } catch (e) {}
+      function sync() {
+        const t = tracks[state.idx];
+        drawer.classList.toggle('is-playing', state.playing);
+        panel.toggleAttribute('hidden', !state.expanded);
+        tab.setAttribute('aria-expanded', String(state.expanded));
+        if (toggleLabel) toggleLabel.textContent = state.expanded ? 'Riduci' : 'Apri';
+        if (toggleIcon) toggleIcon.textContent = state.expanded ? 'expand_less' : 'expand_more';
+        if (tabTitle) tabTitle.textContent = t.title;
+        if (tabSub) tabSub.textContent = state.playing ? 'MobiHiFi · In riproduzione' : 'MobiHiFi · In pausa';
+        if (miniIcon) miniIcon.textContent = state.playing ? 'pause' : 'play_arrow';
+        if (fullAlbum) fullAlbum.textContent = t.album;
+        if (fullTitle) fullTitle.textContent = t.title;
+        if (fullArtist) fullArtist.textContent = `${t.artist} · ${t.time}`;
+        if (playIcon) playIcon.textContent = state.playing ? 'pause_circle' : 'play_circle';
+        if (playLabel) playLabel.textContent = state.playing ? 'In Riproduzione' : 'In Pausa';
+        if (spotifyLink) spotifyLink.href = t.url;
+        try { localStorage.setItem('mobile_kid_global_music_state', JSON.stringify({ playing: state.playing, idx: state.idx })); } catch (e) {}
+      }
+      tab.addEventListener('click', () => { state.expanded = !state.expanded; sync(); });
+      collapseBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.expanded = false; sync(); });
+      miniPlayBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      playBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx - 1 + tracks.length) % tracks.length; state.playing = true; sync(); });
+      nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx + 1) % tracks.length; state.playing = true; sync(); });
+      sync();
+    })();
+  </script>
+
+
+</body></html>

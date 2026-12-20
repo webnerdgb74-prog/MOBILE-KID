@@ -1,0 +1,1054 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Kid — Generatore Nickname</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@600;700;800&amp;family=Source+Code+Pro:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .cartoon-shadow { position: relative; box-shadow: 0 4px 0 #090D16; }
+    .cartoon-shadow-lg { position: relative; box-shadow: 0 6px 0 #090D16; }
+    .cartoon-press:active { transform: translateY(3px) !important; box-shadow: 0 1px 0 #090D16; }
+    .cartoon-stroke { stroke: #090D16; stroke-linecap: round; stroke-linejoin: round; }
+    @keyframes mobi-mouth-open {
+      0%, 100% {
+        transform: scaleY(0.45);
+      }
+      50% {
+        transform: scaleY(1);
+      }
+    }
+    @keyframes mobi-diamond-sparkle {
+      0%, 100% {
+        transform: scale(0.8) rotate(0deg);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.35) rotate(24deg);
+        opacity: 1;
+      }
+    }
+    @keyframes mobi-diamond-glint {
+      0%, 100% {
+        filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 6px rgba(56, 189, 248, 0.9));
+      }
+      50% {
+        filter: drop-shadow(0 0 6px rgba(255, 255, 255, 1)) drop-shadow(0 0 11px rgba(56, 189, 248, 1)) drop-shadow(0 0 16px rgba(14, 165, 233, 0.95));
+      }
+    }
+    .mobi-mouth-jaw {
+      transform-box: fill-box;
+      transform-origin: 50% 18%;
+      animation: mobi-mouth-open 3.8s ease-in-out -1.4s infinite;
+    }
+    .mobi-diamond-tooth {
+      animation: mobi-diamond-glint 1.8s ease-in-out infinite;
+    }
+    .mobi-diamond-sparkle {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 4px rgba(255, 255, 255, 1)) drop-shadow(0 0 6px rgba(56, 189, 248, 0.95));
+      animation: mobi-diamond-sparkle 1.6s ease-in-out infinite;
+    }
+    .mobi-diamond-sparkle-alt {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 3px rgba(255, 255, 255, 1)) drop-shadow(0 0 5px rgba(125, 211, 252, 0.95));
+      animation: mobi-diamond-sparkle 1.6s ease-in-out -0.8s infinite;
+    }
+    @keyframes mobi-lens-slide {
+      0% {
+        transform: translateX(-92px);
+      }
+      100% {
+        transform: translateX(108px);
+      }
+    }
+    @keyframes mobi-lens-mo-seq {
+      0%, 100% { opacity: 0; transform: scale(0.92); }
+      4%, 9% { opacity: 1; transform: scale(1.08); }
+      14%, 27.9% { opacity: 0; transform: scale(0.92); }
+      31% { opacity: 1; transform: scale(1.1); }
+      34% { opacity: 0.72; transform: scale(1.0); }
+      37% { opacity: 1; transform: scale(1.1); }
+      40%, 99.9% { opacity: 0; transform: scale(0.92); }
+    }
+    @keyframes mobi-lens-bi-seq {
+      0%, 13.9% { opacity: 0; transform: scale(0.92); }
+      18%, 23% { opacity: 1; transform: scale(1.08); }
+      28% { opacity: 0; transform: scale(0.92); }
+      31% { opacity: 1; transform: scale(1.1); }
+      34% { opacity: 0.72; transform: scale(1.0); }
+      37% { opacity: 1; transform: scale(1.1); }
+      40%, 100% { opacity: 0; transform: scale(0.92); }
+    }
+    .mobi-lens-marquee {
+      animation: mobi-lens-slide 2.8s linear -1.2s infinite;
+    }
+    .mobi-lens-mo {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 5px #FACC15) drop-shadow(0 0 10px #38BDF8);
+      animation: mobi-lens-mo-seq 10s ease-in-out -3.1s infinite;
+    }
+    .mobi-lens-bi {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 5px #FACC15) drop-shadow(0 0 10px #38BDF8);
+      animation: mobi-lens-bi-seq 10s ease-in-out -3.1s infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mobi-mouth-jaw, .mobi-diamond-tooth, .mobi-diamond-sparkle, .mobi-diamond-sparkle-alt, .mobi-lens-marquee, .mobi-lens-mo, .mobi-lens-bi { animation: none; }
+    }
+  
+    @keyframes music-speaker-pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    @keyframes eq-wave-dance {
+      0%, 100% { transform: scaleY(0.32); }
+      40% { transform: scaleY(1); }
+      70% { transform: scaleY(0.55); }
+    }
+    #global-music-drawer.is-playing .music-speaker-icon {
+      animation: music-speaker-pulse 0.7s ease-in-out infinite;
+    }
+    #global-music-drawer .eq-wave-bar {
+      transform-origin: bottom center;
+      transform: scaleY(0.35);
+    }
+    #global-music-drawer.is-playing .eq-wave-bar {
+      animation: eq-wave-dance 0.68s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-sky-pop text-ink font-body min-h-[884px] select-none overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-sky-pop pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- TASK FLOW HEADER -->
+    <header class="sticky top-0 z-20 bg-sky-pop px-page-margin pt-gutter-md pb-gutter-sm border-b-2 border-ink flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Torna indietro" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
+        </button>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-ink leading-tight" data-design-text-token="headline-md">Generatore Nickname</h1>
+          <p class="font-body text-body-sm text-ink/85 font-bold" data-design-text-token="body-sm">Crea il tuo Gamer Tag con Mobi</p>
+        </div>
+      </div>
+
+      <button id="btn-shuffle-tags" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Mescola proposte" class="cartoon-shadow cartoon-press inline-flex items-center justify-center w-11 h-11 shrink-0 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink cursor-pointer">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">casino</span>
+      </button>
+    </header>
+
+    <!-- GLOBALLY ACCESSIBLE MINIMIZABLE MUSIC DRAWER -->
+    <section id="global-music-drawer" aria-label="Lettore Musicale Rapido" class="is-playing px-4 pt-2.5">
+      <div class="rounded-xl bg-light-surface dark:bg-dark-surface border-2 border-ink shadow-[0_3px_0_#090D16] overflow-hidden">
+        <div id="music-drawer-tab" role="button" tabindex="0" aria-expanded="false" aria-controls="music-drawer-expanded" class="px-3 py-1.5 bg-sunny/95 flex items-center justify-between gap-2 cursor-pointer select-none">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-ink text-sunny shrink-0">
+              <span class="music-speaker-icon material-symbols-outlined text-[15px]" aria-hidden="true">volume_up</span>
+            </span>
+            <div class="flex items-end gap-0.5 h-3.5 shrink-0" aria-hidden="true">
+              <span class="eq-wave-bar w-1 h-2.5 rounded-full bg-ink" style="animation-delay: 0.00s;"></span>
+              <span class="eq-wave-bar w-1 h-3.5 rounded-full bg-light-primary" style="animation-delay: 0.14s;"></span>
+              <span class="eq-wave-bar w-1 h-2 rounded-full bg-emerald-pop" style="animation-delay: 0.28s;"></span>
+              <span class="eq-wave-bar w-1 h-3 rounded-full bg-ink" style="animation-delay: 0.10s;"></span>
+            </div>
+            <div class="min-w-0">
+              <p id="music-drawer-tab-title" class="font-headline text-[11px] leading-tight text-ink truncate">Razzo di Leo</p>
+              <p id="music-drawer-tab-sub" class="text-[9px] font-bold text-ink/75 truncate">MobiHiFi · In riproduzione</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" id="music-drawer-mini-play" aria-label="Riproduci o metti in pausa" class="w-6 h-6 rounded-full bg-ink text-sunny inline-flex items-center justify-center cursor-pointer">
+              <span id="music-drawer-mini-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">pause</span>
+            </button>
+            <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-white text-ink border border-ink text-[10px] font-bold">
+              <span id="music-drawer-toggle-label">Apri</span>
+              <span id="music-drawer-toggle-icon" class="material-symbols-outlined text-[13px]" aria-hidden="true">expand_more</span>
+            </span>
+          </div>
+        </div>
+        <div id="music-drawer-expanded" hidden class="p-3 bg-[#0f172a] text-white border-t-2 border-ink flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span id="music-drawer-album-badge" class="text-[9px] font-bold uppercase tracking-wider text-sky-pop">Avventure Spaziali</span>
+              <p id="music-drawer-full-title" class="font-headline text-[13px] leading-tight text-white truncate">Razzo di Leo</p>
+              <p id="music-drawer-full-artist" class="text-[10px] font-semibold text-dark-on-surface-variant truncate">Mobi &amp; Friends · 02:14</p>
+            </div>
+            <button type="button" id="music-drawer-collapse-btn" class="inline-flex items-center gap-0.5 px-2 py-1 rounded-full bg-slate-800 text-white border border-slate-600 text-[10px] font-bold cursor-pointer shrink-0">
+              <span>Riduci</span>
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">expand_less</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" id="music-drawer-prev" aria-label="Brano precedente" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_previous</span>
+            </button>
+            <button type="button" id="music-drawer-play" class="flex-1 h-7 rounded-lg bg-sunny text-ink border border-sunny font-headline text-[11px] inline-flex items-center justify-center gap-1 cursor-pointer">
+              <span id="music-drawer-play-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">pause_circle</span>
+              <span id="music-drawer-play-label">In Riproduzione</span>
+            </button>
+            <button type="button" id="music-drawer-next" aria-label="Brano successivo" class="w-8 h-7 rounded-lg bg-slate-800 border border-slate-600 text-white inline-flex items-center justify-center cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">skip_next</span>
+            </button>
+            <a id="music-drawer-spotify" href="https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK" target="_blank" rel="noopener noreferrer" class="h-7 px-2 rounded-lg bg-emerald-pop text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">open_in_new</span>
+              <span>Spotify</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <main class="flex-1 px-page-margin pt-gutter-md flex flex-col gap-gutter-lg">
+
+      <!-- MOBI STANDING CLEANLY ON RIGHT SIDE OF TOP BORDER OF QUESTIONNAIRE -->
+      <div class="flex flex-col">
+        <div class="relative z-20 flex flex-row-reverse items-end gap-gutter-sm px-1 -mb-2">
+          <div id="mobi-main-stage" class="relative w-20 h-20 shrink-0 flex items-end justify-center bg-transparent">
+            <img id="mobi-main-img" src="images/image_1.png" alt="Mobi mascotte di Mobile Kid" class="relative z-10 w-full h-full object-contain" data-stitch-original-src="523d933f08ace899===/uploads/dall-e-2024-02-27-11-29-44-a-3d-render-o-2a4f99.webp">
+            <!-- Distinct differing colors for hands (royal blue) and shoes (emerald green) for small-scale visibility -->
+            <svg aria-hidden="true" viewBox="0 0 100 100" class="pointer-events-none absolute inset-0 z-[15] w-full h-full overflow-visible">
+              <!-- Left thumbs-up hand (royal blue) -->
+              <g>
+                <path d="M15,58 C15,50 20,48 21.5,53 C23,56 26,57 26.5,62 C27,67 22,71 17.5,70 C13.5,69 12.5,63 15,58 Z" fill="#2563EB" stroke="#090D16" stroke-width="2.2" stroke-linejoin="round"></path>
+                <ellipse cx="18.5" cy="60" rx="2.2" ry="3.2" fill="#60A5FA" opacity="0.7"></ellipse>
+              </g>
+              <!-- Right thumbs-up hand (royal blue) -->
+              <g>
+                <path d="M72.5,53.5 C74,46.5 81,47.5 81.5,56 C85,60.5 84,69.5 78.5,71 C72.5,72.5 67,67.5 67.5,61.5 C68,57 71,56 72.5,53.5 Z" fill="#2563EB" stroke="#090D16" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <ellipse cx="76.5" cy="60.5" rx="2.3" ry="3.3" fill="#60A5FA" opacity="0.7"></ellipse>
+              </g>
+              <!-- Left shoe (emerald green with crisp white sole & clean outline) -->
+              <g>
+                <path d="M21,90 C21,82 29,79.5 37.5,80.5 C43.5,81.5 45.5,87.5 44,92.5 C42.5,96 23,96 21,90 Z" fill="#10B981" stroke="#090D16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M22.5,91.5 Q33,94 43,91.5 L42.5,94 Q33,96 23,94 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="1.2" stroke-linejoin="round"></path>
+                <ellipse cx="32" cy="85" rx="4.5" ry="1.8" fill="#6EE7B7" opacity="0.7"></ellipse>
+              </g>
+              <!-- Right shoe (emerald green with crisp white sole & clean outline) -->
+              <g>
+                <path d="M54.5,80.5 C63,79.5 71,82 71,90 C69,96 49.5,96 48,92.5 C46.5,87.5 48.5,81.5 54.5,80.5 Z" fill="#10B981" stroke="#090D16" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M49,91.5 Q59,94 69.5,91.5 L69,94 Q59,96 49.5,94 Z" fill="#FFFFFF" stroke="#090D16" stroke-width="1.2" stroke-linejoin="round"></path>
+                <ellipse cx="60" cy="85" rx="4.5" ry="1.8" fill="#6EE7B7" opacity="0.7"></ellipse>
+              </g>
+            </svg>
+            <!-- Flashy Vegas-style luminous sunglasses reflection + oversized MO / BI -->
+            <svg aria-hidden="true" viewBox="0 0 100 44" class="pointer-events-none absolute z-20 overflow-hidden" style="left: 25%; top: 15%; width: 47.5%; height: 19%;">
+              <defs>
+                <clipPath id="mobi-left-lens-clip">
+                  <path d="M5,13 C5,9 14,7 24,7 C35,7 41,10 41,17 C41,28 34,37 22,37 C11,37 5,28 5,13 Z"></path>
+                </clipPath>
+                <clipPath id="mobi-right-lens-clip">
+                  <path d="M50,14 C50,7 58,4 72,4 C86,4 95,7 95,15 C95,28 86,36 72,36 C58,36 50,27 50,14 Z"></path>
+                </clipPath>
+                <clipPath id="mobi-lenses-clip">
+                  <path d="M5,13 C5,9 14,7 24,7 C35,7 41,10 41,17 C41,28 34,37 22,37 C11,37 5,28 5,13 Z"></path>
+                  <path d="M50,14 C50,7 58,4 72,4 C86,4 95,7 95,15 C95,28 86,36 72,36 C58,36 50,27 50,14 Z"></path>
+                </clipPath>
+                <linearGradient id="mobi-lens-sheen" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                  <stop offset="25%" stop-color="#FACC15" stop-opacity="0.38"></stop>
+                  <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.88"></stop>
+                  <stop offset="75%" stop-color="#38BDF8" stop-opacity="0.42"></stop>
+                  <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Flashy Vegas neon linear reflection sweeping left to right -->
+              <g clip-path="url(#mobi-lenses-clip)">
+                <g class="mobi-lens-marquee">
+                  <polygon points="8,-4 72,-4 56,48 -8,48" fill="url(#mobi-lens-sheen)"></polygon>
+                </g>
+              </g>
+              <!-- Left lens: oversized, luminous, high-contrast MO -->
+              <g clip-path="url(#mobi-left-lens-clip)">
+                <text class="mobi-lens-mo" x="23" y="28.5" text-anchor="middle" fill="#FFFFFF" stroke="#FACC15" stroke-width="1.2" paint-order="stroke" font-family="Fredoka, Nunito, sans-serif" font-size="18.5" font-weight="700" letter-spacing="-0.4" transform="rotate(-5 23 22)">MO</text>
+              </g>
+              <!-- Right lens: oversized, luminous, high-contrast BI -->
+              <g clip-path="url(#mobi-right-lens-clip)">
+                <text class="mobi-lens-bi" x="72" y="26.5" text-anchor="middle" fill="#FFFFFF" stroke="#FACC15" stroke-width="1.2" paint-order="stroke" font-family="Fredoka, Nunito, sans-serif" font-size="19.5" font-weight="700" letter-spacing="0.4" transform="rotate(-5 72 20)">BI</text>
+              </g>
+            </svg>
+            <!-- Animated slowly opening mouth with brightly glowing sparkling diamond teeth -->
+            <svg aria-hidden="true" viewBox="0 0 60 38" class="pointer-events-none absolute z-20 overflow-visible" style="left: 38.5%; top: 36%; width: 19.5%; height: 12.5%;">
+              <defs>
+                <linearGradient id="mobi-face-patch" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFF5B8"></stop>
+                  <stop offset="55%" stop-color="#FEE878"></stop>
+                  <stop offset="100%" stop-color="#FCD34D"></stop>
+                </linearGradient>
+                <radialGradient id="mobi-diamond-aura" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"></stop>
+                  <stop offset="45%" stop-color="#7DD3FC" stop-opacity="0.7"></stop>
+                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"></stop>
+                </radialGradient>
+                <clipPath id="mobi-mouth-clip">
+                  <path d="M4,8 C18,14 42,14 56,8 C54,28 42,35 30,35 C18,35 6,28 4,8 Z"></path>
+                </clipPath>
+              </defs>
+              <!-- Soft patch covering original static grin -->
+              <ellipse cx="30" cy="18" rx="28" ry="15" fill="url(#mobi-face-patch)"></ellipse>
+              <!-- Slowly opening mouth -->
+              <g class="mobi-mouth-jaw">
+                <path d="M4,8 C18,14 42,14 56,8 C54,28 42,35 30,35 C18,35 6,28 4,8 Z" fill="#1E1B18" stroke="#090D16" stroke-width="2.4" stroke-linejoin="round"></path>
+                <g clip-path="url(#mobi-mouth-clip)">
+                  <!-- Tongue (warm orange, no pink) -->
+                  <ellipse cx="30" cy="33" rx="14" ry="8" fill="#FB923C"></ellipse>
+                  <!-- Upper teeth -->
+                  <rect x="8" y="6" width="10" height="8.5" rx="2.5" fill="#FFFFFF" stroke="#090D16" stroke-width="1.2"></rect>
+                  <rect x="18" y="7" width="10" height="8.5" rx="2.5" fill="#FFFFFF" stroke="#090D16" stroke-width="1.2"></rect>
+                  <!-- Glowing radial aura behind diamond teeth -->
+                  <circle cx="38" cy="12" r="14" fill="url(#mobi-diamond-aura)"></circle>
+                  <!-- Diamond teeth with bright sparkling glow -->
+                  <g class="mobi-diamond-tooth" transform="translate(28, 6.5)">
+                    <polygon points="2.5,0 7.5,0 10,3.8 5,10.5 0,3.8" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.1" stroke-linejoin="round"></polygon>
+                    <polygon points="2.5,0 7.5,0 6.2,3.8 3.8,3.8" fill="#FFFFFF"></polygon>
+                    <polygon points="0,3.8 3.8,3.8 5,10.5" fill="#7DD3FC"></polygon>
+                    <polygon points="6.2,3.8 10,3.8 5,10.5" fill="#38BDF8"></polygon>
+                    <polygon points="3.8,3.8 6.2,3.8 5,10.5" fill="#BAE6FD"></polygon>
+                  </g>
+                  <g class="mobi-diamond-tooth" transform="translate(38, 6.5)">
+                    <polygon points="3,0 9,0 12,4 6,11.5 0,4" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.2" stroke-linejoin="round"></polygon>
+                    <polygon points="3,0 9,0 7.5,4 4.5,4" fill="#FFFFFF"></polygon>
+                    <polygon points="0,4 4.5,4 6,11.5" fill="#7DD3FC"></polygon>
+                    <polygon points="7.5,4 12,4 6,11.5" fill="#38BDF8"></polygon>
+                    <polygon points="4.5,4 7.5,4 6,11.5" fill="#BAE6FD"></polygon>
+                  </g>
+                </g>
+                <!-- Re-stroke mouth rim cleanly -->
+                <path d="M4,8 C18,14 42,14 56,8 C54,28 42,35 30,35 C18,35 6,28 4,8 Z" fill="none" stroke="#090D16" stroke-width="2.4" stroke-linejoin="round"></path>
+              </g>
+              <!-- Twin sparkling star glints on the diamond teeth -->
+              <g class="mobi-diamond-sparkle" transform="translate(46, 11)">
+                <path d="M0,-7.5 L1.8,-1.8 L7.5,0 L1.8,1.8 L0,7.5 L-1.8,1.8 L-7.5,0 L-1.8,-1.8 Z" fill="#FFFFFF" stroke="#38BDF8" stroke-width="0.7"></path>
+              </g>
+              <g class="mobi-diamond-sparkle-alt" transform="translate(31, 14)">
+                <path d="M0,-5 L1.2,-1.2 L5,0 L1.2,1.2 L0,5 L-1.2,1.2 L-5,0 L-1.2,-1.2 Z" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="0.6"></path>
+              </g>
+            </svg>
+          </div>
+
+          <div class="min-w-0 flex-1 flex flex-col gap-1.5 pb-5">
+            <div class="rounded-xl bg-light-surface border-2 border-ink p-2.5">
+              <p id="mascot-speech" class="font-body text-[12px] text-light-on-surface leading-snug font-bold text-pretty">
+                Radio Mobi accesa! Dimmi il tuo hobby e trasmetto il Gamer Tag!
+              </p>
+            </div>
+            <button id="btn-activate-mic" type="button" aria-pressed="false" class="cartoon-shadow cartoon-press inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-sunny text-on-sunny border-2 border-ink font-label text-[12px] font-bold cursor-pointer">
+              <span id="mic-btn-icon" class="material-symbols-outlined text-[16px]" aria-hidden="true">mic</span>
+              <span id="mic-btn-label">Attiva il mio microfono</span>
+            </button>
+          </div>
+        </div>
+
+        <section aria-label="Questionario Hobby e Stile" class="cartoon-shadow relative z-10 rounded-xl bg-light-surface border-2 border-ink p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">1. Qual è il tuo hobby?</h2>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" data-hobby="gaming" aria-pressed="true" class="hobby-btn is-selected cartoon-press rounded-lg bg-light-primary text-light-on-primary border-2 border-ink p-2.5 flex items-center gap-2 text-left leading-tight font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">sports_esports</span>
+              <span>Gaming &amp; Tech</span>
+            </button>
+            <button type="button" data-hobby="sport" aria-pressed="false" class="hobby-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 text-left leading-tight font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">sports_soccer</span>
+              <span>Sport</span>
+            </button>
+            <button type="button" data-hobby="arte" aria-pressed="false" class="hobby-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 text-left leading-tight font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">palette</span>
+              <span>Arte &amp; Musica</span>
+            </button>
+            <button type="button" data-hobby="scienza" aria-pressed="false" class="hobby-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 text-left leading-tight font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">rocket_launch</span>
+              <span>Scienza &amp; Spazio</span>
+            </button>
+            <button type="button" data-hobby="natura" aria-pressed="false" class="hobby-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 text-left leading-tight font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">pets</span>
+              <span>Natura &amp; Animali</span>
+            </button>
+            <button type="button" data-hobby="avventura" aria-pressed="false" class="hobby-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 text-left leading-tight font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">explore</span>
+              <span>Avventura</span>
+            </button>
+          </div>
+          <div class="mt-1 rounded-xl bg-sunny/25 border-2 border-ink p-2.5 flex flex-col gap-1.5">
+            <label for="custom-hobby-input" class="font-label text-label-sm text-light-on-surface flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+              <span>Oppure scrivi il tuo hobby</span>
+            </label>
+            <input id="custom-hobby-input" type="text" maxlength="24" placeholder="Es. Nuoto, Dinosauri, Fumetti, Cucina..." class="w-full rounded-lg bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant border-2 border-ink px-3 py-2.5 font-body text-body-sm font-bold focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-sm text-light-on-surface leading-snug" data-design-text-token="headline-sm">2. Che stile preferisci per il tuo nickname?</h2>
+          <div class="grid grid-cols-2 gap-gutter-xs">
+            <button type="button" data-style="campione" aria-pressed="true" class="style-btn is-selected cartoon-press rounded-lg bg-sunny text-on-sunny border-2 border-ink p-2.5 flex items-center gap-2 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">emoji_events</span>
+              <span>Campione</span>
+            </button>
+            <button type="button" data-style="veloce" aria-pressed="false" class="style-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bolt</span>
+              <span>Veloce</span>
+            </button>
+            <button type="button" data-style="genio" aria-pressed="false" class="style-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+              <span>Genio</span>
+            </button>
+            <button type="button" data-style="mistero" aria-pressed="false" class="style-btn cartoon-press rounded-lg bg-light-surface-container text-light-on-surface border-2 border-ink p-2.5 flex items-center gap-2 font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span>Mistero</span>
+            </button>
+          </div>
+        </div>
+
+        <button id="btn-generate-ai" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="cartoon-shadow cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-xl bg-light-primary text-light-on-primary border-2 border-ink font-label text-label-lg cursor-pointer">
+          <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
+          <span id="btn-generate-ai-label" data-design-text-token="label-lg">Chiedi a MobiBot</span>
+        </button>
+        </section>
+      </div>
+
+      <!-- AI-POWERED NICKNAME RESULTS -->
+      <section aria-label="Proposte Nickname AI" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[20px] text-light-primary" aria-hidden="true">auto_awesome</span>
+            <h2 class="font-headline text-headline-sm text-light-on-background" data-design-text-token="headline-sm">Proposte AI per Te</h2>
+          </div>
+          <span id="ai-combo-badge" class="px-2.5 py-0.5 rounded-full bg-sky-pop/25 text-light-on-background border border-ink/30 font-mono text-[11px] font-bold">Gaming &amp; Tech · Campione</span>
+        </div>
+
+        <div id="nickname-results-grid" class="grid grid-cols-2 gap-gutter-xs">
+          <button type="button" data-tag="PixelKing_Leo" aria-pressed="true" class="tag-choice-card is-selected cartoon-shadow cartoon-press rounded-xl bg-sunny text-on-sunny border-2 border-ink p-2.5 text-left flex flex-col gap-0.5 cursor-pointer">
+            <span class="font-mono text-[13px] font-bold truncate">@PixelKing_Leo</span>
+            <span class="font-body text-[11px] leading-snug">Re dei pixel e sfide</span>
+          </button>
+          <button type="button" data-tag="TurboPad_9" aria-pressed="false" class="tag-choice-card cartoon-press rounded-xl bg-transparent text-light-on-background p-2.5 text-left flex flex-col gap-0.5 cursor-pointer">
+            <span class="font-mono text-[13px] font-bold truncate">@TurboPad_9</span>
+            <span class="font-body text-[11px] text-light-on-surface-variant leading-snug">Controller sempre pronto</span>
+          </button>
+          <button type="button" data-tag="LeoQuest_Pro" aria-pressed="false" class="tag-choice-card cartoon-press rounded-xl bg-transparent text-light-on-background p-2.5 text-left flex flex-col gap-0.5 cursor-pointer">
+            <span class="font-mono text-[13px] font-bold truncate">@LeoQuest_Pro</span>
+            <span class="font-body text-[11px] text-light-on-surface-variant leading-snug">Avventure livello pro</span>
+          </button>
+          <button type="button" data-tag="BluJoystick" aria-pressed="false" class="tag-choice-card cartoon-press rounded-xl bg-transparent text-light-on-background p-2.5 text-left flex flex-col gap-0.5 cursor-pointer">
+            <span class="font-mono text-[13px] font-bold truncate">@BluJoystick</span>
+            <span class="font-body text-[11px] text-light-on-surface-variant leading-snug">Energia Mobile Kid</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- CONFIRM CHOSEN GAMER TAG -->
+      <button id="btn-confirm-tag" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="cartoon-shadow cartoon-press w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-xl bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-label-lg cursor-pointer">
+        <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        <span id="btn-confirm-tag-label" data-design-text-token="label-lg">Scegli @PixelKing_Leo</span>
+      </button>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const tagCatalog = {
+        gaming: {
+          campione: [
+            { tag: 'PixelKing_Leo', desc: 'Re dei pixel e sfide' },
+            { tag: 'TurboPad_9', desc: 'Controller sempre pronto' },
+            { tag: 'LeoQuest_Pro', desc: 'Avventure livello pro' },
+            { tag: 'BluJoystick', desc: 'Energia Mobile Kid' }
+          ],
+          veloce: [
+            { tag: 'FlashPad_Leo', desc: 'Riflessi super rapidi' },
+            { tag: 'SonicJoy_8', desc: 'Corsa tra i livelli' },
+            { tag: 'SprintPixel', desc: 'Scatto istantaneo' },
+            { tag: 'LeoDash_X', desc: 'Velocità arcade' }
+          ],
+          genio: [
+            { tag: 'BrainArcade', desc: 'Strategia da maestro' },
+            { tag: 'CodePlayer_9', desc: 'Tattica e trucchi' },
+            { tag: 'LeoPuzzlePro', desc: 'Nessun enigma resiste' },
+            { tag: 'MegaMind_Kid', desc: 'Mente brillante in gioco' }
+          ],
+          mistero: [
+            { tag: 'ShadowPad_9', desc: 'Mossa segreta vincente' },
+            { tag: 'NinjaPixel', desc: 'Silenzioso e preciso' },
+            { tag: 'LeoPhantom', desc: 'Sorpresa finale' },
+            { tag: 'DarkBandana', desc: 'Stile misterioso' }
+          ]
+        },
+        sport: {
+          campione: [
+            { tag: 'LeoCampione10', desc: 'Tiro imparabile e podio' },
+            { tag: 'CapitanSport', desc: 'Leader della squadra' },
+            { tag: 'GoldenMedal9', desc: 'Medaglia d’oro in campo' },
+            { tag: 'SuperAtleta', desc: 'Vittoria assicurata' }
+          ],
+          veloce: [
+            { tag: 'Fulmine_10', desc: 'Scatto sulla pista' },
+            { tag: 'TurboSprint', desc: 'Contropiede lampo' },
+            { tag: 'FrecciaPro', desc: 'Nessuno ti prende' },
+            { tag: 'LeoRunner_X', desc: 'Velocità pura' }
+          ],
+          genio: [
+            { tag: 'MisterAssist', desc: 'Passaggio perfetto' },
+            { tag: 'Regista_10', desc: 'Visione di gioco top' },
+            { tag: 'TatticoLeo', desc: 'Schema vincente' },
+            { tag: 'CoachGenio', desc: 'Precisione millimetrica' }
+          ],
+          mistero: [
+            { tag: 'OmbraInCampo', desc: 'Punto a sorpresa' },
+            { tag: 'NinjaDelGol', desc: 'Mossa invisibile' },
+            { tag: 'LeoMaschera', desc: 'Esultanza segreta' },
+            { tag: 'Fantasma_10', desc: 'Sempre al posto giusto' }
+          ]
+        },
+        arte: {
+          campione: [
+            { tag: 'MaestroArte', desc: 'Tratto e ritmo da star' },
+            { tag: 'ReDeiColori', desc: 'Tavolozza vincente' },
+            { tag: 'LeoRockstar', desc: 'Note e fumetti al top' },
+            { tag: 'SuperStudio', desc: 'Creatività campione' }
+          ],
+          veloce: [
+            { tag: 'LampoDiChina', desc: 'Schizzo istantaneo' },
+            { tag: 'TurboBeat_9', desc: 'Ritmo in movimento' },
+            { tag: 'LineaRapida', desc: 'Disegno e musica al volo' },
+            { tag: 'LeoSpray_9', desc: 'Arte street veloce' }
+          ],
+          genio: [
+            { tag: 'ArchitettoBlu', desc: 'Progetti fantastici' },
+            { tag: 'LeoOrigami', desc: 'Ingegno e melodia' },
+            { tag: 'PixelDesigner', desc: 'Arte digitale pura' },
+            { tag: 'GenioGrafico', desc: 'Idee originali' }
+          ],
+          mistero: [
+            { tag: 'InchiostroX', desc: 'Opere segrete' },
+            { tag: 'OmbraDArte', desc: 'Stile unico' },
+            { tag: 'LeoNotaBlu', desc: 'Contrasti magici' },
+            { tag: 'MascheraBlu', desc: 'Firma misteriosa' }
+          ]
+        },
+        scienza: {
+          campione: [
+            { tag: 'CapitanAstro', desc: 'Comandante galattico' },
+            { tag: 'LeoNova_9', desc: 'Stella più brillante' },
+            { tag: 'ReDelleOrbite', desc: 'Padrone dello spazio' },
+            { tag: 'SuperCometa', desc: 'Scia luminosa' }
+          ],
+          veloce: [
+            { tag: 'RazzoLeo_X', desc: 'Decollo supersonico' },
+            { tag: 'WarpSpeed_9', desc: 'Viaggio alla luce' },
+            { tag: 'MeteoraBlu', desc: 'Più veloce del vento' },
+            { tag: 'TurboOrbita', desc: 'Giro tra i pianeti' }
+          ],
+          genio: [
+            { tag: 'AstroScienza', desc: 'Esperto di galassie' },
+            { tag: 'LeoTelescopio', desc: 'Scopre nuovi mondi' },
+            { tag: 'RoboLab_9', desc: 'Esperimenti spaziali' },
+            { tag: 'GenioLunare', desc: 'Missione perfetta' }
+          ],
+          mistero: [
+            { tag: 'Nebulosa_Leo', desc: 'Segreti del cosmo' },
+            { tag: 'EclissiBlu', desc: 'Fascino stellare' },
+            { tag: 'AstroOmbra', desc: 'Esploratore segreto' },
+            { tag: 'CometaX_9', desc: 'Segnale dallo spazio' }
+          ]
+        },
+        natura: {
+          campione: [
+            { tag: 'ReDellaGiungla', desc: 'Amico di ogni animale' },
+            { tag: 'LeoSafari_9', desc: 'Guida della natura' },
+            { tag: 'CapitanForesta', desc: 'Custode del verde' },
+            { tag: 'SuperLupo', desc: 'Forza naturale' }
+          ],
+          veloce: [
+            { tag: 'GhepardoLeo', desc: 'Scatto nella savana' },
+            { tag: 'FalcoTurbo', desc: 'Volo rapidissimo' },
+            { tag: 'DelfinoBlu', desc: 'Onda dopo onda' },
+            { tag: 'SprintVolpe', desc: 'Agilità super' }
+          ],
+          genio: [
+            { tag: 'EcoEsperto', desc: 'Conosce ogni specie' },
+            { tag: 'LeoBotanico', desc: 'Segreti delle piante' },
+            { tag: 'DinoRicerca', desc: 'Tracce preistoriche' },
+            { tag: 'GenioVerde', desc: 'Amico del pianeta' }
+          ],
+          mistero: [
+            { tag: 'LupoDellaNotte', desc: 'Spirito del bosco' },
+            { tag: 'GufoSilente', desc: 'Sguardo attento' },
+            { tag: 'LeoPantera', desc: 'Passo silenzioso' },
+            { tag: 'ForestaX_9', desc: 'Sentiero segreto' }
+          ]
+        },
+        avventura: {
+          campione: [
+            { tag: 'CapitanBussole', desc: 'Pronto a ogni sfida' },
+            { tag: 'LeoExplorer', desc: 'Scopre tesori nascosti' },
+            { tag: 'ReDeiSentieri', desc: 'Guida coraggiosa' },
+            { tag: 'SuperViaggio', desc: 'Avventura al massimo' }
+          ],
+          veloce: [
+            { tag: 'TurboMappa', desc: 'Sempre in movimento' },
+            { tag: 'LampoQuest', desc: 'Missione lampo' },
+            { tag: 'LeoZaino_X', desc: 'Partenza immediata' },
+            { tag: 'FrecciaNord', desc: 'Rotta veloce' }
+          ],
+          genio: [
+            { tag: 'EnigmaHunter', desc: 'Risolve ogni mistero' },
+            { tag: 'LeoBussola', desc: 'Orientamento perfetto' },
+            { tag: 'CodiceTesoro', desc: 'Decifra le mappe' },
+            { tag: 'MenteScout', desc: 'Piano geniale' }
+          ],
+          mistero: [
+            { tag: 'IsolaSegreta', desc: 'Meta sconosciuta' },
+            { tag: 'OmbraScout', desc: 'Tracce nell’ombra' },
+            { tag: 'LeoLeggenda', desc: 'Storia misteriosa' },
+            { tag: 'PortaleX_9', desc: 'Oltre il confine' }
+          ]
+        }
+      };
+
+      const hobbyLabels = {
+        gaming: 'Gaming & Tech',
+        sport: 'Sport',
+        arte: 'Arte & Musica',
+        scienza: 'Scienza & Spazio',
+        natura: 'Natura & Animali',
+        avventura: 'Avventura'
+      };
+      const styleLabels = { campione: 'Campione', veloce: 'Veloce', genio: 'Genio', mistero: 'Mistero' };
+
+      let currentHobby = 'gaming';
+      let currentStyle = 'campione';
+      let selectedTag = 'PixelKing_Leo';
+
+      const speechEl = document.getElementById('mascot-speech');
+      const selectedTagPreview = document.getElementById('selected-tag-preview');
+      const aiComboBadge = document.getElementById('ai-combo-badge');
+      const resultsGrid = document.getElementById('nickname-results-grid');
+      const confirmBtnLabel = document.getElementById('btn-confirm-tag-label');
+      const genBtnLabel = document.getElementById('btn-generate-ai-label');
+      const customHobbyInput = document.getElementById('custom-hobby-input');
+
+      function buildCustomSuggestions(rawHobby, style) {
+        const clean = rawHobby.trim().replace(/[^a-zA-Z0-9À-ÿ]/g, '');
+        const base = (clean.charAt(0).toUpperCase() + clean.slice(1)).slice(0, 10) || 'Mobi';
+        const styleSuffixes = {
+          campione: [
+            { tag: `${base}King_9`, desc: `Campione di ${rawHobby.trim()}` },
+            { tag: `Super${base}`, desc: 'Numero uno assoluto' },
+            { tag: `${base}Pro_10`, desc: 'Sempre sul podio' },
+            { tag: `Capitan${base}`, desc: 'Leader della squadra' }
+          ],
+          veloce: [
+            { tag: `Turbo${base}`, desc: `Velocità super in ${rawHobby.trim()}` },
+            { tag: `${base}Flash_8`, desc: 'Scatto fulmineo' },
+            { tag: `Sprint${base}`, desc: 'Nessuno ti raggiunge' },
+            { tag: `${base}Dash_X`, desc: 'Energia pura' }
+          ],
+          genio: [
+            { tag: `Genio${base}`, desc: `Maestro di ${rawHobby.trim()}` },
+            { tag: `${base}Brain_9`, desc: 'Idee geniali' },
+            { tag: `Mega${base}IQ`, desc: 'Strategia perfetta' },
+            { tag: `${base}Lab_Pro`, desc: 'Creatività al top' }
+          ],
+          mistero: [
+            { tag: `Shadow${base}`, desc: `Segreto di ${rawHobby.trim()}` },
+            { tag: `${base}Ninja_9`, desc: 'Mossa a sorpresa' },
+            { tag: `Mystic${base}`, desc: 'Stile misterioso' },
+            { tag: `${base}X_Mobi`, desc: 'Firma unica' }
+          ]
+        };
+        return styleSuffixes[style] || styleSuffixes.campione;
+      }
+
+      function selectTag(tag) {
+        selectedTag = tag;
+        if (selectedTagPreview) selectedTagPreview.textContent = `@${tag}`;
+        if (confirmBtnLabel) confirmBtnLabel.textContent = `Scegli @${tag}`;
+        if (speechEl) speechEl.textContent = `Fantastico! @${tag} ti sta benissimo!`;
+        resultsGrid?.querySelectorAll('.tag-choice-card').forEach((card) => {
+          const active = card.getAttribute('data-tag') === tag;
+          card.setAttribute('aria-pressed', String(active));
+          card.classList.toggle('is-selected', active);
+          card.classList.toggle('cartoon-shadow', active);
+          card.classList.toggle('border-2', active);
+          card.classList.toggle('border-ink', active);
+          card.classList.toggle('bg-sunny', active);
+          card.classList.toggle('text-on-sunny', active);
+          card.classList.toggle('bg-transparent', !active);
+          card.classList.toggle('text-light-on-background', !active);
+          const desc = card.querySelector('.font-body');
+          if (desc) desc.classList.toggle('text-light-on-surface-variant', !active);
+        });
+      }
+
+      function renderSuggestions(shuffle) {
+        const customVal = customHobbyInput?.value.trim() || '';
+        const list = customVal
+          ? buildCustomSuggestions(customVal, currentStyle)
+          : [...(tagCatalog[currentHobby]?.[currentStyle] || tagCatalog.gaming.campione)];
+        if (shuffle) list.sort(() => Math.random() - 0.5);
+        const hobbyBadgeText = customVal ? customVal : hobbyLabels[currentHobby];
+        if (aiComboBadge) aiComboBadge.textContent = `${hobbyBadgeText} · ${styleLabels[currentStyle]}`;
+        if (!resultsGrid) return;
+        resultsGrid.innerHTML = '';
+        list.forEach((item, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('data-tag', item.tag);
+          btn.setAttribute('aria-pressed', String(idx === 0));
+          btn.className = idx === 0
+            ? 'tag-choice-card is-selected cartoon-shadow cartoon-press rounded-xl bg-sunny text-on-sunny border-2 border-ink p-2.5 text-left flex flex-col gap-0.5 cursor-pointer'
+            : 'tag-choice-card cartoon-press rounded-xl bg-transparent text-light-on-background p-2.5 text-left flex flex-col gap-0.5 cursor-pointer';
+          btn.innerHTML = `
+            <span class="font-mono text-[13px] font-bold truncate"></span>
+            <span class="font-body text-[11px] leading-snug"></span>
+          `;
+          btn.querySelector('.font-mono').textContent = `@${item.tag}`;
+          const descEl = btn.querySelector('.font-body');
+          descEl.textContent = item.desc;
+          if (idx !== 0) descEl.classList.add('text-light-on-surface-variant');
+          btn.addEventListener('click', () => selectTag(item.tag));
+          resultsGrid.appendChild(btn);
+        });
+        selectTag(list[0].tag);
+      }
+
+      document.querySelectorAll('.hobby-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentHobby = btn.getAttribute('data-hobby') || 'gaming';
+          if (customHobbyInput) customHobbyInput.value = '';
+          document.querySelectorAll('.hobby-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('is-selected', active);
+            b.classList.toggle('bg-light-primary', active);
+            b.classList.toggle('text-light-on-primary', active);
+            b.classList.toggle('bg-light-surface-container', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+        });
+      });
+
+      customHobbyInput?.addEventListener('input', () => {
+        const hasCustom = customHobbyInput.value.trim().length > 0;
+        document.querySelectorAll('.hobby-btn').forEach((b) => {
+          const active = !hasCustom && b.getAttribute('data-hobby') === currentHobby;
+          b.setAttribute('aria-pressed', String(active));
+          b.classList.toggle('is-selected', active);
+          b.classList.toggle('bg-light-primary', active);
+          b.classList.toggle('text-light-on-primary', active);
+          b.classList.toggle('bg-light-surface-container', !active);
+          b.classList.toggle('text-light-on-surface', !active);
+        });
+      });
+
+      document.querySelectorAll('.style-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentStyle = btn.getAttribute('data-style') || 'campione';
+          document.querySelectorAll('.style-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('is-selected', active);
+            b.classList.toggle('bg-sunny', active);
+            b.classList.toggle('text-on-sunny', active);
+            b.classList.toggle('bg-light-surface-container', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+        });
+      });
+
+      const mobiMainImg = document.getElementById('mobi-main-img');
+      const mobiMainStage = document.getElementById('mobi-main-stage');
+
+      document.querySelectorAll('.mobi-variant-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const src = btn.getAttribute('data-mobi-src');
+          const quote = btn.getAttribute('data-mobi-quote');
+          const idx = btn.getAttribute('data-mobi-idx');
+          if (mobiMainImg && src) mobiMainImg.src = src;
+          if (mobiMainStage) mobiMainStage.classList.toggle('mobi-super-pump', idx === '2');
+          if (speechEl && quote) speechEl.textContent = quote;
+
+          document.querySelectorAll('.mobi-variant-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('is-selected', active);
+            b.classList.toggle('bg-sunny', active);
+            b.classList.toggle('text-on-sunny', active);
+            b.classList.toggle('bg-light-surface', !active);
+            b.classList.toggle('text-light-on-surface', !active);
+          });
+        });
+      });
+
+      document.getElementById('btn-generate-ai')?.addEventListener('click', () => {
+        if (genBtnLabel) genBtnLabel.textContent = 'MobiBot sta creando...';
+        setTimeout(() => {
+          renderSuggestions(false);
+          if (resultsGrid) {
+            const firstCard = resultsGrid.querySelector('.tag-choice-card');
+            if (firstCard) {
+              firstCard.setAttribute('data-tag', 'Unicorn leader');
+              const mono = firstCard.querySelector('.font-mono');
+              const desc = firstCard.querySelector('.font-body');
+              if (mono) mono.textContent = '@Unicorn leader';
+              if (desc) desc.textContent = 'Creato da MobiBot per te';
+            }
+            selectTag('Unicorn leader');
+          }
+          if (genBtnLabel) genBtnLabel.textContent = 'Chiedi a MobiBot';
+        }, 260);
+      });
+
+      document.getElementById('btn-shuffle-tags')?.addEventListener('click', () => {
+        renderSuggestions(true);
+      });
+
+      resultsGrid?.querySelectorAll('.tag-choice-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const t = card.getAttribute('data-tag');
+          if (t) selectTag(t);
+        });
+      });
+
+      const micBtn = document.getElementById('btn-activate-mic');
+      const micIcon = document.getElementById('mic-btn-icon');
+      const micLabel = document.getElementById('mic-btn-label');
+      let micActive = false;
+
+      micBtn?.addEventListener('click', () => {
+        micActive = !micActive;
+        micBtn.setAttribute('aria-pressed', String(micActive));
+        micBtn.classList.toggle('bg-sunny', !micActive);
+        micBtn.classList.toggle('text-on-sunny', !micActive);
+        micBtn.classList.toggle('bg-emerald-pop', micActive);
+        micBtn.classList.toggle('text-on-emerald-pop', micActive);
+        if (micIcon) micIcon.textContent = micActive ? 'graphic_eq' : 'mic';
+        if (micLabel) micLabel.textContent = micActive ? 'Microfono attivo...' : 'Attiva il mio microfono';
+        if (speechEl) {
+          speechEl.textContent = micActive
+            ? 'Ti ascolto! Dimmi pure il tuo hobby preferito!'
+            : 'Radio Mobi accesa! Dimmi il tuo hobby e trasmetto il Gamer Tag!';
+        }
+      });
+
+      document.getElementById('btn-confirm-tag')?.addEventListener('click', () => {
+        if (confirmBtnLabel) {
+          confirmBtnLabel.textContent = `Gamer Tag @${selectedTag} Salvato!`;
+          setTimeout(() => {
+            confirmBtnLabel.textContent = `Scegli @${selectedTag}`;
+          }, 1600);
+        }
+      });
+    })();
+  </script>
+
+  <script>
+    (function initGlobalMusicDrawer() {
+      const drawer = document.getElementById('global-music-drawer');
+      const tab = document.getElementById('music-drawer-tab');
+      const panel = document.getElementById('music-drawer-expanded');
+      const collapseBtn = document.getElementById('music-drawer-collapse-btn');
+      const miniPlayBtn = document.getElementById('music-drawer-mini-play');
+      const miniIcon = document.getElementById('music-drawer-mini-icon');
+      const toggleLabel = document.getElementById('music-drawer-toggle-label');
+      const toggleIcon = document.getElementById('music-drawer-toggle-icon');
+      const tabTitle = document.getElementById('music-drawer-tab-title');
+      const tabSub = document.getElementById('music-drawer-tab-sub');
+      const fullAlbum = document.getElementById('music-drawer-album-badge');
+      const fullTitle = document.getElementById('music-drawer-full-title');
+      const fullArtist = document.getElementById('music-drawer-full-artist');
+      const playBtn = document.getElementById('music-drawer-play');
+      const playIcon = document.getElementById('music-drawer-play-icon');
+      const playLabel = document.getElementById('music-drawer-play-label');
+      const prevBtn = document.getElementById('music-drawer-prev');
+      const nextBtn = document.getElementById('music-drawer-next');
+      const spotifyLink = document.getElementById('music-drawer-spotify');
+      if (!drawer || !tab || !panel) return;
+      const tracks = [
+        { album: 'Avventure Spaziali', title: 'Razzo di Leo', artist: 'Mobi & Friends', time: '02:14', url: 'https://open.spotify.com/playlist/37i9dQZF1DX0i61tT0OnnK' },
+        { album: 'Energia & Giochi', title: 'Sprint Campione', artist: 'Team Mobile Kid', time: '02:05', url: 'https://open.spotify.com/playlist/37i9dQZF1DX2sUQwD7tbmL' },
+        { album: 'Calma della Sera', title: 'Sogni d’Oro Leo', artist: 'Ninna Nanna Kid', time: '03:10', url: 'https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO' },
+        { album: 'Sigle Cartoon', title: 'Sigla Mobile Kid', artist: 'Mobi All-Stars', time: '01:42', url: 'https://open.spotify.com/playlist/37i9dQZF1DX6z20IXmBjWI' }
+      ];
+      let state = { playing: true, idx: 0, expanded: false };
+      try {
+        const saved = JSON.parse(localStorage.getItem('mobile_kid_global_music_state') || 'null');
+        if (saved && typeof saved.idx === 'number') {
+          state.playing = Boolean(saved.playing);
+          state.idx = (saved.idx + tracks.length) % tracks.length;
+        }
+      } catch (e) {}
+      function sync() {
+        const t = tracks[state.idx];
+        drawer.classList.toggle('is-playing', state.playing);
+        panel.toggleAttribute('hidden', !state.expanded);
+        tab.setAttribute('aria-expanded', String(state.expanded));
+        if (toggleLabel) toggleLabel.textContent = state.expanded ? 'Riduci' : 'Apri';
+        if (toggleIcon) toggleIcon.textContent = state.expanded ? 'expand_less' : 'expand_more';
+        if (tabTitle) tabTitle.textContent = t.title;
+        if (tabSub) tabSub.textContent = state.playing ? 'MobiHiFi · In riproduzione' : 'MobiHiFi · In pausa';
+        if (miniIcon) miniIcon.textContent = state.playing ? 'pause' : 'play_arrow';
+        if (fullAlbum) fullAlbum.textContent = t.album;
+        if (fullTitle) fullTitle.textContent = t.title;
+        if (fullArtist) fullArtist.textContent = `${t.artist} · ${t.time}`;
+        if (playIcon) playIcon.textContent = state.playing ? 'pause_circle' : 'play_circle';
+        if (playLabel) playLabel.textContent = state.playing ? 'In Riproduzione' : 'In Pausa';
+        if (spotifyLink) spotifyLink.href = t.url;
+        try { localStorage.setItem('mobile_kid_global_music_state', JSON.stringify({ playing: state.playing, idx: state.idx })); } catch (e) {}
+      }
+      tab.addEventListener('click', () => { state.expanded = !state.expanded; sync(); });
+      collapseBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.expanded = false; sync(); });
+      miniPlayBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      playBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.playing = !state.playing; sync(); });
+      prevBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx - 1 + tracks.length) % tracks.length; state.playing = true; sync(); });
+      nextBtn?.addEventListener('click', (e) => { e.stopPropagation(); state.idx = (state.idx + 1) % tracks.length; state.playing = true; sync(); });
+      sync();
+    })();
+  </script>
+
+
+</body></html>

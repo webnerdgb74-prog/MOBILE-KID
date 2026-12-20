@@ -1,0 +1,921 @@
+<!DOCTYPE html><html lang="it"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOBILE KID · Logo Animato (Bandana &amp; Occhiali)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#090D16',
+        'sunny': '#FACC15',
+        'on-sunny': '#090D16',
+        'sky-pop': '#38BDF8',
+        'on-sky-pop': '#090D16',
+        'cobalt-pop': '#2563EB',
+        'on-cobalt-pop': '#FFFFFF',
+        'emerald-pop': '#059669',
+        'on-emerald-pop': '#1C1C1C',
+        'violet-pop': '#7E22CE',
+        'on-violet-pop': '#FFFFFF',
+        'amber-pop': '#EA580C',
+        'on-amber-pop': '#212121',
+        'success': '#059669',
+        'on-success': '#1C1C1C',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCF',
+        'light-on-tertiary-container': '#390C00',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F0F7FF',
+        'light-on-background': '#090D16',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#090D16',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#E0F2FE',
+        'light-surface-container-high': '#FEF9C3',
+        'light-on-surface-variant': '#334155',
+        'light-outline': '#090D16',
+        'light-outline-variant': '#CBD5E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F172A',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#1E293B',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-container-low': '#1E1B4B',
+        'dark-surface-container': '#282932',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#475569',
+      },
+      borderRadius: {
+        'sm': '10px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Nunito"', 'sans-serif'],
+        'body': ['"Nunito"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '800' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '800' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0.5px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'press': '120ms',
+        'dock-lift': '180ms',
+        'drawer-enter': '260ms',
+      },
+      transitionDelay: {
+        'press': '0ms',
+        'dock-lift': '0ms',
+        'drawer-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'press': 'ease-out',
+        'dock-lift': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,600,1,0" rel="stylesheet">
+  <style>
+    .cartoon-stroke {
+      stroke: #090D16;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .cartoon-shadow {
+      box-shadow: 0 5px 0 #090D16;
+    }
+    .cartoon-btn {
+      box-shadow: 0 3px 0 #090D16;
+      transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+    }
+    .cartoon-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #090D16;
+    }
+
+    @keyframes mascot-party {
+      0%, 100% { transform: translateY(0px) rotate(0deg) scale(1, 1); }
+      25% { transform: translateY(-10px) rotate(-3deg) scale(0.97, 1.03); }
+      50% { transform: translateY(0px) rotate(0deg) scale(1.04, 0.96); }
+      75% { transform: translateY(-8px) rotate(3deg) scale(0.98, 1.02); }
+    }
+    @keyframes mascot-dance {
+      0%, 100% { transform: translateX(-6px) rotate(-6deg) translateY(0px); }
+      50% { transform: translateX(6px) rotate(6deg) translateY(-8px); }
+    }
+    @keyframes mascot-bounce {
+      0%, 100% { transform: translateY(0px) scale(1.06, 0.94); }
+      45% { transform: translateY(-22px) scale(0.95, 1.05); }
+    }
+    @keyframes mascot-zoom-in {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.26) translateY(-6px); }
+      100% { transform: scale(1.18) translateY(-4px); }
+    }
+    @keyframes mascot-zoom-out {
+      0% { transform: scale(1); }
+      50% { transform: scale(0.74) translateY(8px); }
+      100% { transform: scale(0.82) translateY(4px); }
+    }
+    @keyframes mascot-stumble {
+      0%, 100% { transform: translateX(0) rotate(0deg) translateY(0); }
+      20% { transform: translateX(-14px) rotate(-14deg) translateY(4px); }
+      45% { transform: translateX(12px) rotate(12deg) translateY(8px); }
+      70% { transform: translateX(-8px) rotate(-8deg) translateY(2px); }
+      85% { transform: translateY(-6px) rotate(2deg); }
+    }
+    @keyframes mascot-spin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    @keyframes mascot-run {
+      0%, 100% { transform: translateX(-16px) translateY(0px) skewX(-6deg); }
+      25% { transform: translateX(0px) translateY(-10px) skewX(-10deg); }
+      50% { transform: translateX(16px) translateY(0px) skewX(6deg); }
+      75% { transform: translateX(0px) translateY(-10px) skewX(10deg); }
+    }
+    @keyframes mascot-fly {
+      0%, 100% { transform: translateY(-18px) rotate(-6deg) scale(1.04); }
+      50% { transform: translateY(-30px) rotate(6deg) scale(1.06); }
+    }
+    @keyframes arm-wave-left {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-18deg); }
+    }
+    @keyframes arm-wave-right {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes arm-wave-fast {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-38deg); }
+    }
+    @keyframes bandana-flutter {
+      0%, 100% { transform: rotate(0deg) skewX(0deg); }
+      50% { transform: rotate(-8deg) skewX(4deg); }
+    }
+    @keyframes bubble-float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.03); }
+    }
+    @keyframes glint-slide {
+      0%, 70% { transform: translateX(-45px); opacity: 0; }
+      82% { opacity: 0.85; }
+      100% { transform: translateX(65px); opacity: 0; }
+    }
+    @keyframes star-twinkle {
+      0%, 100% { transform: scale(0.8) rotate(0deg); opacity: 0.7; }
+      50% { transform: scale(1.18) rotate(18deg); opacity: 1; }
+    }
+
+    .mode-party #mascot-body { animation: mascot-party 1.1s ease-in-out infinite; transform-origin: center bottom; }
+    .mode-dance #mascot-body { animation: mascot-dance 0.85s ease-in-out infinite; transform-origin: center bottom; }
+    .mode-bounce #mascot-body { animation: mascot-bounce 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: center bottom; }
+    .fx-zoom-in #mascot-body { animation: mascot-zoom-in 0.8s ease-out forwards; transform-origin: center center; }
+    .fx-zoom-out #mascot-body { animation: mascot-zoom-out 0.8s ease-out forwards; transform-origin: center center; }
+    .fx-stumble #mascot-body { animation: mascot-stumble 0.9s ease-in-out infinite; transform-origin: center bottom; }
+    .fx-spin #mascot-body { animation: mascot-spin 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) infinite; transform-origin: center center; }
+    .fx-run #mascot-body { animation: mascot-run 0.65s ease-in-out infinite; transform-origin: center bottom; }
+    .fx-fly #mascot-body { animation: mascot-fly 1.1s ease-in-out infinite; transform-origin: center center; }
+    .fx-wave #arm-left, .fx-wave #arm-right { animation: arm-wave-fast 0.28s ease-in-out infinite !important; }
+    .glasses-off #sunglasses { opacity: 0.14; transform: translateY(-18px) scale(0.88); transition: all 240ms ease-out; }
+    #sunglasses { transition: all 240ms ease-out; transform-origin: center; }
+
+    #arm-left { animation: arm-wave-left 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: right center; }
+    #arm-right { animation: arm-wave-right 0.7s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    #bandana-tails { animation: bandana-flutter 0.9s ease-in-out infinite; transform-box: fill-box; transform-origin: left center; }
+    #speech-bubble { animation: bubble-float 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    #glasses-glint { animation: glint-slide 3.2s ease-in-out infinite; }
+    .twinkle-star { animation: star-twinkle 1.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+
+    .jump-now #mascot-body {
+      animation: none !important;
+      transform: translateY(-28px) scale(0.95, 1.07) !important;
+      transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+<style>[hidden] { display: none !important; }</style>
+
+<style id="mobile-kid-3d-dome-system">
+  @view-transition { navigation: auto; }
+  .leo-avatar-transit {
+    view-transition-name: leo-avatar;
+    animation: avatar-spring-in 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes avatar-spring-in {
+    0% { transform: scale(0.72) translateY(-8px) rotate(-5deg); opacity: 0.45; }
+    70% { transform: scale(1.06) translateY(2px) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) translateY(0) rotate(0deg); opacity: 1; }
+  }
+  .btn-3d-dome {
+    position: relative;
+    background-image:
+      radial-gradient(85% 55% at 32% 12%, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 74%),
+      linear-gradient(175deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 100%);
+    box-shadow: 0 6px 0 #090D16, 0 12px 18px -4px rgba(9, 13, 22, 0.32), inset 0 3px 0 rgba(255, 255, 255, 0.66);
+    transition: transform 120ms ease-out, box-shadow 120ms ease-out;
+  }
+  .btn-3d-dome:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #090D16, inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  }
+  .well-3d-recessed {
+    box-shadow: inset 0 5px 12px rgba(9, 13, 22, 0.14), inset 0 -3px 0 rgba(255, 255, 255, 0.68);
+  }
+</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body select-none p-3 pb-8">
+  <div id="logo-stage" class="mode-party w-full max-w-md mx-auto rounded-xl bg-light-surface border-4 border-ink cartoon-shadow overflow-hidden">
+    <!-- Top Pill Header -->
+    <div class="flex items-center justify-between gap-2 px-4 py-3 bg-sky-pop border-b-4 border-ink">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-sm bg-sunny border-2 border-ink font-headline text-title-md text-on-sunny">MK</span>
+        <span class="font-headline text-headline-sm text-on-sky-pop truncate">Avatar Studio</span>
+      </div>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span id="status-badge" class="px-2.5 py-1 rounded-full bg-light-surface border-2 border-ink font-label text-[11px] text-light-on-surface">
+          Pronto!
+        </span>
+        <a href="../home-launcher/HomeLauncher.html" aria-label="Torna alla Home" class="cartoon-btn w-8 h-8 rounded-full bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center btn-3d-dome">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Distinct Navigation: Mobile Kid vs Mail Pages -->
+    <nav aria-label="Navigazione Profilo e Comunicazioni" class="grid grid-cols-2 gap-2 p-2.5 bg-light-surface-container-low border-b-4 border-ink">
+      <button type="button" id="nav-mobile-kid" aria-pressed="true" class="cartoon-btn btn-3d-dome px-3 py-2 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm inline-flex items-center justify-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">smartphone</span>
+        <span>Mobile Kid</span>
+      </button>
+      <button type="button" id="nav-mail-pages" aria-pressed="false" class="cartoon-btn btn-3d-dome px-3 py-2 rounded-DEFAULT bg-light-surface text-light-on-surface border-2 border-ink font-label text-label-sm inline-flex items-center justify-center gap-1.5 cursor-pointer">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+        <span>Mail Pages</span>
+      </button>
+    </nav>
+
+    <!-- PANEL 1: MOBILE KID (Avatar Studio, Animation Editor & 6 Primary Features) -->
+    <div id="mobile-kid-panel">
+      <!-- Interactive Mascot Canvas -->
+      <div id="mascot-tap-area" class="leo-avatar-transit relative flex flex-col items-center justify-center pt-4 pb-3 px-4 bg-light-surface-container cursor-pointer overflow-hidden">
+        <svg viewBox="0 0 360 320" class="w-64 h-56 overflow-visible" role="img" aria-label="Mascotte Mobile Kid personalizzabile">
+          <defs>
+            <linearGradient id="phoneBodyGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop id="body-stop-1" offset="0%" stop-color="#38BDF8"></stop>
+              <stop id="body-stop-2" offset="55%" stop-color="#1D4ED8"></stop>
+              <stop id="body-stop-3" offset="100%" stop-color="#0037B0"></stop>
+            </linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FEF9C3"></stop>
+              <stop offset="100%" stop-color="#FDE047"></stop>
+            </linearGradient>
+            <linearGradient id="lensGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1E293B"></stop>
+              <stop offset="100%" stop-color="#090D16"></stop>
+            </linearGradient>
+            <clipPath id="lensClip">
+              <rect x="112" y="128" width="56" height="34" rx="10"></rect>
+              <rect x="180" y="128" width="56" height="34" rx="10"></rect>
+            </clipPath>
+          </defs>
+
+          <!-- Ground shadow -->
+          <ellipse cx="174" cy="296" rx="76" ry="12" fill="#090D16" opacity="0.18"></ellipse>
+
+          <!-- Floating decorative stars -->
+          <g class="twinkle-star" style="animation-delay: 0s;">
+            <path d="M54 92 L58 102 L68 104 L60 111 L62 121 L54 116 L46 121 L48 111 L40 104 L50 102 Z" fill="#FACC15" class="cartoon-stroke" stroke-width="3.5"></path>
+          </g>
+          <g class="twinkle-star" style="animation-delay: 0.7s;">
+            <path d="M308 214 L311 221 L319 223 L313 228 L314 236 L308 232 L302 236 L303 228 L297 223 L305 221 Z" fill="#38BDF8" class="cartoon-stroke" stroke-width="3.5"></path>
+          </g>
+
+          <!-- Animated Mascot Group -->
+          <g id="mascot-body">
+            <path d="M126 32 Q174 14 224 32" fill="none" class="cartoon-stroke" stroke-width="4.5"></path>
+            <path d="M98 54 Q88 68 88 82" fill="none" class="cartoon-stroke" stroke-width="3.5"></path>
+
+            <!-- Left Waving Arm -->
+            <g id="arm-left">
+              <path id="arm-left-path" d="M104 176 C72 174 58 150 66 130 C72 118 88 122 88 136 C88 148 96 154 106 156 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></path>
+              <path d="M72 134 C72 128 78 128 79 135" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path>
+            </g>
+
+            <!-- Right Waving Arm -->
+            <g id="arm-right">
+              <path id="arm-right-path" d="M244 176 C276 174 290 150 282 130 C276 118 260 122 260 136 C260 148 252 154 242 156 Z" fill="#1D4ED8" class="cartoon-stroke" stroke-width="5.5"></path>
+              <path d="M276 134 C276 128 270 128 269 135" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"></path>
+            </g>
+
+            <!-- Phone Outer Chassis -->
+            <rect x="100" y="48" width="148" height="236" rx="30" fill="url(#phoneBodyGrad)" class="cartoon-stroke" stroke-width="6.5"></rect>
+            <path d="M114 78 L114 252" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.65"></path>
+
+            <!-- Screen Area -->
+            <rect x="114" y="84" width="120" height="162" rx="16" fill="url(#screenGrad)" class="cartoon-stroke" stroke-width="5"></rect>
+            <path d="M120 90 L214 90 L120 202 Z" fill="#FFFFFF" opacity="0.32"></path>
+
+            <!-- Top speaker & camera dot -->
+            <circle cx="148" cy="66" r="3.5" fill="#090D16"></circle>
+            <rect x="158" y="62.5" width="32" height="7" rx="3.5" fill="#090D16"></rect>
+            <circle cx="174" cy="264" r="10" fill="#FACC15" class="cartoon-stroke" stroke-width="4"></circle>
+
+            <!-- COOL BANDANA -->
+            <g id="bandana">
+              <g id="bandana-tails">
+                <path id="bandana-tail-1" d="M100 94 C78 82 64 92 66 106 C76 108 88 106 100 104 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="4.5"></path>
+                <path id="bandana-tail-2" d="M98 102 C76 112 68 124 76 134 C86 128 94 118 102 110 Z" fill="#C2410C" class="cartoon-stroke" stroke-width="4.5"></path>
+              </g>
+              <path id="bandana-main" d="M97 86 Q174 72 251 86 L251 112 Q174 98 97 112 Z" fill="#EA580C" class="cartoon-stroke" stroke-width="5"></path>
+              <path d="M108 90 Q174 78 240 90" fill="none" stroke="#FDBA74" stroke-width="3.5" stroke-linecap="round"></path>
+              <circle cx="136" cy="96" r="3.2" fill="#FFFFFF"></circle>
+              <circle cx="174" cy="92" r="3.5" fill="#FFFFFF"></circle>
+              <circle cx="212" cy="96" r="3.2" fill="#FFFFFF"></circle>
+              <circle id="bandana-knot" cx="101" cy="99" r="9.5" fill="#EA580C" class="cartoon-stroke" stroke-width="4.5"></circle>
+            </g>
+
+            <!-- FEMALE BOW & STAR HAIRCLIP (Shown when Femmina selected) -->
+            <g id="mascot-bow" hidden>
+              <path d="M214 78 L192 62 L198 88 Z" fill="#EC4899" class="cartoon-stroke" stroke-width="4"></path>
+              <path d="M220 78 L244 60 L238 88 Z" fill="#EC4899" class="cartoon-stroke" stroke-width="4"></path>
+              <circle cx="217" cy="78" r="8" fill="#FACC15" class="cartoon-stroke" stroke-width="3.5"></circle>
+            </g>
+
+            <!-- Eyes underneath sunglasses -->
+            <g id="mascot-eyes-base">
+              <circle cx="140" cy="145" r="10" fill="#090D16"></circle>
+              <circle cx="137" cy="141" r="3.5" fill="#FFFFFF"></circle>
+              <circle id="mascot-right-eye-open" cx="208" cy="145" r="10" fill="#090D16"></circle>
+              <circle id="mascot-right-eye-shine" cx="205" cy="141" r="3.5" fill="#FFFFFF"></circle>
+              <path id="mascot-wink-eye" d="M196 146 Q208 136 220 146" fill="none" stroke="#090D16" stroke-width="4.5" stroke-linecap="round" hidden></path>
+            </g>
+
+            <!-- FEMALE EYELASHES (Shown when Femmina selected) -->
+            <g id="mascot-eyelashes" hidden>
+              <path d="M114 128 L104 120 M122 125 L116 116" fill="none" stroke="#090D16" stroke-width="4" stroke-linecap="round"></path>
+              <path d="M234 128 L244 120 M226 125 L232 116" fill="none" stroke="#090D16" stroke-width="4" stroke-linecap="round"></path>
+            </g>
+
+            <!-- COOL SUNGLASSES -->
+            <g id="sunglasses">
+              <path d="M104 136 L114 138 M234 138 L244 136" fill="none" class="cartoon-stroke" stroke-width="5.5"></path>
+              <path d="M166 138 Q174 133 182 138" fill="none" class="cartoon-stroke" stroke-width="5.5"></path>
+              <rect x="112" y="128" width="56" height="34" rx="10" fill="url(#lensGrad)" class="cartoon-stroke" stroke-width="5.5"></rect>
+              <rect x="180" y="128" width="56" height="34" rx="10" fill="url(#lensGrad)" class="cartoon-stroke" stroke-width="5.5"></rect>
+              <path d="M120 135 L134 135 L122 154 L116 154 Z" fill="#38BDF8" opacity="0.7"></path>
+              <path d="M188 135 L202 135 L190 154 L184 154 Z" fill="#38BDF8" opacity="0.7"></path>
+              <g clip-path="url(#lensClip)">
+                <rect id="glasses-glint" x="120" y="122" width="16" height="48" transform="skewX(-20)" fill="#FFFFFF" opacity="0.75"></rect>
+              </g>
+            </g>
+
+            <!-- Cheeks -->
+            <ellipse id="cheek-left" cx="134" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+            <ellipse id="cheek-right" cx="214" cy="176" rx="10" ry="6" fill="#FB923C" stroke="#C2410C" stroke-width="2"></ellipse>
+
+            <!-- Granular Facial Mouth States -->
+            <g id="mascot-mouth-smile">
+              <path d="M150 180 Q174 206 198 180 Z" fill="#991B1B" class="cartoon-stroke" stroke-width="4.5"></path>
+              <path d="M161 190 Q174 185 187 190 Q174 197 161 190 Z" fill="#FB923C"></path>
+            </g>
+            <g id="mascot-mouth-open" hidden>
+              <ellipse cx="174" cy="192" rx="16" ry="18" fill="#7F1D1D" class="cartoon-stroke" stroke-width="4.5"></ellipse>
+              <path d="M162 182 Q174 186 186 182" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"></path>
+            </g>
+            <g id="mascot-tongue" hidden>
+              <path d="M150 180 Q174 204 198 180 Z" fill="#7F1D1D" class="cartoon-stroke" stroke-width="4.5"></path>
+              <path d="M164 190 C164 218 184 218 184 190 Z" fill="#F43F5E" class="cartoon-stroke" stroke-width="3.5"></path>
+              <line x1="174" y1="192" x2="174" y2="206" stroke="#9F1239" stroke-width="2.5" stroke-linecap="round"></line>
+            </g>
+            <circle id="mascot-mouth-whistle" cx="176" cy="188" r="7" fill="#991B1B" class="cartoon-stroke" stroke-width="4" hidden></circle>
+
+            <!-- Speech Bubble -->
+            <g id="speech-bubble">
+              <path d="M236 62 C236 36 276 26 306 36 C332 45 336 74 316 90 C298 104 268 102 254 92 L238 102 L245 84 C239 78 236 70 236 62 Z" fill="#FACC15" class="cartoon-stroke" stroke-width="5"></path>
+              <path d="M252 46 Q276 36 298 44" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.85"></path>
+              <text id="bubble-text" x="284" y="72" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="18" fill="#090D16">COOL!</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Avatar Name & Title Badge -->
+        <div class="flex items-center justify-center gap-1.5 -mt-1">
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-primary text-light-on-primary border-2 border-ink font-headline text-label-sm cartoon-btn">MOBILE KID</span>
+          <span id="avatar-name-badge" class="px-2.5 py-0.5 rounded-sm bg-sunny text-on-sunny border-2 border-ink font-headline text-label-sm cartoon-btn">LEO · MASCHIO</span>
+        </div>
+      </div>
+
+      <!-- SECTION 1: GENDER & AVATAR CUSTOMIZATION -->
+      <section class="p-3 bg-light-surface border-t-4 border-ink flex flex-col gap-2.5" aria-label="Personalizza Genere e Stile Avatar">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-cobalt-pop text-[20px]" aria-hidden="true">face</span>
+            <span>Genere &amp; Stile Avatar</span>
+          </h2>
+          <div class="inline-flex rounded-DEFAULT border-2 border-ink overflow-hidden">
+            <button type="button" id="btn-gender-male" aria-pressed="true" class="gender-btn px-2.5 py-1 bg-sunny text-on-sunny font-label text-[12px] cursor-pointer">Maschio</button>
+            <button type="button" id="btn-gender-female" aria-pressed="false" class="gender-btn px-2.5 py-1 bg-light-surface-container text-light-on-surface font-label text-[12px] border-l-2 border-ink cursor-pointer">Femmina</button>
+          </div>
+        </div>
+
+        <!-- Style Presets (updates dynamically for Male vs Female) -->
+        <div id="avatar-presets-row" class="grid grid-cols-4 gap-1.5"></div>
+      </section>
+
+      <!-- SECTION 2: ANIMATION SEQUENCE EDITOR & LINK TO HOME -->
+      <section class="p-3 bg-light-surface-container-low border-t-4 border-ink flex flex-col gap-2.5" aria-label="Editor Sequenza Animazioni">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-violet-pop text-[20px]" aria-hidden="true">movie_edit</span>
+            <span>Editor Animazioni</span>
+          </h2>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="btn-play-sequence" class="cartoon-btn btn-3d-dome px-2.5 py-1 rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-[12px] inline-flex items-center gap-1 cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+              <span>Play</span>
+            </button>
+            <button type="button" id="btn-save-link-home" class="cartoon-btn btn-3d-dome px-2.5 py-1 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-[12px] inline-flex items-center gap-1 whitespace-nowrap cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">link</span>
+              <span>Collega Home</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Active Sequence Timeline (Reorder / Customize / Remove) -->
+        <div id="sequence-list" class="flex flex-col gap-1.5"></div>
+        <p id="sequence-sync-feedback" class="hidden font-label text-[12px] text-emerald-pop" role="status"></p>
+
+        <!-- Library Tabs: Azioni Home / Effetti Dinamici / Espressioni Facciali -->
+        <div class="flex flex-col gap-2 pt-1">
+          <div>
+            <p class="font-label text-[11px] uppercase tracking-wide text-light-on-surface-variant mb-1">Azioni Home (Tocca per inserire)</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-add-step="jump" data-label="Salta" data-phrase="BOING!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-sky-pop text-on-sky-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Salta</button>
+              <button type="button" data-add-step="wave" data-label="Saluta" data-phrase="CIAO!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-sunny text-on-sunny border-2 border-ink font-label text-[11px] cursor-pointer">+ Saluta</button>
+              <button type="button" data-add-step="whistle" data-label="Fischia" data-phrase="FIUUU!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-light-surface text-ink border-2 border-ink font-label text-[11px] cursor-pointer">+ Fischia</button>
+              <button type="button" data-add-step="dance" data-label="Balla" data-phrase="DANCE!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-violet-pop text-on-violet-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Balla</button>
+              <button type="button" data-add-step="glasses" data-label="Occhiali" data-phrase="COOL!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Occhiali</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-label text-[11px] uppercase tracking-wide text-light-on-surface-variant mb-1">Effetti Dinamici &amp; Percorsi</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-add-step="zoom-in" data-label="Zoom In" data-phrase="ZOOM!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-light-primary text-light-on-primary border-2 border-ink font-label text-[11px] cursor-pointer">+ Zoom In</button>
+              <button type="button" data-add-step="zoom-out" data-label="Zoom Out" data-phrase="WIDE!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-light-secondary-container text-light-on-secondary-container border-2 border-ink font-label text-[11px] cursor-pointer">+ Zoom Out</button>
+              <button type="button" data-add-step="stumble" data-label="Inciampa" data-phrase="OPS!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-sunny text-on-sunny border-2 border-ink font-label text-[11px] cursor-pointer">+ Inciampa</button>
+              <button type="button" data-add-step="spin" data-label="Giro 360°" data-phrase="TURBO!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-emerald-pop text-on-emerald-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Giro 360°</button>
+              <button type="button" data-add-step="run" data-label="Corsa" data-phrase="GO!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-sky-pop text-on-sky-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Corsa</button>
+              <button type="button" data-add-step="fly" data-label="Volo" data-phrase="VOLA!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-violet-pop text-on-violet-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Volo</button>
+            </div>
+          </div>
+
+          <div>
+            <p class="font-label text-[11px] uppercase tracking-wide text-light-on-surface-variant mb-1">Espressioni Facciali Granulari</p>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" data-add-step="mouth-open" data-label="Apri Bocca" data-phrase="WOW!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-amber-pop text-on-amber-pop border-2 border-ink font-label text-[11px] cursor-pointer">+ Apri Bocca</button>
+              <button type="button" data-add-step="tongue-out" data-label="Lingua Fuori" data-phrase="BLEAH!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-sunny text-on-sunny border-2 border-ink font-label text-[11px] cursor-pointer">+ Lingua Fuori</button>
+              <button type="button" data-add-step="wink" data-label="Occhiolino" data-phrase="WINK!" class="add-step-btn cartoon-btn px-2 py-1 rounded-sm bg-light-surface text-ink border-2 border-ink font-label text-[11px] cursor-pointer">+ Occhiolino</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: 6 PRIMARY APP FEATURES REPLICATED FROM HOME -->
+      <section class="p-3 bg-light-surface border-t-4 border-ink flex flex-col gap-2" aria-label="6 Funzioni Principali Mobile Kid">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md text-light-on-surface">6 Funzioni Principali</h2>
+          <a href="../home-launcher/HomeLauncher.html" class="font-label text-[12px] text-light-primary underline">Apri Home</a>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <a href="../home-launcher/HomeLauncher.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-sky-pop text-on-sky-pop border-2 border-ink p-2 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-label text-[11px] leading-tight">Esplora e Scopri</span>
+          </a>
+          <a href="../sfida-flipper-arcade/SfidaFlipperArcade.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-amber-pop text-on-amber-pop border-2 border-ink p-2 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_esports</span>
+            <span class="font-label text-[11px] leading-tight">Sfide Arcade</span>
+          </a>
+          <a href="../diario-attivit/DiarioAttivit.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink p-2 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+            <span class="font-label text-[11px] leading-tight">Trofei Bacheca</span>
+          </a>
+          <a href="../personalizza-mascotte/PersonalizzaMascotte.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-violet-pop text-on-violet-pop border-2 border-ink p-2 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span>
+            <span class="font-label text-[11px] leading-tight">Disegna e Crea</span>
+          </a>
+          <a href="../giochi-hub/GiochiHub.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink p-2 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span class="font-label text-[11px] leading-tight">Giochi Formativi</span>
+          </a>
+          <a href="../canali-tv/CanaliTv.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink p-2 flex flex-col items-center text-center gap-1">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tv</span>
+            <span class="font-label text-[11px] leading-tight">Canali TV</span>
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- PANEL 2: MAIL PAGES (Communication & Messaging Settings) -->
+    <div id="mail-pages-panel" hidden class="p-4 bg-light-surface flex flex-col gap-3">
+      <div class="rounded-DEFAULT bg-light-surface-container border-2 border-ink p-3 flex items-center gap-3">
+        <span class="w-11 h-11 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink inline-flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">mark_email_read</span>
+        </span>
+        <div>
+          <h2 class="font-headline text-title-md text-light-on-surface">Mail Pages · Comunicazioni</h2>
+          <p class="font-body text-[12px] text-light-on-surface-variant">Gestisci email sicure, contatti approvati e messaggi di famiglia.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label class="flex items-center justify-between gap-2 p-3 rounded-DEFAULT bg-light-surface-container-low border-2 border-ink cursor-pointer">
+          <span class="font-label text-label-sm text-light-on-surface">Solo contatti approvati dai genitori</span>
+          <input type="checkbox" checked class="w-5 h-5 accent-light-primary">
+        </label>
+        <label class="flex items-center justify-between gap-2 p-3 rounded-DEFAULT bg-light-surface-container-low border-2 border-ink cursor-pointer">
+          <span class="font-label text-label-sm text-light-on-surface">Notifiche Mail Pages vocali</span>
+          <input type="checkbox" checked class="w-5 h-5 accent-light-primary">
+        </label>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <a href="../i-miei-contatti/IMieiContatti.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-emerald-pop text-on-emerald-pop border-2 border-ink p-3 flex flex-col items-center text-center gap-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">contacts</span>
+          <span class="font-label text-label-sm">I Miei Contatti</span>
+        </a>
+        <a href="../permessi-contatto/PermessiContatto.html" class="cartoon-btn btn-3d-dome rounded-DEFAULT bg-sky-pop text-on-sky-pop border-2 border-ink p-3 flex flex-col items-center text-center gap-1">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified_user</span>
+          <span class="font-label text-label-sm">Permessi Mail</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Animation Quick Controls Footer -->
+    <div class="flex items-center justify-center gap-2 p-3 bg-light-surface border-t-4 border-ink">
+      <button type="button" data-mode="party" class="mode-btn cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-sunny text-on-sunny border-2 border-ink font-label text-label-sm cursor-pointer btn-3d-dome">Festa</button>
+      <button type="button" data-mode="dance" class="mode-btn cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer btn-3d-dome">Ballo</button>
+      <button type="button" data-mode="bounce" class="mode-btn cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-light-surface-container text-light-on-surface border-2 border-ink font-label text-label-sm cursor-pointer btn-3d-dome">Rimbalzo</button>
+      <button type="button" id="btn-jump" class="cartoon-btn px-3 py-1.5 rounded-DEFAULT bg-light-primary text-light-on-primary border-2 border-ink font-label text-label-sm cursor-pointer btn-3d-dome">Salta!</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SEQ_KEY = 'mk_custom_avatar_sequence_v1';
+      const PROFILE_KEY = 'mk_custom_avatar_profile_v1';
+
+      const stage = document.getElementById('logo-stage');
+      const tapArea = document.getElementById('mascot-tap-area');
+      const bubbleText = document.getElementById('bubble-text');
+      const statusBadge = document.getElementById('status-badge');
+      const avatarNameBadge = document.getElementById('avatar-name-badge');
+
+      const navMobileKid = document.getElementById('nav-mobile-kid');
+      const navMailPages = document.getElementById('nav-mail-pages');
+      const mobileKidPanel = document.getElementById('mobile-kid-panel');
+      const mailPagesPanel = document.getElementById('mail-pages-panel');
+
+      function switchTopNav(tab) {
+        const isKid = tab === 'kid';
+        mobileKidPanel?.toggleAttribute('hidden', !isKid);
+        mailPagesPanel?.toggleAttribute('hidden', isKid);
+        navMobileKid?.setAttribute('aria-pressed', String(isKid));
+        navMailPages?.setAttribute('aria-pressed', String(!isKid));
+        navMobileKid?.classList.toggle('bg-sunny', isKid);
+        navMobileKid?.classList.toggle('text-on-sunny', isKid);
+        navMobileKid?.classList.toggle('bg-light-surface', !isKid);
+        navMailPages?.classList.toggle('bg-sunny', !isKid);
+        navMailPages?.classList.toggle('text-on-sunny', !isKid);
+        navMailPages?.classList.toggle('bg-light-surface', isKid);
+      }
+      navMobileKid?.addEventListener('click', () => switchTopNav('kid'));
+      navMailPages?.addEventListener('click', () => switchTopNav('mail'));
+
+      // Gender & Female/Male Avatar Customization
+      const PRESETS = {
+        male: [
+          { id: 'leo-blue', name: 'LEO', c1: '#38BDF8', c2: '#1D4ED8', c3: '#0037B0', band: '#EA580C', cheek: '#FB923C' },
+          { id: 'astro-green', name: 'MAX', c1: '#34D399', c2: '#059669', c3: '#065F46', band: '#FACC15', cheek: '#FB923C' },
+          { id: 'turbo-gold', name: 'TOM', c1: '#FDE047', c2: '#D97706', c3: '#92400E', band: '#2563EB', cheek: '#FB923C' },
+          { id: 'cyber-violet', name: 'SAM', c1: '#C084FC', c2: '#7E22CE', c3: '#4C1D95', band: '#38BDF8', cheek: '#FB923C' }
+        ],
+        female: [
+          { id: 'mia-violet', name: 'MIA', c1: '#E879F9', c2: '#9333EA', c3: '#581C87', band: '#FACC15', cheek: '#F472B6' },
+          { id: 'luna-coral', name: 'LUNA', c1: '#FDA4AF', c2: '#E11D48', c3: '#881337', band: '#38BDF8', cheek: '#FB7185' },
+          { id: 'sofia-aqua', name: 'SOFIA', c1: '#5EEAD4', c2: '#0D9488', c3: '#115E59', band: '#EC4899', cheek: '#F472B6' },
+          { id: 'stella-sun', name: 'STELLA', c1: '#FDE047', c2: '#EA580C', c3: '#9A3412', band: '#A855F7', cheek: '#FB7185' }
+        ]
+      };
+
+      let profile = { gender: 'male', presetId: 'leo-blue', name: 'LEO', c1: '#38BDF8', c2: '#1D4ED8', c3: '#0037B0', band: '#EA580C', cheek: '#FB923C' };
+      try {
+        const savedP = JSON.parse(localStorage.getItem(PROFILE_KEY) || 'null');
+        if (savedP && savedP.gender) profile = savedP;
+      } catch {}
+
+      function applyAvatarProfile() {
+        const isFemale = profile.gender === 'female';
+        document.getElementById('btn-gender-male')?.setAttribute('aria-pressed', String(!isFemale));
+        document.getElementById('btn-gender-female')?.setAttribute('aria-pressed', String(isFemale));
+        document.getElementById('btn-gender-male')?.classList.toggle('bg-sunny', !isFemale);
+        document.getElementById('btn-gender-male')?.classList.toggle('bg-light-surface-container', isFemale);
+        document.getElementById('btn-gender-female')?.classList.toggle('bg-sunny', isFemale);
+        document.getElementById('btn-gender-female')?.classList.toggle('bg-light-surface-container', !isFemale);
+
+        document.getElementById('mascot-eyelashes')?.toggleAttribute('hidden', !isFemale);
+        document.getElementById('mascot-bow')?.toggleAttribute('hidden', !isFemale);
+
+        document.getElementById('body-stop-1')?.setAttribute('stop-color', profile.c1);
+        document.getElementById('body-stop-2')?.setAttribute('stop-color', profile.c2);
+        document.getElementById('body-stop-3')?.setAttribute('stop-color', profile.c3);
+        document.getElementById('arm-left-path')?.setAttribute('fill', profile.c2);
+        document.getElementById('arm-right-path')?.setAttribute('fill', profile.c2);
+        document.getElementById('bandana-main')?.setAttribute('fill', profile.band);
+        document.getElementById('bandana-knot')?.setAttribute('fill', profile.band);
+        document.getElementById('bandana-tail-1')?.setAttribute('fill', profile.band);
+        document.getElementById('cheek-left')?.setAttribute('fill', profile.cheek);
+        document.getElementById('cheek-right')?.setAttribute('fill', profile.cheek);
+
+        if (avatarNameBadge) {
+          avatarNameBadge.textContent = `${profile.name} · ${isFemale ? 'FEMMINA' : 'MASCHIO'}`;
+        }
+
+        const presetsRow = document.getElementById('avatar-presets-row');
+        if (presetsRow) {
+          presetsRow.innerHTML = '';
+          (PRESETS[profile.gender] || PRESETS.male).forEach((p) => {
+            const active = profile.presetId === p.id;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `cartoon-btn px-2 py-1.5 rounded-DEFAULT border-2 border-ink font-label text-[11px] flex items-center justify-center gap-1 cursor-pointer ${active ? 'bg-sunny text-on-sunny' : 'bg-light-surface-container text-light-on-surface'}`;
+            btn.innerHTML = `<span class="w-3 h-3 rounded-full border border-ink shrink-0" style="background:${p.c2}"></span><span>${p.name}</span>`;
+            btn.addEventListener('click', () => {
+              profile = { gender: profile.gender, presetId: p.id, ...p };
+              saveProfileAndSequence();
+              applyAvatarProfile();
+            });
+            presetsRow.appendChild(btn);
+          });
+        }
+      }
+
+      document.getElementById('btn-gender-male')?.addEventListener('click', () => {
+        const p = PRESETS.male[0];
+        profile = { gender: 'male', presetId: p.id, ...p };
+        saveProfileAndSequence();
+        applyAvatarProfile();
+      });
+      document.getElementById('btn-gender-female')?.addEventListener('click', () => {
+        const p = PRESETS.female[0];
+        profile = { gender: 'female', presetId: p.id, ...p };
+        saveProfileAndSequence();
+        applyAvatarProfile();
+      });
+
+      // Animation Sequence Editor
+      let sequence = [
+        { type: 'jump', label: 'Salta', phrase: 'BOING!', duration: 900 },
+        { type: 'zoom-in', label: 'Zoom In', phrase: 'ZOOM!', duration: 900 },
+        { type: 'tongue-out', label: 'Lingua Fuori', phrase: 'BLEAH!', duration: 1000 },
+        { type: 'stumble', label: 'Inciampa', phrase: 'OPS!', duration: 1000 }
+      ];
+      try {
+        const savedSeq = JSON.parse(localStorage.getItem(SEQ_KEY) || 'null');
+        if (Array.isArray(savedSeq) && savedSeq.length > 0) sequence = savedSeq;
+      } catch {}
+
+      function saveProfileAndSequence() {
+        try {
+          localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+          localStorage.setItem(SEQ_KEY, JSON.stringify(sequence));
+        } catch {}
+      }
+
+      const seqListEl = document.getElementById('sequence-list');
+      const syncFeedbackEl = document.getElementById('sequence-sync-feedback');
+
+      function renderSequenceList() {
+        if (!seqListEl) return;
+        seqListEl.innerHTML = '';
+        if (sequence.length === 0) {
+          seqListEl.innerHTML = '<p class="text-[12px] font-body text-light-on-surface-variant italic">Nessuna animazione: tocca i tasti qui sotto per aggiungere.</p>';
+          return;
+        }
+        sequence.forEach((step, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-1.5 px-2.5 py-1.5 rounded-DEFAULT bg-light-surface border-2 border-ink';
+          row.innerHTML = `
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="w-5 h-5 rounded-full bg-sunny border border-ink font-label text-[11px] inline-flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-label text-[12px] text-ink truncate">${step.label}</span>
+              <span class="px-1.5 py-0.5 rounded-sm bg-light-surface-container border border-ink font-mono text-[10px] shrink-0">${(step.duration / 1000).toFixed(1)}s</span>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" data-seq-action="up" data-idx="${idx}" aria-label="Sposta su" class="w-6 h-6 rounded-sm bg-light-surface-container border border-ink inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[14px]">arrow_upward</span></button>
+              <button type="button" data-seq-action="down" data-idx="${idx}" aria-label="Sposta giù" class="w-6 h-6 rounded-sm bg-light-surface-container border border-ink inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[14px]">arrow_downward</span></button>
+              <button type="button" data-seq-action="dur" data-idx="${idx}" aria-label="Cambia durata" class="w-6 h-6 rounded-sm bg-sky-pop border border-ink inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[14px]">timer</span></button>
+              <button type="button" data-seq-action="del" data-idx="${idx}" aria-label="Rimuovi" class="w-6 h-6 rounded-sm bg-light-error-container text-light-on-error-container border border-ink inline-flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[14px]">close</span></button>
+            </div>
+          `;
+          seqListEl.appendChild(row);
+        });
+      }
+
+      seqListEl?.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-seq-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-seq-action');
+        const idx = Number(btn.getAttribute('data-idx'));
+        if (action === 'up' && idx > 0) {
+          [sequence[idx - 1], sequence[idx]] = [sequence[idx], sequence[idx - 1]];
+        } else if (action === 'down' && idx < sequence.length - 1) {
+          [sequence[idx], sequence[idx + 1]] = [sequence[idx + 1], sequence[idx]];
+        } else if (action === 'dur') {
+          sequence[idx].duration = sequence[idx].duration >= 1500 ? 600 : sequence[idx].duration + 300;
+        } else if (action === 'del') {
+          sequence.splice(idx, 1);
+        }
+        saveProfileAndSequence();
+        renderSequenceList();
+      });
+
+      document.querySelectorAll('.add-step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const type = btn.getAttribute('data-add-step');
+          const label = btn.getAttribute('data-label') || type;
+          const phrase = btn.getAttribute('data-phrase') || 'COOL!';
+          sequence.push({ type, label, phrase, duration: 900 });
+          saveProfileAndSequence();
+          renderSequenceList();
+          runStepVisual({ type, label, phrase });
+        });
+      });
+
+      function resetVisualEffects() {
+        stage.classList.remove('jump-now', 'fx-zoom-in', 'fx-zoom-out', 'fx-stumble', 'fx-spin', 'fx-run', 'fx-fly', 'fx-wave', 'glasses-off');
+        document.getElementById('mascot-mouth-smile')?.removeAttribute('hidden');
+        document.getElementById('mascot-mouth-open')?.setAttribute('hidden', '');
+        document.getElementById('mascot-tongue')?.setAttribute('hidden', '');
+        document.getElementById('mascot-mouth-whistle')?.setAttribute('hidden', '');
+        document.getElementById('mascot-right-eye-open')?.removeAttribute('hidden');
+        document.getElementById('mascot-right-eye-shine')?.removeAttribute('hidden');
+        document.getElementById('mascot-wink-eye')?.setAttribute('hidden', '');
+      }
+
+      function runStepVisual(step) {
+        resetVisualEffects();
+        if (bubbleText) bubbleText.textContent = step.phrase || 'COOL!';
+        if (statusBadge) statusBadge.textContent = step.label || step.type;
+        const t = step.type;
+        if (t === 'jump') stage.classList.add('jump-now');
+        else if (t === 'zoom-in') stage.classList.add('fx-zoom-in');
+        else if (t === 'zoom-out') stage.classList.add('fx-zoom-out');
+        else if (t === 'stumble') stage.classList.add('fx-stumble');
+        else if (t === 'spin') stage.classList.add('fx-spin');
+        else if (t === 'run') stage.classList.add('fx-run');
+        else if (t === 'fly') stage.classList.add('fx-fly');
+        else if (t === 'wave') stage.classList.add('fx-wave');
+        else if (t === 'glasses') stage.classList.add('glasses-off');
+        else if (t === 'dance') { stage.classList.remove('mode-party', 'mode-bounce'); stage.classList.add('mode-dance'); }
+        else if (t === 'mouth-open') {
+          document.getElementById('mascot-mouth-smile')?.setAttribute('hidden', '');
+          document.getElementById('mascot-mouth-open')?.removeAttribute('hidden');
+        } else if (t === 'tongue-out') {
+          document.getElementById('mascot-mouth-smile')?.setAttribute('hidden', '');
+          document.getElementById('mascot-tongue')?.removeAttribute('hidden');
+        } else if (t === 'whistle') {
+          document.getElementById('mascot-mouth-smile')?.setAttribute('hidden', '');
+          document.getElementById('mascot-mouth-whistle')?.removeAttribute('hidden');
+        } else if (t === 'wink') {
+          stage.classList.add('glasses-off');
+          document.getElementById('mascot-right-eye-open')?.setAttribute('hidden', '');
+          document.getElementById('mascot-right-eye-shine')?.setAttribute('hidden', '');
+          document.getElementById('mascot-wink-eye')?.removeAttribute('hidden');
+        }
+      }
+
+      let playTimer = null;
+      function playFullSequence() {
+        if (playTimer) clearTimeout(playTimer);
+        if (sequence.length === 0) return;
+        let idx = 0;
+        function next() {
+          if (idx >= sequence.length) {
+            resetVisualEffects();
+            if (statusBadge) statusBadge.textContent = 'Pronto!';
+            return;
+          }
+          const step = sequence[idx++];
+          runStepVisual(step);
+          playTimer = setTimeout(next, step.duration || 900);
+        }
+        next();
+      }
+
+      document.getElementById('btn-play-sequence')?.addEventListener('click', playFullSequence);
+      document.getElementById('btn-save-link-home')?.addEventListener('click', () => {
+        saveProfileAndSequence();
+        if (syncFeedbackEl) {
+          syncFeedbackEl.textContent = `Sequenza (${sequence.length} passi) salvata e collegata a Home Launcher!`;
+          syncFeedbackEl.classList.remove('hidden');
+        }
+      });
+
+      const phrases = ['COOL!', 'CIAO!', 'GIOCA!', 'SUPER!', 'BOING!'];
+      let phraseIdx = 0;
+      function triggerJump() {
+        phraseIdx = (phraseIdx + 1) % phrases.length;
+        runStepVisual({ type: 'jump', label: 'Boing!', phrase: phrases[phraseIdx] });
+        setTimeout(resetVisualEffects, 280);
+      }
+      tapArea?.addEventListener('click', triggerJump);
+      document.getElementById('btn-jump')?.addEventListener('click', triggerJump);
+
+      document.querySelectorAll('.mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-mode');
+          resetVisualEffects();
+          stage.classList.remove('mode-party', 'mode-dance', 'mode-bounce');
+          stage.classList.add('mode-' + mode);
+          document.querySelectorAll('.mode-btn').forEach((b) => {
+            b.classList.remove('bg-sunny', 'text-on-sunny');
+            b.classList.add('bg-light-surface-container', 'text-light-on-surface');
+          });
+          btn.classList.remove('bg-light-surface-container', 'text-light-on-surface');
+          btn.classList.add('bg-sunny', 'text-on-sunny');
+        });
+      });
+
+      applyAvatarProfile();
+      renderSequenceList();
+      saveProfileAndSequence();
+    })();
+  </script>
+</body></html>
